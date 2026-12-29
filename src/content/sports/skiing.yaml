@@ -1,0 +1,35 @@
+order: 1
+wordmark: [Alpine, Skiing]
+theme: { bg: "#FFFFFF", accent: "#000000", tone: light }
+effect: snow
+photo: ../../assets/sports/skiing/card.jpg
+hero: ../../assets/sports/skiing/hero.jpg
+clip: skiing
+focus: "34% 80%"
+skills: { strength: 3, endurance: 5, technique: 5, mentalGame: 2 }
+
+en:
+  name: Skiing
+  description: "Alpine skiing diaries covering steep lines, backcountry travel, and cinematic mountain storytelling."
+  card:
+    text: "Charging down alpine peaks. Technical precision meets pure speed in the mountains."
+  tagline: "carving peaks and painting snow in motion"
+  heading: { lead: "Mountain", accent: "Mastery" }
+  story:
+    - "What I love most about skiing is the precision it demands. There's nothing like the moment when you find your line down a steep pitch—when the snow, your edges, and your body all work as one. The technical challenge excites me. Every variable—the snow condition, the slope angle, the weather—presents a new puzzle to solve."
+    - "But it's not just about technique. It's about the mountains themselves. Standing at 11,000 feet with nothing but slopes and sky around you creates a sense of freedom I can't find anywhere else. Each run is a conversation with the mountain, where I'm constantly learning, adapting, pushing my limits just a little further."
+  gear: "Alpine skiing requires a precise setup: well-fitted ski boots that transfer every micro-movement to your edges, skis matched to your style and the terrain, adjustable poles for balance and rhythm, a certified helmet, UV-protective goggles, and layered technical clothing that breathes while insulating. Every piece of gear serves a purpose—there’s no room for compromise at speed."
+  returnLabel: "The Base"
+
+de:
+  name: Skifahren
+  description: "Alpines Skifahren in den Schweizer Bergen: steile Linien, saubere Schwünge und Videos aus Saas-Fee."
+  card:
+    text: "Alpine Gipfel hinunterjagen. Technische Präzision trifft auf pure Geschwindigkeit in den Bergen."
+  tagline: "Gipfel schnitzen und Schnee in Bewegung malen"
+  heading: { lead: "Berg", accent: "Meisterschaft" }
+  story:
+    - "Was ich am Skifahren am meisten liebe, ist die Präzision, die es erfordert. Es gibt nichts wie den Moment, wenn man seine Linie einen steilen Hang hinunter findet – wenn Schnee, Kanten und Körper als Einheit agieren. Die technische Herausforderung begeistert mich. Jede Variable – Schneebeschaffenheit, Hangneigung, Wetter – stellt ein neues Rätsel dar."
+    - "Aber es geht nicht nur um Technik. Es geht um die Berge selbst. Auf 3.350 Metern zu stehen, umgeben von nichts als Pisten und Himmel, erzeugt ein Freiheitsgefühl, das ich nirgendwo sonst finde. Jede Abfahrt ist ein Gespräch mit dem Berg, bei dem ich ständig lerne, mich anpasse und meine Grenzen ein kleines bisschen weiter verschiebe."
+  gear: "Alpines Skifahren erfordert ein präzises Setup: gut sitzende Skischuhe, die jede Mikrobewegung auf die Kanten übertragen, Ski passend zum Stil und Gelände, verstellbare Stöcke für Balance und Rhythmus, ein zertifizierter Helm, UV-schützende Skibrille und mehrschichtige technische Kleidung, die atmet und gleichzeitig isoliert. Jedes Ausrüstungsteil hat seinen Zweck – bei hoher Geschwindigkeit gibt es keinen Raum für Kompromisse."
+  returnLabel: "Die Basis"

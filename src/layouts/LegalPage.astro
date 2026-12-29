@@ -1,0 +1,23 @@
+---
+import type { LegalSection } from "../data/legal";
+import type { Locale } from "../utils/i18n";
+import Layout from "./Layout.astro";
+interface Props { locale: Locale; path: string; title: string; description: string; heading: string; sections: LegalSection[] }
+const { locale, path, title, description, heading, sections } = Astro.props;
+/** Splits text into plain parts and addresses so the latter become links. */
+const parts = (text: string) => text.split(/(https:\/\/\S+[^\s.])/);
+---
+<Layout {locale} {path} {title} {description} name={heading}>
+  <article class="mx-auto max-w-3xl px-4 py-16 sm:px-6 md:py-24">
+    <h1 class="mb-14 font-display text-heading uppercase [overflow-wrap:anywhere] hyphens-auto">{heading}</h1>
+    <div class="grid gap-10">
+      <slot />
+      {sections.map((s) => (
+        <section>
+          <h2 class="mb-3 font-display text-2xl uppercase">{s.title}</h2>
+          <p class="leading-relaxed [overflow-wrap:anywhere]">{parts(s.text).map((p) => p.startsWith("https://") ? <a href={p} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">{p}</a> : p)}</p>
+        </section>
+      ))}
+    </div>
+  </article>
+</Layout>

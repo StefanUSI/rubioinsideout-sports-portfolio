@@ -1,0 +1,13 @@
+---
+import SportPage from "../../layouts/SportPage.astro";
+import { localePaths } from "../../utils/i18n";
+import { getSports } from "../../utils/sports";
+
+export const getStaticPaths = async () => {
+  const sports = await getSports();
+  return localePaths().flatMap(({ params, props }) =>
+    sports.map((sport) => ({ params: { ...params, sport: sport.id }, props: { ...props, sport } })),
+  );
+};
+---
+<SportPage {...Astro.props} />

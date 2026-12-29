@@ -1,0 +1,18 @@
+---
+/**
+ * Background video for a hero. Renders nothing visible by itself: the still
+ * image behind it is what paints first, and the script fades a clip in once
+ * the page has loaded. `loop` moves on to another clip, otherwise it plays once.
+ */
+import type { Clip } from "../utils/clips";
+interface Props { clips: Clip[]; loop?: boolean }
+const { clips, loop = false } = Astro.props;
+---
+<hero-clip class="absolute inset-0" data-clips={JSON.stringify(clips)} data-loop={loop ? "" : undefined} aria-hidden="true"></hero-clip>
+<script>
+  import "../scripts/hero-clip";
+</script>
+<style is:global>
+  hero-clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
+  hero-clip video.shown { opacity: 1; }
+</style>

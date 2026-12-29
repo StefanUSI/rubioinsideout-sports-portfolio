@@ -1,0 +1,22 @@
+---
+/** One bilingual page: the host serves it for every unknown address. */
+import { useUi } from "../data/ui";
+import Layout from "../layouts/Layout.astro";
+import { href, locales } from "../utils/i18n";
+const { notFound } = useUi("en");
+---
+<Layout locale="en" path="/" title={notFound.title} description={notFound.text} noindex>
+  <div class="container-page grid gap-16 py-24 text-center">
+    {locales.map((locale, i) => {
+      const { notFound: t, contact } = useUi(locale);
+      const Tag = i === 0 ? "h1" : "h2";
+      return (
+        <div lang={locale}>
+          <Tag class="mb-4 font-display text-heading uppercase">{t.heading}</Tag>
+          <p class="mb-8 text-lg">{t.text}</p>
+          <a href={href(locale, "/")} class="btn">{contact.home}</a>
+        </div>
+      );
+    })}
+  </div>
+</Layout>

@@ -1,0 +1,89 @@
+---
+import { getImage, Image, Picture } from "astro:assets";
+import hero from "../../assets/sports/handstands/card.jpg";
+import Icon from "../../components/Icon.astro";
+import WorldMap from "../../components/WorldMap.astro";
+import { regions, type Region } from "../../data/places";
+import { site } from "../../data/site";
+import { useUi } from "../../data/ui";
+import Layout from "../../layouts/Layout.astro";
+import { countryName, photos } from "../../utils/gallery";
+import { localePaths } from "../../utils/i18n";
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const { handstands: t } = useUi(locale);
+
+const countries = [...new Map(photos.map((p) => [p.code, p.region]))]
+  .map(([code, region]) => ({ code, region, name: countryName(locale, code) }))
+  .sort((a, b) => a.name.localeCompare(b.name, locale));
+const usedRegions = (Object.keys(regions) as Region[]).filter((r) => countries.some((c) => c.region === r));
+
+const items = await Promise.all(
+  photos.map(async ({ image, code, region, year, upTo }) => ({
+    image, code, region,
+    caption: `${countryName(locale, code)}, ${upTo ? `${t.upTo} ` : ""}${year}`,
+    large: (await getImage({ src: image, width: Math.min(1600, image.width), format: "webp", quality: 72 })).src,
+  })),
+);
+---
+<Layout {locale} path="/handstands" title={t.title} description={t.description} name={t.name} image={hero} theme={{ bg: "#0f172a", fg: "#ffffff", accent: "#70e000" }} overlay>
+  <section class="relative isolate flex min-h-svh items-center justify-center overflow-hidden px-4 text-center">
+    <Picture src={hero} alt="" formats={["avif"]} fallbackFormat="webp" widths={[640, 960, 1280, 1920]} sizes="100vw" quality={50} loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover grayscale" />
+    <div class="absolute inset-0 -z-10 bg-linear-to-b from-[#0f172a]/60 via-black/30 to-[#0f172a]"></div>
+    <div class="[text-shadow:0_2px_24px_rgb(0_0_0/0.5)]">
+      <h1 class="font-display text-[clamp(3.25rem,15vw,12rem)] leading-[0.95] uppercase">Hand<span class="outlined [--stroke:var(--accent)]">stands</span></h1>
+      <p class="mx-auto mt-8 max-w-xl font-mono text-base tracking-[0.25em] uppercase md:text-xl md:tracking-[0.4em]">{t.tagline}</p>
+      <a href={site.social.instagramHandstands} target="_blank" rel="noopener noreferrer" class="btn btn-light mt-10 normal-case"><Icon name="instagram" size={18} />@rubioupsidedown</a>
+    </div>
+  </section>
+
+  <div class="container-page py-16">
+    <p class="mx-auto max-w-3xl text-center text-lg leading-relaxed">{t.intro}</p>
+
+    <photo-gallery class="mt-16 block">
+      <WorldMap countries={countries.map((c) => c.code)} class="mx-auto max-w-5xl [--land:#334155]" />
+
+      <div class="needs-js">
+        <p class="label mt-10 mb-4">{t.byRegion}</p>
+        <div class="flex flex-wrap gap-3" role="group" aria-label={t.byRegion}>
+          <button type="button" class="chip" data-region="" aria-pressed="true">{t.all}</button>
+          {usedRegions.map((r) => <button type="button" class="chip" data-region={r} aria-pressed="false">{regions[r][locale]}</button>)}
+        </div>
+        <p class="label mt-8 mb-4">{t.byCountry}</p>
+        <div class="flex flex-wrap gap-3" role="group" aria-label={t.byCountry}>
+          <button type="button" class="chip" data-country="" aria-pressed="true">{t.all}</button>
+          {countries.map((c) => <button type="button" class="chip" data-country={c.code} data-in={c.region} aria-pressed="false">{c.name}</button>)}
+        </div>
+      </div>
+      <p class="label mt-8" role="status"><span data-count>{items.length}</span> {t.photos}</p>
+
+      <ul class="mt-6 grid grid-cols-2 gap-2 sm:gap-4 md:grid-cols-3 md:gap-6">
+        {items.map((p) => (
+          <li data-in={p.region} data-code={p.code}>
+            <a href={p.large} data-photo class="group relative block aspect-square overflow-hidden bg-white/5">
+              <Image src={p.image} alt={`${t.alt} ${p.caption}`} width={840} height={840} fit="cover" position="attention" widths={[280, 560, 840]} sizes="(min-width: 1280px) 25rem, (min-width: 768px) 32vw, 48vw" quality={60} class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <span class="label absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-3 pt-10 !text-[0.6875rem] !tracking-wider sm:p-4 sm:pt-12" aria-hidden="true">{p.caption}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <dialog aria-label={t.viewer} class="m-0 h-dvh max-h-none w-screen max-w-none bg-black/95 text-white backdrop:bg-black">
+        <div class="flex h-full flex-col items-center justify-center gap-4 p-4 md:px-20">
+          <img alt="" class="min-h-0 max-w-full flex-1 object-contain" />
+          <p class="label pb-2" aria-live="polite"></p>
+        </div>
+        <button type="button" data-step="-1" aria-label={t.previous} class="icon-btn absolute top-1/2 left-2 bg-black/60 md:left-6"><Icon name="chevronLeft" size={32} /></button>
+        <button type="button" data-step="1" aria-label={t.next} class="icon-btn absolute top-1/2 right-2 bg-black/60 md:right-6"><Icon name="chevronRight" size={32} /></button>
+        <button type="button" data-close aria-label={t.close} class="icon-btn absolute top-4 right-4 bg-black/60"><Icon name="close" size={28} /></button>
+      </dialog>
+    </photo-gallery>
+  </div>
+</Layout>
+<script>
+  import "../../scripts/gallery";
+</script>
+<style>
+  photo-gallery { --chip-on: var(--accent); }
+</style>

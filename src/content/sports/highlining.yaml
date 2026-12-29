@@ -1,0 +1,36 @@
+order: 3
+wordmark: [High, lining]
+theme: { bg: "#B8C5D6", accent: "#4A6274", tone: light }
+effect: rain
+photo: ../../assets/sports/highlining/card.jpg
+hero: ../../assets/sports/highlining/card.jpg
+clip: highlining
+skills: { strength: 3, endurance: 3, technique: 4, mentalGame: 5 }
+
+en:
+  name: Highlining
+  description: "Highlining chronicles through Swiss gorges with rigging notes, safety reminders, and mindfulness cues."
+  card:
+    note: "Slacklining"
+    text: "Finding stillness on a vibrating line. High-altitude focus and ground-level flow."
+  tagline: "absolute focus—where mind becomes one with fiber"
+  heading: { lead: "Mental", accent: "Mastery" }
+  story:
+    - "Highlining is where I've found the deepest sense of calm under extreme conditions. Walking an inch-wide line suspended hundreds of meters above the ground forces you to surrender all control except for what's in your mind. There's no room for distraction or doubt."
+    - "What I love about it is the clarity it brings. When you're up there, with nothing but the webbing beneath your feet and the air all around you, your mind becomes perfectly still. All the noise of everyday life disappears. You're completely present, completely focused, completely alive."
+  gear: "Highlining requires specialized, rigorously inspected equipment. The webbing itself—typically one-inch polyester or nylon—is tensioned between bombproof anchors with ratchets or pulleys. A climbing harness and leash keep you attached at all times, connected via certified carabiners. Tree protectors and backup lines add redundancy. Every piece is load-rated and regularly retired—there is zero margin for equipment failure at height."
+  returnLabel: "Lower Ground"
+
+de:
+  name: Highlining
+  description: "Highlining über Schluchten und Bergen: mentale Stärke, Sicherheit, Ausrüstung und Videos."
+  card:
+    note: "Slacklining"
+    text: "Ruhe finden auf einer schwingenden Leine. Fokus in der Höhe und Flow am Boden."
+  tagline: "absolute Konzentration – wo Geist und Faser eins werden"
+  heading: { lead: "Mentale", accent: "Meisterschaft" }
+  story:
+    - "Highlining ist der Ort, wo ich die tiefste Ruhe unter extremen Bedingungen gefunden habe. Auf einer fingerbreiten Linie zu gehen, die hunderte Meter über dem Boden schwebt, zwingt dazu, jede Kontrolle aufzugeben ausser der im eigenen Geist. Kein Raum für Ablenkung oder Zweifel."
+    - "Was ich daran liebe, ist die Klarheit, die es bringt. Wenn man dort oben ist, mit nichts als dem Band unter den Füssen und der Luft ringsum, wird der Geist vollkommen still. Der ganze Lärm des Alltags verschwindet. Man ist vollständig präsent, vollständig fokussiert, vollständig lebendig."
+  gear: "Highlining erfordert spezialisierte, streng geprüfte Ausrüstung. Das Band selbst – typischerweise ein Zoll breites Polyester oder Nylon – wird zwischen bombensicheren Ankern mit Ratschen oder Flaschenzügen gespannt. Ein Klettergurt und eine Leash halten jederzeit fest, verbunden über zertifizierte Karabiner. Baumschutz und Backup-Lines sorgen für Redundanz. Jedes Teil ist lastgeprüft und wird regelmässig aussortiert – bei Höhe gibt es null Spielraum für Materialversagen."
+  returnLabel: "Boden"

@@ -1,0 +1,123 @@
+---
+import { Image, Picture } from "astro:assets";
+import portrait from "../../assets/about/portrait.jpg";
+import heroStill from "../../assets/sports/highlining/card.jpg";
+import Contact from "../../components/Contact.astro";
+import Heading from "../../components/Heading.astro";
+import HeroClip from "../../components/HeroClip.astro";
+import Icon from "../../components/Icon.astro";
+import MotionToggle from "../../components/MotionToggle.astro";
+import Synergy from "../../components/Synergy.astro";
+import Timeline from "../../components/Timeline.astro";
+import VideoCard from "../../components/VideoCard.astro";
+import { site } from "../../data/site";
+import { useUi } from "../../data/ui";
+import { videos } from "../../data/videos";
+import Layout from "../../layouts/Layout.astro";
+import { getClip } from "../../utils/clips";
+import { href, localePaths } from "../../utils/i18n";
+import { getDisciplines } from "../../utils/sports";
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const { home: t, motion } = useUi(locale);
+const disciplines = await getDisciplines(locale);
+const byId = Object.fromEntries(disciplines.map((d) => [d.id, d]));
+const featured = videos.filter((v) => v.featured);
+
+const clips = [
+  getClip("snowboarding", "Saas-Fee, Switzerland"), getClip("iceskating", "Saas-Fee, Switzerland"), getClip("skiing", "Saas-Fee, Switzerland"),
+  getClip("freediving", "Nusa Penida, Indonesia"), getClip("pumpfoiling", "Lugano, Switzerland"), getClip("weightlifting", "Garage, Switzerland"),
+  getClip("highlining-cusco", "Cusco, Peru"), getClip("surfskating-france", "Angresse, France"), getClip("handstand-chile", "Huilo-Huilo, Chile"),
+  getClip("handstand-rio", "Rio de Janeiro, Brazil"), getClip("inline-cusco", "Cusco, Peru"),
+];
+---
+<Layout {locale} path="/" title={t.title} description={t.description} overlay>
+  <section class="group relative isolate flex h-[min(85svh,52rem)] min-h-[30rem] cursor-pointer items-start overflow-hidden border-b-2 border-black bg-black text-white">
+    <Picture src={heroStill} alt="" formats={["avif"]} fallbackFormat="webp" widths={[480, 768, 1200]} sizes="100vw" quality={50} loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover object-[50%_40%]" />
+    <div class="veil absolute inset-0 -z-10"><HeroClip {clips} loop /></div>
+    <h1 class="px-4 pt-28 font-display text-[clamp(4rem,17vw,10rem)] leading-[0.95] uppercase sm:px-8 md:pt-32 md:text-[clamp(5rem,11vw,9.5rem)]" lang="en">
+      What <span class="outlined">do<br />you want<br />to</span> learn<br />next?
+    </h1>
+    <div class="absolute right-4 bottom-4 flex items-center gap-1">
+      <span data-clip-label class="label bg-black/60 px-2 py-1 empty:hidden"></span>
+      <MotionToggle {locale} />
+      <button type="button" data-next-clip class="needs-js icon-btn bg-black/60 hover:bg-black" aria-label={motion.next}><Icon name="next" size={18} /></button>
+    </div>
+  </section>
+
+  <div class="marquee loops overflow-hidden bg-black py-6" aria-hidden="true">
+    <div class="flex w-max gap-6 pr-6">
+      {[0, 1].map(() => disciplines.map((d) => (
+        <a href={d.url} tabindex="-1" class="block h-32 w-48 shrink-0 overflow-hidden border border-white/10 grayscale transition-[filter] duration-500 hover:grayscale-0">
+          <Image src={d.photo} alt="" width={288} height={192} fit="cover" quality={60} class="h-full w-full object-cover" />
+        </a>
+      )))}
+    </div>
+  </div>
+
+  <blockquote class="reveal mx-auto max-w-3xl px-6 py-28 text-center text-[clamp(1.25rem,3vw,1.75rem)] leading-relaxed font-medium italic" lang="en">
+    <p>“There is much art in this world –<br />body control is one form of it”</p>
+    <footer class="mt-2">{site.author}</footer>
+  </blockquote>
+
+  <section id="sports" class="container-page pb-24">
+    <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <Heading parts={t.disciplines} />
+      <p class="label max-w-xs leading-relaxed">{t.disciplinesText}</p>
+    </div>
+    <ul class="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+      {disciplines.map((d) => (
+        <li class="reveal">
+          <a href={d.url} class="card-brutal group flex h-full flex-col transition-[translate,box-shadow] duration-200 hover:-translate-0.5 hover:shadow-brutal-lg">
+            <span class="block aspect-[5/4] overflow-hidden bg-stone-200">
+              <Image src={d.photo} alt="" width={720} height={576} fit="cover" widths={[320, 480, 720]} sizes="(min-width: 1024px) 18rem, (min-width: 640px) 45vw, 92vw" quality={65} class="colorize h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+            </span>
+            <span class="flex flex-1 flex-col gap-2 p-5 text-center">
+              <h3 class="font-display text-2xl leading-tight uppercase">{d.name}{d.note && <span class="mt-1 block font-sans text-xs font-semibold tracking-normal normal-case">{d.note}</span>}</h3>
+              <span class="text-sm leading-snug italic">{d.text}</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section id="videos" class="section bg-black text-white">
+    <div class="container-page">
+      <div class="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <Heading parts={t.captures} />
+        <p class="max-w-md font-medium text-white/80">{t.capturesText}</p>
+      </div>
+      <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {featured.map((video) => <VideoCard {locale} {video} fallback={byId[video.sport]!.photo} label={byId[video.sport]!.name} />)}
+      </div>
+      <p class="mt-12"><a href={href(locale, "/videos")} class="btn btn-light">{t.allVideos}<Icon name="arrow" size={18} /></a></p>
+    </div>
+  </section>
+
+  <section id="about" class="section container-page">
+    <div class="flex flex-col items-start gap-10 md:flex-row">
+      <Image src={portrait} alt={t.portraitAlt} widths={[320, 640, 960]} sizes="(min-width: 768px) 20rem, 92vw" quality={65} class="card-brutal aspect-square w-full object-cover object-[50%_70%] md:w-80 md:shrink-0" />
+      <div>
+        <h2 class="mb-6 font-display text-heading uppercase">{t.aboutHeading}</h2>
+        <div class="grid max-w-prose gap-5 text-lg leading-relaxed">{t.about.map((p) => <p>{p}</p>)}</div>
+      </div>
+    </div>
+  </section>
+
+  <Timeline {locale} heading={t.timelineHeading} {disciplines} />
+  <Synergy {locale} {disciplines} />
+  <Contact {locale} />
+</Layout>
+
+<style>
+  /* Black-and-white veil that lifts while the pointer rests on the hero. */
+  .veil::after { content: ""; position: absolute; inset: 0; background: rgb(0 0 0 / 0.45); backdrop-filter: grayscale(1) contrast(1.1); transition: background-color 0.7s, backdrop-filter 0.7s; }
+  @media (hover: hover) { .group:hover > .veil::after { background: rgb(0 0 0 / 0.2); backdrop-filter: grayscale(0) contrast(1); } }
+  @media (prefers-reduced-motion: reduce) { [data-next-clip] { display: none; } }
+
+  .marquee > div { animation: marquee 140s linear infinite; }
+  .marquee:hover > div { animation-play-state: paused; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+</style>

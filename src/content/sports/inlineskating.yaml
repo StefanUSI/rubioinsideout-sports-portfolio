@@ -1,0 +1,48 @@
+order: 6
+wordmark: [Inline, Skating]
+theme: { bg: "#1c1917", accent: "#FFBE0B", tone: dark }
+effect: none
+photo: ../../assets/sports/inlineskating/card.jpg
+hero: ../../assets/sports/inlineskating/card.jpg
+skills: { strength: 2, endurance: 5, technique: 4, mentalGame: 3 }
+cities:
+  - { name: Barcelona, lat: 41.39, lon: 2.17 }
+  - { name: Berlin, lat: 52.52, lon: 13.4 }
+  - { name: Paris, lat: 48.86, lon: 2.35 }
+  - { name: London, lat: 51.51, lon: -0.13 }
+  - { name: Medellín, lat: 6.24, lon: -75.57 }
+  - { name: Quito, lat: -0.22, lon: -78.5 }
+  - { name: Buenos Aires, lat: -34.6, lon: -58.4 }
+  - { name: Rio de Janeiro, lat: -22.9, lon: -43.2 }
+  - { name: Guayaquil, lat: -2.19, lon: -79.9 }
+  - { name: Oaxaca, lat: 17.07, lon: -96.7 }
+  - { name: Kuala Lumpur, lat: 3.14, lon: 101.7 }
+  - { name: Doha, lat: 25.29, lon: 51.53 }
+
+en:
+  name: Inline Skating
+  description: "Fluid inline skating sessions mixing aggressive, wizard, and speed skating in cities around the world."
+  card:
+    note: "Freeskating, Aggressive, Wizard"
+    text: "Blading through the city streets. Speed, flow, and technical tricks on eight wheels."
+  tagline: "cruising on the streets, seamlessly blending into traffic"
+  heading: { lead: "The", accent: "Poetry", tail: "of Wheels" }
+  story:
+    - "I fell in love with inline skating on city streets. There's a unique freedom in exploring urban space on eight wheels—finding lines through architecture that most people never notice. It's detective work mixed with pure flow. You're reading the city like a map of possibilities."
+    - "What keeps me coming back is the speed combined with technical precision. You're constantly making micro-adjustments, feeling the pavement through your boots, responding to every texture change. And there's a meditative quality to it—rolling through the city at night with nothing but the sound of wheels and the rush of air."
+  gear: "Urban inline skating centers on a hard-shell boot with a responsive frame—typically 4×80mm wheels for the perfect balance of speed and maneuverability. A certified helmet and wrist guards are non-negotiable for street sessions, with knee and elbow pads for aggressive riding. Bearings and wheel hardness can be tuned to your surface and style. The right setup disappears beneath you, letting the city become your only focus."
+  returnLabel: "The Streets"
+
+de:
+  name: Inline-Skating
+  description: "Inline-Skating in Städten rund um die Welt: Freeskating, Aggressive und Wizard Skating mit Videos."
+  card:
+    note: "Freeskating, Aggressive, Wizard"
+    text: "Auf Rollen durch die Stadt. Tempo, Flow und technische Tricks auf acht Rädern."
+  tagline: "durch die Strassen gleiten, nahtlos im Verkehr aufgehen"
+  heading: { lead: "Die", accent: "Poesie", tail: "der Räder" }
+  story:
+    - "Ich verliebte mich ins Inline-Skaten auf Stadtstrassen. Es gibt eine einzigartige Freiheit darin, den Stadtraum auf acht Rollen zu erkunden – Linien durch die Architektur zu finden, die die meisten Menschen nie bemerken. Es ist Detektivarbeit vermischt mit purem Flow. Man liest die Stadt wie eine Karte voller Möglichkeiten."
+    - "Was mich immer wieder zurückzieht, ist die Geschwindigkeit kombiniert mit technischer Präzision. Man macht ständig Mikro-Anpassungen, spürt das Pflaster durch die Schuhe, reagiert auf jede Texturänderung. Und es hat eine meditative Qualität – nachts durch die Stadt rollen, mit nichts als dem Geräusch der Rollen und dem Rauschen der Luft."
+  gear: "Urbanes Inline-Skaten basiert auf einem Hardshell-Schuh mit reaktionsschnellem Frame – typischerweise 4×80mm Rollen für die perfekte Balance aus Geschwindigkeit und Wendigkeit. Ein zertifizierter Helm und Handgelenkschoner sind Pflicht für Street-Sessions, mit Knie- und Ellbogenschonern für aggressives Fahren. Kugellager und Rollenhärte lassen sich auf Untergrund und Stil abstimmen. Das richtige Setup verschwindet unter dir und lässt die Stadt zum einzigen Fokus werden."
+  returnLabel: "Die Strassen"

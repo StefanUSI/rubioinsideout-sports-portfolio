@@ -1,51 +1,56 @@
-<<<<<<< HEAD
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# rubioinsideout.ch
 
-# Run and deploy your AI Studio app
+Sports portfolio of Stefan Carlen in English and German. A static [Astro](https://astro.build) site: plain HTML, a few kilobytes of script, hosted on Netlify.
 
-This contains everything you need to run your app locally.
+## Work on it
 
-View your app in AI Studio: https://ai.studio/apps/c1f0cca7-a28f-4b12-982d-b5f11ff56a4a
+Requires Node 22.23.4 or newer.
 
-## Run Locally
+```bash
+npm install
+npm run dev
+```
 
-**Prerequisites:**  Node.js
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Local site with live reload on port 4321 |
+| `npm run build` | Production build in `dist/`. The first one encodes about 1,000 images and takes a minute or two, later ones a few seconds |
+| `npm run preview` | Serves `dist/` with the real Netlify headers and redirects |
+| `npm run verify` | Everything CI checks: spec coverage, types, build, tests |
+| `npm run media:video` | Encodes hero clips from their masters (needs ffmpeg) |
 
+Changes follow the spec: see [`specs/README.md`](specs/README.md).
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Change content
 
-## Sitemap
+| What | Where |
+| --- | --- |
+| A sport: texts, colours, skills, effect | `src/content/sports/<sport>.yaml` |
+| A new sport | Add a YAML file and `src/assets/sports/<sport>/card.jpg`. Page, navigation, home card and sitemap follow |
+| Handstand photos | Drop files into `src/assets/handstands/<year>-<place>/`. New places go into `src/data/places.ts` |
+| YouTube videos | `src/data/videos.ts` (`featured: true` puts one on the home page) |
+| Hero clips | Master in `media/video/`, entry in `media/clips.json`, then `npm run media:video` |
+| Services, timeline, synergy map | `src/data/` |
+| Interface text, legal texts | `src/data/ui.ts`, `src/data/legal.ts` |
 
-`npm run build` now creates `dist/sitemap.xml` that lists every public route. The build step automatically runs `scripts/generate-sitemap.js`, which defaults to `https://rubioinsideout.ch` so the sitemap already advertises your live site. If you deploy to another domain or want to preview elsewhere, set `SITEMAP_BASE_URL` (for example `SITEMAP_BASE_URL=https://rubioinsideout.com npm run build`) and the script will honor that instead.
+Both languages are required: a missing translation or a misspelt field stops the build with a message naming the file.
 
-`robots.txt` is generated alongside the sitemap and allows every user agent while pointing them to the sitemap URL. You do not need to edit `robots.txt` after a build unless you want to block specific crawlers or disallow sections.
+## Layout
 
-## SEO metadata
+```
+specs/          what the site must do, and the rules it is built by
+src/content/    sports, one file each
+src/data/       interface text and structured data
+src/layouts/    document shell, sport page, legal page
+src/components/ building blocks
+src/scripts/    progressive enhancements, one per component
+src/assets/     sources for the image and video pipeline
+media/          original videos and photos, never deployed
+tests/          one or more tests per requirement in specs/site.md
+```
 
-`AppLayout` now updates `<title>` and `<meta name="description">` on every route using the map defined in `src/seo.ts`. Each path has a bespoke title/description, and missing routes fall back to the default metadata there. Update `routeMeta` if you want to refresh wording for a specific page—no further changes are required in the React components themselves.
+## Hosting
 
-## Home hero carousel videos
+Netlify runs `npm run build` and publishes `dist/` (`netlify.toml`). Security headers and redirects are in `public/_headers` and `public/_redirects`. The contact form uses Netlify Forms.
 
-All MP4 files in `public/videos/home_carousel/` are used exclusively as short-loop background clips for the home page hero carousel in `src/pages/subpages/Home.tsx`.
-
-- `home_snowboarding.mp4`
-- `home_iceskating.mp4`
-- `home_skiing.mp4`
-- `home_freediving.mp4`
-- `home_pumpfoiling.mp4`
-- `home_weightlifting.mp4`
-- `home_highlining.mp4`
-- `home_mountaineering.mp4`
-- `home_hs1.mp4`
-- `home_aggr.mp4`
-
-Playback is randomized with no repeats until all videos have played once (via `videoOrder` and `orderIdx`).
-=======
-# rubioinsideout-sports-portfolio
->>>>>>> 39f31631f3fb3329f751de65f25cc1e6508dfb4d
+Before each build, `scripts/fetch-thumbnails.mjs` downloads missing YouTube thumbnails so that visitors never contact YouTube before pressing play. If that fails, the sport's own photo is shown.

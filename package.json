@@ -1,37 +1,37 @@
 {
   "name": "rubioinsideout-sports-portfolio",
   "private": true,
-  "version": "0.0.0",
+  "version": "2.0.0",
   "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
-    "prebuild": "node scripts/optimize-images.js && node scripts/generate-handstands-gallery.js",
-    "build": "vite build",
-    "postbuild": "node scripts/generate-sitemap.js",
-    "preview": "vite preview",
-    "clean": "rm -rf dist",
-    "lint": "tsc --noEmit",
-    "optimize-images": "node scripts/optimize-images.js",
-    "convert-videos": "node scripts/convert-videos-to-webm.js"
+    "dev": "astro dev",
+    "prebuild": "node scripts/fetch-thumbnails.mjs",
+    "build": "astro build",
+    "preview": "node tests/server.mjs",
+    "check": "astro check",
+    "test": "playwright test",
+    "spec": "node scripts/check-spec.mjs",
+    "verify": "npm run spec && npm run check && npm run build && npm test",
+    "media:video": "node scripts/encode-video.mjs"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.14",
-    "@vitejs/plugin-react": "^5.0.4",
-    "lucide-react": "^0.546.0",
-    "motion": "^12.23.24",
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "react-router-dom": "^7.13.1"
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/jetbrains-mono": "^6.0.1",
+    "@fontsource/anton": "^6.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.5",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
-    "@types/node": "^22.14.0",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "autoprefixer": "^10.4.21",
-    "sharp": "^0.34.5",
-    "tailwindcss": "^4.1.14",
-    "tsx": "^4.21.0",
-    "typescript": "~5.8.2",
-    "vite": "^6.2.0"
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.63.0",
+    "playwright-core": "^1.63.0",
+    "typescript": "^6.0.3"
   }
 }

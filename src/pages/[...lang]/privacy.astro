@@ -1,0 +1,8 @@
+---
+import { legalTexts } from "../../data/legal";
+import LegalPage from "../../layouts/LegalPage.astro";
+import { localePaths } from "../../utils/i18n";
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+---
+<LegalPage {locale} path="/privacy" {...legalTexts[locale].privacy} />

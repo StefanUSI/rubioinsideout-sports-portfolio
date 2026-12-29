@@ -1,0 +1,38 @@
+---
+import Heading from "../../components/Heading.astro";
+import VideoCard from "../../components/VideoCard.astro";
+import { useUi } from "../../data/ui";
+import { videos } from "../../data/videos";
+import Layout from "../../layouts/Layout.astro";
+import { localePaths } from "../../utils/i18n";
+import { getSports } from "../../utils/sports";
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const { videos: t, nav } = useUi(locale);
+const sports = (await getSports()).filter((s) => videos.some((v) => v.sport === s.id));
+const byId = Object.fromEntries(sports.map((s) => [s.id, s.data]));
+const list = sports.flatMap((s) => videos.filter((v) => v.sport === s.id));
+---
+<Layout {locale} path="/videos" title={t.title} description={t.description} name={nav.videos} image={byId.snowboarding!.hero} theme={{ bg: "#000000", fg: "#ffffff", accent: "#ffffff" }}>
+  <div class="container-page py-16 md:py-24">
+    <Heading parts={t.heading} level={1} class="mb-8" />
+    <p class="max-w-2xl text-lg">{t.text} {t.privacy}</p>
+    <div class="needs-js my-12 flex flex-wrap gap-3" role="group" aria-label={t.filter} data-filter>
+      <button type="button" class="chip" aria-pressed="true" data-show="">{t.all}</button>
+      {sports.map((s) => <button type="button" class="chip" aria-pressed="false" data-show={s.id}>{s.data[locale].name}</button>)}
+    </div>
+    <div class="mt-12 grid gap-8 md:grid-cols-2 lg:grid-cols-3" data-videos>
+      {list.map((video) => <VideoCard {locale} {video} fallback={byId[video.sport]!.photo} label={byId[video.sport]![locale].name} level={2} />)}
+    </div>
+  </div>
+</Layout>
+<script>
+  const filter = document.querySelector<HTMLElement>("[data-filter]")!;
+  filter.addEventListener("click", (event) => {
+    const chosen = (event.target as Element).closest<HTMLElement>("[data-show]");
+    if (!chosen) return;
+    for (const chip of filter.querySelectorAll("button")) chip.ariaPressed = String(chip === chosen);
+    for (const card of document.querySelectorAll<HTMLElement>("[data-videos] > article")) card.hidden = !!chosen.dataset.show && card.dataset.sport !== chosen.dataset.show;
+  });
+</script>

@@ -1,1 +1,4 @@
-/* /index.html 200
+# Addresses of the previous site
+/freeskating      /inlineskating  301
+/videos/*         /videos         301
+/sitemap.xml      /sitemap-index.xml  301

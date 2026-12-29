@@ -1,0 +1,49 @@
+order: 5
+wordmark: [Free, diving]
+theme: { bg: "#001830", accent: "#0077B6", tone: dark }
+effect: bubbles
+photo: ../../assets/sports/freediving/card.jpg
+hero: ../../assets/sports/freediving/card.jpg
+clip: freediving
+waves: true
+skills: { strength: 1, endurance: 5, technique: 5, mentalGame: 5 }
+
+en:
+  name: Freediving
+  description: "Blue-water freediving trips, breathwork insights, and cinematic captures from coastlines around the world."
+  card:
+    text: "Exploring the ocean depths on a single breath. Pure silence and underwater peace."
+  tagline: "listening to the depth—one breath, infinite presence"
+  heading: { lead: "The", accent: "Beauty" }
+  subheading: "of freediving"
+  story:
+    - "When I'm underwater with only a single breath, everything else disappears. No phone, no worries, no noise—just me, the silence, and the infinite blue. That moment when I let go of conscious breathing and enter a state of complete calm is what I live for. It's pure meditation."
+    - "I love freediving because it forces you to be present in a way few things can. You can't overthink when your oxygen is limited. You can't be distracted. Your mind becomes a calm, steady instrument focused on one thing: the present moment. And in that presence, something magical happens—you become truly connected to the ocean."
+    - "There's also a challenge that excites me. Pushing your depth safely, understanding your body's response, training your mind to stay relaxed under stress. Every dive I push a little deeper, stay a little longer, find a little more control. It's exploration in the purest sense—discovering what you're capable of when you trust yourself and respect the ocean."
+    - "What keeps calling me back to the water is simple: the feeling that I'm part of something larger than myself. Down there, in that blue world, I feel more alive than anywhere else on Earth."
+  gear: "Freediving demands equipment designed for minimal drag and maximum efficiency. A low-volume mask reduces equalization effort, while long bi-fins or a monofin convert leg power into smooth propulsion. A well-fitted wetsuit maintains warmth without restricting the diaphragm, and a rubber weight belt fine-tunes buoyancy. A freediving computer tracks depth and time, and a safety lanyard keeps you connected to the line. Every gram matters when you’re working on a single breath."
+  returnLabel: "The Surface"
+  certificate:
+    level: "Level 2"
+    role: "Freediver"
+    text: "Certified to dive to depths of 20+ meters on a single breath. Trained in rescue protocols, equalization techniques, and breath-hold physiology."
+
+de:
+  name: Freitauchen
+  description: "Freitauchen im Blauwasser: Atemtechnik, Tieftauchgänge und Aufnahmen von Küsten rund um die Welt."
+  card:
+    text: "Mit einem einzigen Atemzug die Tiefe des Ozeans erkunden. Pure Stille und Frieden unter Wasser."
+  tagline: "auf die Tiefe hören – ein Atemzug, unendliche Gegenwart"
+  heading: { lead: "Die", accent: "Schönheit" }
+  subheading: "des Freitauchens"
+  story:
+    - "Wenn ich unter Wasser bin mit nur einem einzigen Atemzug, verschwindet alles andere. Kein Telefon, keine Sorgen, kein Lärm – nur ich, die Stille und das unendliche Blau. Dieser Moment, wenn ich das bewusste Atmen loslasse und in einen Zustand vollständiger Ruhe eintrete, ist das, wofür ich lebe. Es ist pure Meditation."
+    - "Ich liebe das Freitauchen, weil es dich zwingt, präsent zu sein wie kaum etwas anderes. Man kann nicht zu viel nachdenken, wenn der Sauerstoff begrenzt ist. Man kann sich nicht ablenken lassen. Der Geist wird zu einem ruhigen, stabilen Instrument, das sich auf eine Sache konzentriert: den gegenwärtigen Moment. Und in dieser Präsenz geschieht etwas Magisches – man wird wirklich mit dem Ozean verbunden."
+    - "Es gibt auch eine Herausforderung, die mich begeistert. Die Tiefe sicher ausreizen, die Reaktionen des eigenen Körpers verstehen, den Geist trainieren, unter Stress entspannt zu bleiben. Bei jedem Tauchgang tauche ich etwas tiefer, bleibe etwas länger, finde etwas mehr Kontrolle. Es ist Erkundung im reinsten Sinne – die Entdeckung, wozu man fähig ist, wenn man sich selbst vertraut und den Ozean respektiert."
+    - "Was mich immer wieder ans Wasser zieht, ist einfach: das Gefühl, Teil von etwas Grösserem als mir selbst zu sein. Da unten, in dieser blauen Welt, fühle ich mich lebendiger als irgendwo sonst auf der Erde."
+  gear: "Freitauchen erfordert Ausrüstung, die auf minimalen Widerstand und maximale Effizienz ausgelegt ist. Eine Low-Volume-Maske reduziert den Druckausgleichsaufwand, während lange Bi-Flossen oder eine Monoflosse die Beinkraft in sanften Vortrieb umwandeln. Ein gut sitzender Neoprenanzug hält warm, ohne das Zwerchfell einzuschränken, und ein Gummi-Bleigurt justiert den Auftrieb. Ein Freitauch-Computer erfasst Tiefe und Zeit, und eine Sicherheitsleine hält die Verbindung zur Leine. Jedes Gramm zählt bei einem einzigen Atemzug."
+  returnLabel: "Die Oberfläche"
+  certificate:
+    level: "Level 2"
+    role: "Freitaucher"
+    text: "Zertifiziert für Tauchgänge bis zu einer Tiefe von über 20 Metern mit einem einzigen Atemzug. Ausgebildet in Rettungsprotokollen, Druckausgleichstechniken und Atemhalte-Physiologie."

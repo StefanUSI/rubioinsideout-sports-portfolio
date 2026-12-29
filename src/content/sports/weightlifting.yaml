@@ -1,0 +1,34 @@
+order: 11
+wordmark: [Weight, lifting]
+theme: { bg: "#111111", accent: "#e63946", tone: dark }
+effect: none
+photo: ../../assets/sports/weightlifting/card.jpg
+hero: ../../assets/sports/weightlifting/hero.jpg
+clip: weightlifting
+skills: { strength: 5, endurance: 1, technique: 3, mentalGame: 3 }
+
+en:
+  name: Weightlifting
+  description: "Weightlifting technique and heavy lifts, from the big barbell basics to clean, powerful execution."
+  card:
+    text: "The pursuit of raw strength. Perfecting the Olympic lifts with power and grace."
+  tagline: "perfect form—transforming force into grace under load"
+  heading: { lead: "The", accent: "Perfect", tail: "Lift" }
+  story:
+    - "Weightlifting fascinates me because it's the ultimate blend of power and precision. There's nothing ambiguous about it—you either lift the weight or you don't. But what I love is the craft of finding the perfect technique to make heavy weight feel light."
+    - "Every session is me learning my body better—how to generate power from the ground up, how to position myself for maximum efficiency, how to maintain focus under extreme load. It's deeply technical, incredibly challenging, and absolutely rewarding when it all clicks."
+  gear: "Olympic weightlifting centers on a quality barbell—20kg for men, 15kg for women—with calibrated bumper plates that can be safely dropped from overhead. Lifting shoes with a raised heel and rigid sole provide the ankle mobility and stable base essential for deep squats. Wrist wraps support under heavy loads, a leather belt braces the core for max-effort lifts, and chalk ensures a secure grip. Simplicity is the point—every tool earns its place."
+  returnLabel: "The Arena"
+
+de:
+  name: Gewichtheben
+  description: "Gewichtheben: Technik, Ausrüstung und schwere Lifts mit der Langhantel, sauber ausgeführt."
+  card:
+    text: "Das Streben nach roher Kraft. Die olympischen Lifts mit Power und Eleganz perfektionieren."
+  tagline: "perfekte Form – Kraft in Anmut unter Last verwandeln"
+  heading: { lead: "Der", accent: "Perfekte", tail: "Lift" }
+  story:
+    - "Gewichtheben fasziniert mich, weil es die ultimative Mischung aus Kraft und Präzision ist. Es gibt keine Zweideutigkeit – entweder man hebt das Gewicht oder nicht. Aber was ich liebe, ist das Handwerk, die perfekte Technik zu finden, damit schwere Gewichte sich leicht anfühlen."
+    - "Jede Einheit ist, wie ich meinen Körper besser kennen lerne – wie man Kraft von unten nach oben aufbaut, wie man sich für maximale Effizienz positioniert, wie man unter extremer Last fokussiert bleibt. Es ist sehr technisch, unglaublich anspruchsvoll und absolut lohnend, wenn alles zusammenkommt."
+  gear: "Olympisches Gewichtheben dreht sich um eine hochwertige Langhantel – 20 kg für Männer, 15 kg für Frauen – mit kalibrierten Bumper-Plates, die sicher von oben fallen gelassen werden können. Gewichtheberschuhe mit erhöhter Ferse und steifer Sohle bieten die Sprunggelenksmobilität und stabile Basis, die für tiefe Kniebeugen unerlässlich sind. Handgelenkbandagen stützen bei schweren Lasten, ein Ledergürtel stabilisiert den Rumpf bei Maximalversuchen, und Chalk sorgt für sicheren Griff. Einfachheit ist das Prinzip – jedes Werkzeug verdient seinen Platz."
+  returnLabel: "Die Arena"

@@ -1,0 +1,23 @@
+---
+import { legalTexts } from "../../data/legal";
+import { site } from "../../data/site";
+import LegalPage from "../../layouts/LegalPage.astro";
+import { localePaths } from "../../utils/i18n";
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const { responsible, address, email, ...page } = legalTexts[locale].legal;
+---
+<LegalPage {locale} path="/legal" {...page}>
+  <section>
+    <h2 class="mb-3 font-display text-2xl uppercase">{responsible}</h2>
+    <p>{site.author}</p>
+    <p>{address}</p>
+    {/* Written with (at) in the HTML to keep address harvesters out; the script makes it a link. */}
+    <p>{email}: <span data-email>{site.email.user} (at) {site.email.domain}</span></p>
+  </section>
+</LegalPage>
+<script>
+  const slot = document.querySelector<HTMLElement>("[data-email]")!;
+  const address = slot.textContent!.replace(" (at) ", "@");
+  slot.replaceChildren(Object.assign(document.createElement("a"), { href: `mailto:${address}`, textContent: address, className: "underline underline-offset-2" }));
+</script>

@@ -1,0 +1,35 @@
+order: 4
+wordmark: [Pump, foiling]
+theme: { bg: "#313A43", accent: "#2EC4B6", tone: dark }
+effect: ripple
+photo: ../../assets/sports/pumpfoiling/card.jpg
+hero: ../../assets/sports/pumpfoiling/card.jpg
+clip: pumpfoiling
+waves: true
+skills: { strength: 1, endurance: 5, technique: 5, mentalGame: 3 }
+
+en:
+  name: Pumpfoiling
+  description: "Pumpfoiling adventures across lakes and oceans, showcasing wing setups and the rhythmic timing of each ride."
+  card:
+    text: "Flying above the water's surface. Harnessing energy from the dock to the wave."
+  tagline: "weightless motion—flying without wind, conquering without engines"
+  heading: { lead: "Above the", accent: "Surface" }
+  story:
+    - "Pumpfoiling is my closest experience to actual flight. There's something magical about rising above the water without a motor, without the wind—just pure human power converting into weightless, effortless glide. When you get the rhythm right, when your legs sync with the foil's movement, you enter a flow state that's unlike anything else."
+    - "I love the challenge of it. Every session is a puzzle—finding the right technique, understanding how the foil responds, pushing your fitness and efficiency. And that moment when you stop sinking and start flying? That's what keeps me coming back. It's the result of perfect timing, perfect power, perfect presence."
+  gear: "Pumpfoiling revolves around the hydrofoil—a mast, front wing, stabilizer, and fuselage that together generate lift from water. The board is compact and light, designed to transfer pumping energy efficiently. Wing size determines the balance between lift and speed: larger wings for easier takeoff, smaller ones for high-speed efficiency. A wetsuit and impact vest provide warmth and protection. Small adjustments to mast position or shim angle change everything."
+  returnLabel: "Main Deck"
+
+de:
+  name: Pumpfoiling
+  description: "Pumpfoiling auf See und Meer: Technik, Foil-Setup und das rhythmische Timing jeder Fahrt."
+  card:
+    text: "Über die Wasseroberfläche fliegen. Energie nutzen vom Steg bis zur Welle."
+  tagline: "schwebende Bewegung – fliegen ohne Wind, siegen ohne Motoren"
+  heading: { lead: "Über der", accent: "Oberfläche" }
+  story:
+    - "Pumpfoiling ist meine nächste Erfahrung zum echten Fliegen. Es gibt etwas Magisches daran, ohne Motor, ohne Wind über das Wasser zu steigen – nur reine menschliche Kraft, die sich in schwereloses, müheloses Gleiten verwandelt. Wenn man den Rhythmus gefunden hat, wenn die Beine sich mit der Bewegung des Foils synchronisieren, tritt man in einen Flow-Zustand ein, der einzigartig ist."
+    - "Ich liebe die Herausforderung. Jede Einheit ist ein Puzzle – die richtige Technik finden, verstehen, wie das Foil reagiert, Fitness und Effizienz steigern. Und dieser Moment, wenn man aufhört zu sinken und anfängt zu fliegen? Das ist es, was mich zurückzieht. Es ist das Ergebnis von perfektem Timing, perfekter Kraft, perfekter Präsenz."
+  gear: "Beim Pumpfoiling dreht sich alles um das Hydrofoil – Mast, Frontwing, Stabilizer und Fuselage erzeugen gemeinsam Auftrieb aus dem Wasser. Das Board ist kompakt und leicht, entworfen, um Pumpenergie effizient zu übertragen. Die Flügelgrösse bestimmt das Gleichgewicht zwischen Auftrieb und Geschwindigkeit: grössere Flügel für leichteres Abheben, kleinere für Highspeed-Effizienz. Neoprenanzug und Prallschutzweste bieten Wärme und Schutz. Kleine Anpassungen an Mastposition oder Shim-Winkel verändern alles."
+  returnLabel: "Hauptdeck"

@@ -1,0 +1,40 @@
+---
+/**
+ * Ambient hero effects (snow, rain, bubbles …) as a handful of CSS-animated
+ * elements. Positions come from a seeded generator at build time, so there is
+ * no script, no layout work and no flicker between visits.
+ */
+import type { Sport } from "../utils/sports";
+interface Props { kind: Exclude<Sport["data"]["effect"], "none"> }
+const { kind } = Astro.props;
+
+const count = { snow: 24, rain: 26, bubbles: 22, haze: 4, ripple: 2, orbit: 9, grid: 0 }[kind];
+let seed = 7;
+const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const particles = Array.from({ length: count }, () => `--x:${(random() * 100).toFixed(1)};--s:${random().toFixed(2)};--d:${(random() * -20).toFixed(1)}s`);
+---
+<div class:list={["loops effect", kind]} aria-hidden="true">{particles.map((style) => <i style={style} />)}</div>
+
+<style>
+  .effect { position: absolute; inset: 0; overflow: hidden; pointer-events: none; content-visibility: auto; }
+  i { position: absolute; display: block; left: calc(var(--x) * 1%); animation: 8s linear var(--d) infinite; }
+
+  .snow i { top: -2%; width: calc(2px + var(--s) * 4px); aspect-ratio: 1; border-radius: 50%; background: #fff; opacity: 0.8; animation-name: fall; animation-duration: calc(6s + var(--s) * 6s); }
+  .rain i { top: -5%; width: 2px; height: calc(8px + var(--s) * 10px); border-radius: 2px; background: rgb(200 225 245 / 0.7); animation-name: fall; animation-duration: calc(1.6s + var(--s) * 1.4s); }
+  @keyframes fall { to { transform: translate(3vw, 108vh); } }
+
+  .bubbles i { bottom: -3%; width: calc(4px + var(--s) * 10px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.5); background: rgb(140 210 255 / 0.25); animation-name: rise; animation-duration: calc(9s + var(--s) * 9s); }
+  @keyframes rise { to { transform: translate(calc((var(--s) - 0.5) * 60px), -108vh) scale(0.4); opacity: 0; } }
+
+  .haze i { top: calc(var(--s) * 70%); width: 45vw; aspect-ratio: 2; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.16), transparent); animation-name: drift; animation-duration: 28s; animation-timing-function: ease-in-out; }
+  @keyframes drift { 50% { transform: translateX(12vw); } }
+
+  .ripple i { top: calc(20% + var(--s) * 50%); width: 22rem; aspect-ratio: 1; border: 1px solid var(--accent); border-radius: 50%; animation-name: ripple; animation-duration: 6s; animation-timing-function: ease-out; }
+  @keyframes ripple { from { transform: scale(0.4); opacity: 0.6; } to { transform: scale(1.8); opacity: 0; } }
+
+  .orbit i { top: 50%; left: 50%; width: calc(5px + var(--s) * 6px); aspect-ratio: 1; margin: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); animation-name: orbit; animation-duration: 14s; }
+  .orbit i:nth-child(even) { background: #6aa8ff; box-shadow: 0 0 14px #6aa8ff; animation-direction: reverse; }
+  @keyframes orbit { from { transform: rotate(0) translateX(calc(8rem + var(--x) * 0.16rem)); } to { transform: rotate(1turn) translateX(calc(8rem + var(--x) * 0.16rem)); } }
+
+  .grid { background: linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px; }
+</style>

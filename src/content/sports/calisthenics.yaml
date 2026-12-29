@@ -1,0 +1,33 @@
+order: 10
+wordmark: [Cali, sthenics]
+theme: { bg: "#0a0a0a", accent: "#FB8500", tone: dark }
+effect: grid
+photo: ../../assets/sports/calisthenics/card.jpg
+hero: ../../assets/sports/calisthenics/card.jpg
+skills: { strength: 5, endurance: 2, technique: 3, mentalGame: 3 }
+
+en:
+  name: Calisthenics
+  description: "Calisthenics programming, mobility work, and flow sequences that keep adventure athletes strong and agile."
+  card:
+    text: "Mastering bodyweight strength. Static holds and dynamic explosive movements."
+  tagline: "mastering gravity through bodyweight and intent"
+  heading: { lead: "The", accent: "Body", tail: "Speaks" }
+  story:
+    - "What draws me to calisthenics is the intimate relationship between mind and body. There's no equipment to hide behind—just you and gravity, figuring out what your body is capable of when your mind is completely focused."
+    - "Every static hold, every handstand, every muscle-up is a conversation with my own potential. I love how progression is so tangible—yesterday I couldn't do it, today I can. That's the magic of bodyweight training: total control over your own advancement, one rep at a time. It's like learning a physical language that only my body understands."
+  gear: "The beauty of calisthenics is its minimalism. A sturdy pull-up bar and a set of gymnastics rings are enough to build an entire practice. Parallettes add depth to your handstand and push work, while resistance bands assist progression on moves you’re still learning. Chalk for grip, comfortable training wear, and a flat surface—that’s all you need to master your own bodyweight."
+  returnLabel: "Training"
+
+de:
+  name: Calisthenics
+  description: "Calisthenics-Training mit dem eigenen Körpergewicht: Kraft, Beweglichkeit und Skills in Videos."
+  card:
+    text: "Körpergewichtskraft meistern. Statische Halteübungen und explosive Bewegungen."
+  tagline: "die Schwerkraft durch Körpergewicht und Absicht meistern"
+  heading: { lead: "Der", accent: "Körper", tail: "spricht" }
+  story:
+    - "Was mich zur Calisthenics zieht, ist die innige Beziehung zwischen Geist und Körper. Es gibt keine Ausrüstung, hinter der man sich verstecken kann – nur man selbst und die Schwerkraft, die herausfinden, wozu der Körper fähig ist, wenn der Geist vollständig fokussiert ist."
+    - "Jedes statische Halten, jeder Handstand, jedes Muscle-Up ist ein Gespräch mit dem eigenen Potenzial. Ich liebe, wie greifbar der Fortschritt ist – gestern konnte ich es nicht, heute kann ich. Das ist die Magie des Körpergewichtstrainings: totale Kontrolle über die eigene Entwicklung, eine Wiederholung nach der anderen. Es ist wie eine Körpersprache zu lernen, die nur mein Körper versteht."
+  gear: "Die Schönheit von Calisthenics liegt im Minimalismus. Eine stabile Klimmzugstange und ein Paar Turnringe reichen für eine vollständige Trainingsroutine. Parallettes vertiefen das Handstand- und Drucktraining, während Widerstandsbänder bei der Progression helfen. Chalk für den Griff, bequeme Trainingskleidung und eine flache Oberfläche – das ist alles, was man braucht, um das eigene Körpergewicht zu meistern."
+  returnLabel: "Training"

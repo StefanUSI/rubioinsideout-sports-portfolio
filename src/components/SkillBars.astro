@@ -1,0 +1,25 @@
+---
+/** Skill ratings from 1 to 5, readable as text and drawn as bars. */
+import { useUi } from "../data/ui";
+import type { Locale } from "../utils/i18n";
+import type { Sport } from "../utils/sports";
+interface Props { locale: Locale; skills: Sport["data"]["skills"] }
+const { locale, skills } = Astro.props;
+const { sport } = useUi(locale);
+---
+<div class="rounded-2xl border p-6 md:p-8" style="border-color:color-mix(in srgb,var(--accent) 35%,transparent);background:color-mix(in srgb,var(--accent) 8%,transparent)">
+  <h2 class="sr-only">{sport.skills}</h2>
+  <dl class="grid gap-x-6 gap-y-4 sm:grid-cols-2">
+    {(Object.keys(skills) as (keyof typeof skills)[]).map((key) => (
+      <div>
+        <dt class="label mb-2">{sport.skill[key]}</dt>
+        <dd>
+          <span class="sr-only">{skills[key]} {sport.outOfFive}</span>
+          <span class="flex gap-0.5" aria-hidden="true">
+            {[1, 2, 3, 4, 5].map((n) => <span class:list={["h-2 flex-1 first:rounded-l-full last:rounded-r-full", n <= skills[key] && "grow"]} style={`background:color-mix(in srgb,var(--accent) ${n <= skills[key] ? 100 : 22}%,transparent)`} />)}
+          </span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</div>
