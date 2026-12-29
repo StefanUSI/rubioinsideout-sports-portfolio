@@ -51,6 +51,6 @@ tests/          one or more tests per requirement in specs/site.md
 
 ## Hosting
 
-Netlify runs `npm run build` and publishes `dist/` (`netlify.toml`). Security headers and redirects are in `public/_headers` and `public/_redirects`. The contact form uses Netlify Forms.
+The Netlify project `rubioinsideout` serves https://www.rubioinsideout.ch. It runs `npm run build` and publishes `dist/` (`netlify.toml`). As long as the project is not linked to this repository, merging does not publish: upload a deploy, or link the repository under Project configuration > Continuous deployment. Security headers and redirects are in `public/_headers` and `public/_redirects`. The contact form uses Netlify Forms.
 
 Before each build, `scripts/fetch-thumbnails.mjs` downloads missing YouTube thumbnails so that visitors never contact YouTube before pressing play. If that fails, the sport's own photo is shown.

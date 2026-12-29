@@ -5,14 +5,16 @@
 import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { extname, join, normalize } from "node:path";
-import { createGzip } from "node:zlib";
+import { createGzip, gzipSync } from "node:zlib";
 
 const PORT = Number(process.env.PORT ?? 4321);
 const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".xml": "application/xml", ".txt": "text/plain", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".avif": "image/avif", ".woff2": "font/woff2", ".mp4": "video/mp4" };
 const toPattern = (path) => new RegExp(`^${path.replace(/\*/g, ".*")}$`);
 
 const redirects = readFileSync("dist/_redirects", "utf8").split("\n").filter((l) => l.trim() && !l.startsWith("#"))
-  .map((l) => l.trim().split(/\s+/)).map(([from, to, status]) => ({ from: toPattern(from), to, status: Number(status) }));
+  .map((l) => l.trim().split(/\s+/)).map(([from, to, status]) => ({ from: toPattern(from), to, status: Number(status) }))
+  // Netlify drops rules that match their own target, to avoid endless loops.
+  .filter(({ from, to }) => !from.test(to) && !from.test(`${to}/`));
 const headerRules = readFileSync("dist/_headers", "utf8").split(/\n(?=\/)/).map((block) => {
   const [path, ...lines] = block.trim().split("\n");
   return { path: toPattern(path), headers: lines.map((l) => l.trim().match(/^([\w-]+):\s*(.+)$/)).filter(Boolean).map((m) => [m[1], m[2]]) };
@@ -40,6 +42,11 @@ createServer((request, response) => {
     const end = range[2] ? Number(range[2]) : size - 1;
     response.writeHead(206, { "Content-Range": `bytes ${start}-${end}/${size}`, "Content-Length": end - start + 1, "Accept-Ranges": "bytes" });
     return createReadStream(file, { start, end }).pipe(response);
+  }
+  if (type.startsWith("text/html")) {
+    // Netlify removes its form markers when it publishes a page.
+    const page = readFileSync(file, "utf8").replace(/ (data-netlify|netlify-honeypot)="[^"]*"/g, "");
+    return response.setHeader("Content-Encoding", "gzip").end(gzipSync(page));
   }
   if (/text|javascript|json|xml|svg/.test(type)) {
     response.setHeader("Content-Encoding", "gzip");

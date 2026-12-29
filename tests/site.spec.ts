@@ -81,6 +81,10 @@ test("[MEDIA-5] published images carry no EXIF data", async () => {
   expect(tagged).toEqual([]);
 });
 
+test("[CONTACT-1] Netlify can recognise the form in both languages", () => {
+  for (const path of ["/", "/de"]) expect(html(path)).toMatch(/<form name="contact" method="POST" action="[^"]*\/thanks" data-netlify="true" netlify-honeypot="bot-field"/);
+});
+
 test("[SEO-1] titles, descriptions, canonical addresses and share images are sound", () => {
   for (const group of [paths, paths.map(german)]) {
     const titles = new Set<string>(), descriptions = new Set<string>();

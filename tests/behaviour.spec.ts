@@ -70,7 +70,7 @@ test("[NAV-3] unknown addresses answer with 404", async ({ page }) => {
 });
 
 test("[NAV-4] old addresses redirect permanently", async ({ request }) => {
-  for (const [from, to] of [["/freeskating", "/inlineskating"], ["/videos/1snowboard", "/videos"], ["/sitemap.xml", "/sitemap-index.xml"]] as const) {
+  for (const [from, to] of [["/freeskating", "/inlineskating"], ["/videos/1snowboard", "/videos"], ["/videos/home_snowboarding", "/videos"], ["/sitemap.xml", "/sitemap-index.xml"]] as const) {
     const response = await request.get(from, { maxRedirects: 0 });
     expect(response.status(), from).toBe(301);
     expect(response.headers().location).toBe(to);
@@ -224,7 +224,7 @@ test("[SYNERGY-1] selecting a sport names and links its connections", async ({ p
 
 test("[CONTACT-1] the form is labelled, recognisable and honest about the result", async ({ page }) => {
   await page.goto("/#contact");
-  const form = page.locator('form[name="contact"][data-netlify="true"]');
+  const form = page.locator('form[name="contact"]');
   await expect(form.locator('input[name="form-name"]')).toHaveValue("contact");
   await form.getByLabel("Name").fill("Test");
   await form.getByLabel("Email").fill("test@example.com");

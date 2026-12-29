@@ -1,5 +1,6 @@
-/** Sends the form in place and reports the result; typed text survives a failure. */
-const form = document.querySelector<HTMLFormElement>("form[data-netlify]");
+/** Netlify removes its data-netlify marker from published pages, so the form is found by name.
+ *  Sends the form in place and reports the result; typed text survives a failure. */
+const form = document.querySelector<HTMLFormElement>('form[name="contact"]');
 form?.addEventListener("submit", async (event) => {
   event.preventDefault();
   const button = form.querySelector("button")!;

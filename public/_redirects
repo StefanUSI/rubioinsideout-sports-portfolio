@@ -1,4 +1,5 @@
 # Addresses of the previous site
 /freeskating      /inlineskating  301
-/videos/*         /videos         301
+/videos/1snowboard        /videos  301
+/videos/home_snowboarding /videos  301
 /sitemap.xml      /sitemap-index.xml  301
