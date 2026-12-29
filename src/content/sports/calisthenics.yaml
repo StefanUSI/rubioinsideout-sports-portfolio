@@ -5,29 +5,33 @@ effect: grid
 photo: ../../assets/sports/calisthenics/card.jpg
 hero: ../../assets/sports/calisthenics/card.jpg
 skills: { strength: 5, endurance: 2, technique: 3, mentalGame: 3 }
+related: [weightlifting, flowarts, highlining]
+service: coaching
 
 en:
   name: Calisthenics
-  description: "Calisthenics programming, mobility work, and flow sequences that keep adventure athletes strong and agile."
+  title: "Calisthenics Skills and Strength | Stefan Carlen"
+  description: "Calisthenics with Stefan Carlen since 2016: slow muscle-ups, back lever, V-sit, handstand push-ups and weighted pull-ups, all on video."
   card:
-    text: "Mastering bodyweight strength. Static holds and dynamic explosive movements."
-  tagline: "mastering gravity through bodyweight and intent"
-  heading: { lead: "The", accent: "Body", tail: "Speaks" }
+    text: "Muscle-ups, levers and handstand push-ups with your own body weight."
+  photoAlt: "Silhouette of Stefan Carlen holding his body straight out from a post above a lake at sunset"
+  tagline: "moving your own weight"
+  heading: ["Your Body Is the", "Gym"]
   story:
-    - "What draws me to calisthenics is the intimate relationship between mind and body. There's no equipment to hide behind—just you and gravity, figuring out what your body is capable of when your mind is completely focused."
-    - "Every static hold, every handstand, every muscle-up is a conversation with my own potential. I love how progression is so tangible—yesterday I couldn't do it, today I can. That's the magic of bodyweight training: total control over your own advancement, one rep at a time. It's like learning a physical language that only my body understands."
-  gear: "The beauty of calisthenics is its minimalism. A sturdy pull-up bar and a set of gymnastics rings are enough to build an entire practice. Parallettes add depth to your handstand and push work, while resistance bands assist progression on moves you’re still learning. Chalk for grip, comfortable training wear, and a flat surface—that’s all you need to master your own bodyweight."
-  returnLabel: "Training"
+    - "I got into calisthenics in 2016, after a year of training with free weights. You need very little for it, and there is no way to cheat. You can hold the position or you can't."
+    - "I trained slow muscle-ups, the back lever, the V-sit, the shoulder flag and handstand push-ups. At 66 kg I did pull-ups with 40 kg added. Progress takes months, and then one day something works that was impossible the week before."
+  gear: "A pull-up bar and a pair of gymnastic rings are enough to start. Parallettes are easier on the wrists and give you room for handstand push-ups. Resistance bands help with moves you can't do yet, and chalk keeps your hands from slipping."
 
 de:
   name: Calisthenics
-  description: "Calisthenics-Training mit dem eigenen Körpergewicht: Kraft, Beweglichkeit und Skills in Videos."
+  title: "Calisthenics: Skills und Kraft | Stefan Carlen"
+  description: "Calisthenics mit Stefan Carlen seit 2016: langsame Muscle-ups, Back Lever, V-Sit, Handstand-Liegestütze und Klimmzüge mit Gewicht, alles auf Video."
   card:
-    text: "Körpergewichtskraft meistern. Statische Halteübungen und explosive Bewegungen."
-  tagline: "die Schwerkraft durch Körpergewicht und Absicht meistern"
-  heading: { lead: "Der", accent: "Körper", tail: "spricht" }
+    text: "Muscle-ups, Lever und Handstand-Liegestütze mit dem eigenen Körpergewicht."
+  photoAlt: "Silhouette von Stefan Carlen, der seinen Körper an einem Pfosten gestreckt über einem See hält, bei Sonnenuntergang"
+  tagline: "das eigene Gewicht zu beherrschen"
+  heading: ["Der Körper ist das", "Fitnessstudio"]
   story:
-    - "Was mich zur Calisthenics zieht, ist die innige Beziehung zwischen Geist und Körper. Es gibt keine Ausrüstung, hinter der man sich verstecken kann – nur man selbst und die Schwerkraft, die herausfinden, wozu der Körper fähig ist, wenn der Geist vollständig fokussiert ist."
-    - "Jedes statische Halten, jeder Handstand, jedes Muscle-Up ist ein Gespräch mit dem eigenen Potenzial. Ich liebe, wie greifbar der Fortschritt ist – gestern konnte ich es nicht, heute kann ich. Das ist die Magie des Körpergewichtstrainings: totale Kontrolle über die eigene Entwicklung, eine Wiederholung nach der anderen. Es ist wie eine Körpersprache zu lernen, die nur mein Körper versteht."
-  gear: "Die Schönheit von Calisthenics liegt im Minimalismus. Eine stabile Klimmzugstange und ein Paar Turnringe reichen für eine vollständige Trainingsroutine. Parallettes vertiefen das Handstand- und Drucktraining, während Widerstandsbänder bei der Progression helfen. Chalk für den Griff, bequeme Trainingskleidung und eine flache Oberfläche – das ist alles, was man braucht, um das eigene Körpergewicht zu meistern."
-  returnLabel: "Training"
+    - "Zu Calisthenics kam ich 2016, nach einem Jahr Training mit freien Gewichten. Man braucht sehr wenig dafür, und schummeln geht nicht. Entweder man hält die Position oder nicht."
+    - "Ich habe langsame Muscle-ups, den Back Lever, den V-Sit, die Shoulder Flag und Handstand-Liegestütze trainiert. Mit 66 kg Körpergewicht habe ich Klimmzüge mit 40 kg Zusatzgewicht gemacht. Fortschritt dauert Monate, und dann klappt eines Tages etwas, das in der Woche davor noch unmöglich war."
+  gear: "Für den Anfang reichen eine Klimmzugstange und ein Paar Turnringe. Parallettes schonen die Handgelenke und geben Platz für Handstand-Liegestütze. Widerstandsbänder helfen bei Übungen, die du noch nicht schaffst, und mit Magnesium rutschst du nicht ab."

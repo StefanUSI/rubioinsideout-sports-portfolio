@@ -18,7 +18,7 @@ const list = sports.flatMap((s) => videos.filter((v) => v.sport === s.id));
   <div class="container-page py-16 md:py-24">
     <Heading parts={t.heading} level={1} class="mb-8" />
     <p class="max-w-2xl text-lg">{t.text} {t.privacy}</p>
-    <div class="needs-js my-12 flex flex-wrap gap-3" role="group" aria-label={t.filter} data-filter>
+    <div class="needs-js rail my-12 flex flex-wrap gap-3" role="group" aria-label={t.filter} data-filter>
       <button type="button" class="chip" aria-pressed="true" data-show="">{t.all}</button>
       {sports.map((s) => <button type="button" class="chip" aria-pressed="false" data-show={s.id}>{s.data[locale].name}</button>)}
     </div>

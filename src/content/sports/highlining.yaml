@@ -6,31 +6,34 @@ photo: ../../assets/sports/highlining/card.jpg
 hero: ../../assets/sports/highlining/card.jpg
 clip: highlining
 skills: { strength: 3, endurance: 3, technique: 4, mentalGame: 5 }
+related: [mountaineering, freediving, flowarts]
 
 en:
   name: Highlining
-  description: "Highlining chronicles through Swiss gorges with rigging notes, safety reminders, and mindfulness cues."
+  title: "Highlining and Slacklining | Stefan Carlen"
+  description: "From the first slackline steps in 2019 to a highline 60 metres above the ground: Stefan Carlen on balance, nerves and safe rigging, with videos."
   card:
     note: "Slacklining"
-    text: "Finding stillness on a vibrating line. High-altitude focus and ground-level flow."
-  tagline: "absolute focus—where mind becomes one with fiber"
-  heading: { lead: "Mental", accent: "Mastery" }
+    text: "Walking a narrow line, from knee height to 60 metres up."
+  photoAlt: "Stefan Carlen balancing on a highline, knees bent and arms raised, against a grey sky"
+  tagline: "staying calm on a thin line"
+  heading: ["Sixty Metres", "Up"]
   story:
-    - "Highlining is where I've found the deepest sense of calm under extreme conditions. Walking an inch-wide line suspended hundreds of meters above the ground forces you to surrender all control except for what's in your mind. There's no room for distraction or doubt."
-    - "What I love about it is the clarity it brings. When you're up there, with nothing but the webbing beneath your feet and the air all around you, your mind becomes perfectly still. All the noise of everyday life disappears. You're completely present, completely focused, completely alive."
-  gear: "Highlining requires specialized, rigorously inspected equipment. The webbing itself—typically one-inch polyester or nylon—is tensioned between bombproof anchors with ratchets or pulleys. A climbing harness and leash keep you attached at all times, connected via certified carabiners. Tree protectors and backup lines add redundancy. Every piece is load-rated and regularly retired—there is zero margin for equipment failure at height."
-  returnLabel: "Lower Ground"
+    - "I first stepped onto a slackline in 2019. Five years later I walked my first highline, about 60 metres above the ground. The balance is the same. Your head is what makes the difference."
+    - "Up there I breathe, look ahead and take one step at a time. As soon as I think about something else, I'm hanging in the leash. When it works, everything gets very quiet."
+  gear: "The webbing is usually 25 mm wide and rigged together with a backup line. You wear a climbing harness and stay connected to the line with a leash the whole time. Rigging belongs in experienced hands. Go with people who know what they are doing, and check every piece before you walk."
 
 de:
   name: Highlining
-  description: "Highlining über Schluchten und Bergen: mentale Stärke, Sicherheit, Ausrüstung und Videos."
+  title: "Highlining und Slacklining | Stefan Carlen"
+  description: "Von den ersten Schritten auf der Slackline 2019 bis zur Highline 60 Meter über dem Boden: Stefan Carlen über Balance, Nerven und Sicherheit."
   card:
     note: "Slacklining"
-    text: "Ruhe finden auf einer schwingenden Leine. Fokus in der Höhe und Flow am Boden."
-  tagline: "absolute Konzentration – wo Geist und Faser eins werden"
-  heading: { lead: "Mentale", accent: "Meisterschaft" }
+    text: "Auf einem schmalen Band gehen, von Kniehöhe bis 60 Meter über dem Boden."
+  photoAlt: "Stefan Carlen balanciert mit gebeugten Knien und erhobenen Armen auf einer Highline vor grauem Himmel"
+  tagline: "auf einem schmalen Band ruhig zu bleiben"
+  heading: ["Sechzig Meter", "über Boden"]
   story:
-    - "Highlining ist der Ort, wo ich die tiefste Ruhe unter extremen Bedingungen gefunden habe. Auf einer fingerbreiten Linie zu gehen, die hunderte Meter über dem Boden schwebt, zwingt dazu, jede Kontrolle aufzugeben ausser der im eigenen Geist. Kein Raum für Ablenkung oder Zweifel."
-    - "Was ich daran liebe, ist die Klarheit, die es bringt. Wenn man dort oben ist, mit nichts als dem Band unter den Füssen und der Luft ringsum, wird der Geist vollkommen still. Der ganze Lärm des Alltags verschwindet. Man ist vollständig präsent, vollständig fokussiert, vollständig lebendig."
-  gear: "Highlining erfordert spezialisierte, streng geprüfte Ausrüstung. Das Band selbst – typischerweise ein Zoll breites Polyester oder Nylon – wird zwischen bombensicheren Ankern mit Ratschen oder Flaschenzügen gespannt. Ein Klettergurt und eine Leash halten jederzeit fest, verbunden über zertifizierte Karabiner. Baumschutz und Backup-Lines sorgen für Redundanz. Jedes Teil ist lastgeprüft und wird regelmässig aussortiert – bei Höhe gibt es null Spielraum für Materialversagen."
-  returnLabel: "Boden"
+    - "2019 stand ich zum ersten Mal auf einer Slackline. Fünf Jahre später bin ich meine erste Highline gelaufen, rund 60 Meter über dem Boden. Das Gleichgewicht ist dasselbe. Den Unterschied macht der Kopf."
+    - "Oben atme ich, schaue nach vorne und mache einen Schritt nach dem anderen. Sobald ich an etwas anderes denke, hänge ich in der Leash. Wenn es klappt, wird alles sehr still."
+  gear: "Das Band ist meistens 25 mm breit und wird zusammen mit einer Backup-Leine gespannt. Du trägst einen Klettergurt und bist die ganze Zeit mit einer Leash gesichert. Der Aufbau gehört in erfahrene Hände. Geh mit Leuten, die wissen, was sie tun, und kontrolliere jedes Teil, bevor du losläufst."

@@ -7,43 +7,36 @@ hero: ../../assets/sports/freediving/card.jpg
 clip: freediving
 waves: true
 skills: { strength: 1, endurance: 5, technique: 5, mentalGame: 5 }
+related: [highlining, pumpfoiling, mountaineering]
 
 en:
   name: Freediving
-  description: "Blue-water freediving trips, breathwork insights, and cinematic captures from coastlines around the world."
+  title: "Freediving to 30 Metres on One Breath | Stefan Carlen"
+  description: "Certified freediver Stefan Carlen on diving to 30 metres on one breath, staying calm under water and meeting manta rays at Nusa Penida."
   card:
-    text: "Exploring the ocean depths on a single breath. Pure silence and underwater peace."
-  tagline: "listening to the depth—one breath, infinite presence"
-  heading: { lead: "The", accent: "Beauty" }
-  subheading: "of freediving"
+    text: "Down to 30 metres and back up on a single breath."
+  photoAlt: "Freediver with long fins gliding through deep blue water"
+  tagline: "letting go on one breath"
+  heading: ["One Breath,", "30 Metres"]
   story:
-    - "When I'm underwater with only a single breath, everything else disappears. No phone, no worries, no noise—just me, the silence, and the infinite blue. That moment when I let go of conscious breathing and enter a state of complete calm is what I live for. It's pure meditation."
-    - "I love freediving because it forces you to be present in a way few things can. You can't overthink when your oxygen is limited. You can't be distracted. Your mind becomes a calm, steady instrument focused on one thing: the present moment. And in that presence, something magical happens—you become truly connected to the ocean."
-    - "There's also a challenge that excites me. Pushing your depth safely, understanding your body's response, training your mind to stay relaxed under stress. Every dive I push a little deeper, stay a little longer, find a little more control. It's exploration in the purest sense—discovering what you're capable of when you trust yourself and respect the ocean."
-    - "What keeps calling me back to the water is simple: the feeling that I'm part of something larger than myself. Down there, in that blue world, I feel more alive than anywhere else on Earth."
-  gear: "Freediving demands equipment designed for minimal drag and maximum efficiency. A low-volume mask reduces equalization effort, while long bi-fins or a monofin convert leg power into smooth propulsion. A well-fitted wetsuit maintains warmth without restricting the diaphragm, and a rubber weight belt fine-tunes buoyancy. A freediving computer tracks depth and time, and a safety lanyard keeps you connected to the line. Every gram matters when you’re working on a single breath."
-  returnLabel: "The Surface"
-  certificate:
-    level: "Level 2"
-    role: "Freediver"
-    text: "Certified to dive to depths of 20+ meters on a single breath. Trained in rescue protocols, equalization techniques, and breath-hold physiology."
+    - "Freediving means going down on a single breath. At Nusa Penida in Indonesia I reached 30 metres by pulling myself down the rope, which is called free immersion. With fins I went to 25 metres there, with manta rays nearby."
+    - "Strength doesn't help much. The calmer you are, the less oxygen you use. So a lot of the training is about relaxing, equalising in time and knowing when to turn around."
+    - "What I like most is the quiet. For the length of a dive there is nothing else to deal with."
+  gear: "A low-volume mask needs less air to equalise, and long fins move you with little effort. You also need a snorkel, a wetsuit that doesn't press on your chest, a rubber weight belt and a dive computer. On the line you wear a lanyard. The most important rule needs no gear at all: never dive alone."
+  certificate: { level: "Level 2", role: "Freediver", text: "Certified for dives beyond 20 metres, with training in rescue, equalisation and breath-hold physiology." }
 
 de:
   name: Freitauchen
-  description: "Freitauchen im Blauwasser: Atemtechnik, Tieftauchgänge und Aufnahmen von Küsten rund um die Welt."
+  title: "Freitauchen auf 30 Meter | Stefan Carlen"
+  description: "Stefan Carlen ist zertifizierter Freitaucher: mit einem Atemzug auf 30 Meter, ruhig bleiben unter Wasser und Mantarochen vor Nusa Penida."
   card:
-    text: "Mit einem einzigen Atemzug die Tiefe des Ozeans erkunden. Pure Stille und Frieden unter Wasser."
-  tagline: "auf die Tiefe hören – ein Atemzug, unendliche Gegenwart"
-  heading: { lead: "Die", accent: "Schönheit" }
-  subheading: "des Freitauchens"
+    text: "Mit einem einzigen Atemzug auf 30 Meter und wieder hoch."
+  photoAlt: "Freitaucher mit langen Flossen gleitet durch tiefblaues Wasser"
+  tagline: "mit einem Atemzug loszulassen"
+  heading: ["Ein Atemzug,", "30 Meter"]
   story:
-    - "Wenn ich unter Wasser bin mit nur einem einzigen Atemzug, verschwindet alles andere. Kein Telefon, keine Sorgen, kein Lärm – nur ich, die Stille und das unendliche Blau. Dieser Moment, wenn ich das bewusste Atmen loslasse und in einen Zustand vollständiger Ruhe eintrete, ist das, wofür ich lebe. Es ist pure Meditation."
-    - "Ich liebe das Freitauchen, weil es dich zwingt, präsent zu sein wie kaum etwas anderes. Man kann nicht zu viel nachdenken, wenn der Sauerstoff begrenzt ist. Man kann sich nicht ablenken lassen. Der Geist wird zu einem ruhigen, stabilen Instrument, das sich auf eine Sache konzentriert: den gegenwärtigen Moment. Und in dieser Präsenz geschieht etwas Magisches – man wird wirklich mit dem Ozean verbunden."
-    - "Es gibt auch eine Herausforderung, die mich begeistert. Die Tiefe sicher ausreizen, die Reaktionen des eigenen Körpers verstehen, den Geist trainieren, unter Stress entspannt zu bleiben. Bei jedem Tauchgang tauche ich etwas tiefer, bleibe etwas länger, finde etwas mehr Kontrolle. Es ist Erkundung im reinsten Sinne – die Entdeckung, wozu man fähig ist, wenn man sich selbst vertraut und den Ozean respektiert."
-    - "Was mich immer wieder ans Wasser zieht, ist einfach: das Gefühl, Teil von etwas Grösserem als mir selbst zu sein. Da unten, in dieser blauen Welt, fühle ich mich lebendiger als irgendwo sonst auf der Erde."
-  gear: "Freitauchen erfordert Ausrüstung, die auf minimalen Widerstand und maximale Effizienz ausgelegt ist. Eine Low-Volume-Maske reduziert den Druckausgleichsaufwand, während lange Bi-Flossen oder eine Monoflosse die Beinkraft in sanften Vortrieb umwandeln. Ein gut sitzender Neoprenanzug hält warm, ohne das Zwerchfell einzuschränken, und ein Gummi-Bleigurt justiert den Auftrieb. Ein Freitauch-Computer erfasst Tiefe und Zeit, und eine Sicherheitsleine hält die Verbindung zur Leine. Jedes Gramm zählt bei einem einzigen Atemzug."
-  returnLabel: "Die Oberfläche"
-  certificate:
-    level: "Level 2"
-    role: "Freitaucher"
-    text: "Zertifiziert für Tauchgänge bis zu einer Tiefe von über 20 Metern mit einem einzigen Atemzug. Ausgebildet in Rettungsprotokollen, Druckausgleichstechniken und Atemhalte-Physiologie."
+    - "Beim Freitauchen geht man mit einem einzigen Atemzug nach unten. Vor Nusa Penida in Indonesien habe ich mich am Seil auf 30 Meter gezogen, das nennt sich Free Immersion. Mit Flossen war ich dort auf 25 Metern, mit Mantarochen in der Nähe."
+    - "Kraft hilft wenig. Je ruhiger man ist, desto weniger Sauerstoff braucht man. Im Training geht es deshalb viel ums Entspannen, um den rechtzeitigen Druckausgleich und darum zu wissen, wann man umkehrt."
+    - "Am besten gefällt mir die Stille. Solange der Tauchgang dauert, gibt es sonst nichts zu tun."
+  gear: "Eine Maske mit wenig Volumen braucht weniger Luft für den Druckausgleich, lange Flossen bringen dich mit wenig Aufwand voran. Dazu kommen Schnorchel, ein Neoprenanzug, der nicht auf die Brust drückt, ein Bleigurt aus Gummi und ein Tauchcomputer. Am Seil trägst du eine Sicherungsleine. Die wichtigste Regel braucht keine Ausrüstung: nie allein tauchen."
+  certificate: { level: "Level 2", role: "Freitaucher", text: "Zertifiziert für Tauchgänge über 20 Meter, mit Ausbildung in Rettung, Druckausgleich und Physiologie des Atemanhaltens." }

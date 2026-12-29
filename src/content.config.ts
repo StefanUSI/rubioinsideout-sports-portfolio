@@ -1,4 +1,4 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { z } from "astro/zod";
 import { glob } from "astro/loaders";
 
@@ -8,14 +8,17 @@ const rating = z.number().int().min(1).max(5);
 /** Text of a sport in one language. Both languages are mandatory. */
 const text = z.strictObject({
   name: z.string(),
+  /** Search result headline. */
+  title: z.string().max(60),
   description: z.string().max(155),
   card: z.strictObject({ note: z.string().optional(), text: z.string() }),
+  photoAlt: z.string(),
+  /** Continues "The art of …" / "Die Kunst, …". */
   tagline: z.string(),
-  heading: z.strictObject({ lead: z.string(), accent: z.string(), tail: z.string().optional() }),
-  subheading: z.string().optional(),
+  /** Two parts; the second takes the accent colour. */
+  heading: z.tuple([z.string(), z.string()]),
   story: z.array(z.string()).min(1),
   gear: z.string(),
-  returnLabel: z.string(),
   certificate: z.strictObject({ level: z.string(), role: z.string(), text: z.string() }).optional(),
 });
 
@@ -36,6 +39,10 @@ const sports = defineCollection({
       clip: z.string().optional(),
       waves: z.boolean().default(false),
       skills: z.strictObject({ strength: rating, endurance: rating, technique: rating, mentalGame: rating }),
+      /** Sports to suggest next, by file name. */
+      related: z.array(reference("sports")).min(2).max(3),
+      /** Matching offer from src/data/services.ts. */
+      service: z.enum(["coaching", "pumpfoil", "viaferrata"]).optional(),
       cities: z.array(z.strictObject({ name: z.string(), lat: z.number().min(-90).max(90), lon: z.number().min(-180).max(180) })).optional(),
       en: text,
       de: text,

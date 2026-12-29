@@ -93,6 +93,49 @@ test("[MEDIA-1] the home hero moves on when a clip ends and on click", async ({ 
   await expect(page.locator("hero-clip video")).toHaveCount(1, { timeout: 15_000 });
 });
 
+test("[MEDIA-1] visits start with different clips", async ({ page }) => {
+  const first = new Set<string>();
+  page.on("request", (r) => { if (r.url().endsWith(".mp4")) first.add(r.url()); });
+  // Eleven clips: eight visits starting with the same one would mean the order is fixed.
+  for (let visit = 0; visit < 8; visit++) { await page.goto("/"); await expect(video(page)).toBeAttached(); }
+  expect(first.size).toBeGreaterThan(1);
+});
+
+test("[MEDIA-6] the hero turns to colour, by hover or by itself on touch screens", async ({ page }) => {
+  await page.goto("/");
+  const filter = () => page.locator(".hero .film").last().evaluate((el) => getComputedStyle(el).filter);
+  await page.mouse.move(700, 850);
+  await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+  if (isPhone()) {
+    expect(await filter()).toContain("grayscale");
+    await expect.poll(filter, { timeout: 8_000 }).toBe("none");
+  } else {
+    await page.waitForTimeout(3000);
+    expect(await filter()).toBe("grayscale(1)");
+    await page.mouse.move(700, 300);
+    await expect.poll(filter).toBe("none");
+  }
+});
+
+test("[LAYOUT-1] phones get a compact layout made for swiping", async ({ page }) => {
+  test.skip(!isPhone(), "phones only");
+  await page.goto("/");
+  const [a, b, c] = await Promise.all([0, 1, 2].map((i) => page.locator("#sports li").nth(i).boundingBox()));
+  expect(a!.y).toBeCloseTo(b!.y, 0);
+  expect(c!.y).toBeGreaterThan(a!.y);
+  const swipes = (selector: string) => page.locator(selector).evaluate((el) => el.scrollWidth > el.clientWidth + 50);
+  expect(await swipes("#videos .rail")).toBe(true);
+  await page.goto("/handstands");
+  expect(await swipes("photo-gallery .rail >> nth=1")).toBe(true);
+});
+
+test("[LAYOUT-2] large monitors get a larger layout", async ({ page }) => {
+  test.skip(isPhone(), "desktop only");
+  await page.setViewportSize({ width: 2560, height: 1440 });
+  await page.goto("/");
+  expect((await page.locator("#sports").boundingBox())!.width).toBeGreaterThan(1700);
+});
+
 test("[MEDIA-2] no video loads for visitors who prefer less", async ({ browser }) => {
   for (const setup of ["reduced motion", "save data"]) {
     const page = await browser.newPage(setup === "reduced motion" ? { reducedMotion: "reduce" } : {});
@@ -172,7 +215,7 @@ test("[SYNERGY-1] selecting a sport names and links its connections", async ({ p
   const map = page.locator("synergy-map");
   await map.getByRole("button", { name: "Skiing" }).click();
   const result = map.locator("[data-result]");
-  await expect(result).toContainText("Skiing connects to");
+  await expect(result).toContainText("Skiing goes well with");
   await expect(result.locator('[data-kind="direct"] a')).toHaveText(["Snowboarding", "Inline Skating"]);
   await expect(result.getByRole("link", { name: "Snowboarding" })).toHaveAttribute("href", "/snowboarding");
   await map.getByRole("button", { name: "Skiing" }).click();
@@ -217,7 +260,7 @@ test("[A11Y-2] no page scrolls sideways at 320 px", async ({ page }) => {
   for (const path of [...templates, "/mountaineering", "/de/calisthenics", "/de/weightlifting", "/de/privacy", "/de/services"]) {
     await page.goto(path);
     const wide = await page.evaluate(() => [...document.querySelectorAll("main *, header *, footer *")]
-      .filter((el) => !el.closest(".marquee, .effect, .loops, [popover], hero-clip, .sr-only") && el.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
+      .filter((el) => !el.closest(".rail > *, .marquee, .effect, .loops, [popover], hero-clip, .sr-only") && el.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
       .slice(0, 3).map((el) => `${el.tagName}.${el.className}`));
     expect(wide, path).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBe(0);

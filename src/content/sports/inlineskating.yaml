@@ -18,31 +18,34 @@ cities:
   - { name: Oaxaca, lat: 17.07, lon: -96.7 }
   - { name: Kuala Lumpur, lat: 3.14, lon: 101.7 }
   - { name: Doha, lat: 25.29, lon: 51.53 }
+related: [iceskating, surfskating, skiing]
 
 en:
   name: Inline Skating
-  description: "Fluid inline skating sessions mixing aggressive, wizard, and speed skating in cities around the world."
+  title: "Inline Skating in Cities Worldwide | Stefan Carlen"
+  description: "Freeskating, wizard and aggressive skating with Stefan Carlen: city tours through Paris, Munich, Doha, Kuala Lumpur and Lima, all on video."
   card:
     note: "Freeskating, Aggressive, Wizard"
-    text: "Blading through the city streets. Speed, flow, and technical tricks on eight wheels."
-  tagline: "cruising on the streets, seamlessly blending into traffic"
-  heading: { lead: "The", accent: "Poetry", tail: "of Wheels" }
+    text: "Getting to know cities on eight wheels."
+  photoAlt: "Stefan Carlen jumping on inline skates in front of a fountain and church towers"
+  tagline: "finding a way through the city"
+  heading: ["Every City Is a", "Skatepark"]
   story:
-    - "I fell in love with inline skating on city streets. There's a unique freedom in exploring urban space on eight wheels—finding lines through architecture that most people never notice. It's detective work mixed with pure flow. You're reading the city like a map of possibilities."
-    - "What keeps me coming back is the speed combined with technical precision. You're constantly making micro-adjustments, feeling the pavement through your boots, responding to every texture change. And there's a meditative quality to it—rolling through the city at night with nothing but the sound of wheels and the rush of air."
-  gear: "Urban inline skating centers on a hard-shell boot with a responsive frame—typically 4×80mm wheels for the perfect balance of speed and maneuverability. A certified helmet and wrist guards are non-negotiable for street sessions, with knee and elbow pads for aggressive riding. Bearings and wheel hardness can be tuned to your surface and style. The right setup disappears beneath you, letting the city become your only focus."
-  returnLabel: "The Streets"
+    - "When I travel, my skates come along. I have skated through Paris, Munich, Bergamo, Bordeaux, Doha, Singapore, Melaka, Kuala Lumpur and Lima, and along the French coast from Hossegor to Saint-Jean-de-Luz. You cover more ground than on foot and see more than from a bus."
+    - "In Zürich there is the Monday Night Skating, where a big group rolls through the city together. The rest of the time I mix freeskating, wizard and aggressive skating, depending on the ground and my mood."
+  gear: "For the city, a hard boot with four 80 mm wheels is a good all-rounder: quick enough to get somewhere, short enough to turn. Softer wheels grip better and swallow rough asphalt. Wear a helmet and wrist guards, and add knee and elbow pads for aggressive skating."
 
 de:
   name: Inline-Skating
-  description: "Inline-Skating in Städten rund um die Welt: Freeskating, Aggressive und Wizard Skating mit Videos."
+  title: "Inline-Skating in Städten weltweit | Stefan Carlen"
+  description: "Freeskating, Wizard und Aggressive Skating mit Stefan Carlen: Stadttouren durch Paris, München, Doha, Kuala Lumpur und Lima, alle auf Video."
   card:
     note: "Freeskating, Aggressive, Wizard"
-    text: "Auf Rollen durch die Stadt. Tempo, Flow und technische Tricks auf acht Rädern."
-  tagline: "durch die Strassen gleiten, nahtlos im Verkehr aufgehen"
-  heading: { lead: "Die", accent: "Poesie", tail: "der Räder" }
+    text: "Städte auf acht Rollen kennenlernen."
+  photoAlt: "Stefan Carlen springt auf Inlineskates vor einem Brunnen und Kirchtürmen"
+  tagline: "einen Weg durch die Stadt zu finden"
+  heading: ["Jede Stadt ist ein", "Skatepark"]
   story:
-    - "Ich verliebte mich ins Inline-Skaten auf Stadtstrassen. Es gibt eine einzigartige Freiheit darin, den Stadtraum auf acht Rollen zu erkunden – Linien durch die Architektur zu finden, die die meisten Menschen nie bemerken. Es ist Detektivarbeit vermischt mit purem Flow. Man liest die Stadt wie eine Karte voller Möglichkeiten."
-    - "Was mich immer wieder zurückzieht, ist die Geschwindigkeit kombiniert mit technischer Präzision. Man macht ständig Mikro-Anpassungen, spürt das Pflaster durch die Schuhe, reagiert auf jede Texturänderung. Und es hat eine meditative Qualität – nachts durch die Stadt rollen, mit nichts als dem Geräusch der Rollen und dem Rauschen der Luft."
-  gear: "Urbanes Inline-Skaten basiert auf einem Hardshell-Schuh mit reaktionsschnellem Frame – typischerweise 4×80mm Rollen für die perfekte Balance aus Geschwindigkeit und Wendigkeit. Ein zertifizierter Helm und Handgelenkschoner sind Pflicht für Street-Sessions, mit Knie- und Ellbogenschonern für aggressives Fahren. Kugellager und Rollenhärte lassen sich auf Untergrund und Stil abstimmen. Das richtige Setup verschwindet unter dir und lässt die Stadt zum einzigen Fokus werden."
-  returnLabel: "Die Strassen"
+    - "Wenn ich reise, sind die Skates dabei. Ich bin durch Paris, München, Bergamo, Bordeaux, Doha, Singapur, Melaka, Kuala Lumpur und Lima gefahren und der französischen Küste entlang von Hossegor bis Saint-Jean-de-Luz. Man kommt weiter als zu Fuss und sieht mehr als aus dem Bus."
+    - "In Zürich gibt es das Monday Night Skating, bei dem eine grosse Gruppe zusammen durch die Stadt rollt. Sonst mische ich Freeskating, Wizard und Aggressive, je nach Untergrund und Laune."
+  gear: "Für die Stadt ist ein harter Schuh mit vier 80-mm-Rollen ein guter Allrounder: schnell genug, um voranzukommen, und kurz genug, um zu drehen. Weichere Rollen haben mehr Grip und schlucken rauen Asphalt. Trag Helm und Handgelenkschoner, für Aggressive Skating auch Knie- und Ellbogenschoner."

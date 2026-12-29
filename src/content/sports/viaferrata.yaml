@@ -7,29 +7,33 @@ hero: ../../assets/sports/viaferrata/hero.jpg
 clip: viaferrata
 focus: "50% 70%"
 skills: { strength: 3, endurance: 3, technique: 2, mentalGame: 3 }
+related: [mountaineering, highlining, calisthenics]
+service: viaferrata
 
 en:
   name: Via Ferrata
-  description: "Via ferrata guides, photos, and prep tips for navigating exposed steel rungs and alpine ridgelines."
+  title: "Via Ferrata San Salvatore, Lugano | Stefan Carlen"
+  description: "Via ferrata with Stefan Carlen: the San Salvatore route above Lugano, what to expect, which gear you need and how to book a guided climb."
   card:
-    text: "Conquering vertical rock faces on 'iron paths'. A thrilling blend of hiking and climbing on steel cables and ladders."
-  tagline: "iron pathways—where ancient rock meets human spirit"
-  heading: { lead: "Vertical", accent: "Presence" }
+    text: "Steep rock, steel cable and Lake Lugano below."
+  photoAlt: "Stefan Carlen leaning out from a rock face on a via ferrata, a town in the valley far below"
+  tagline: "climbing on iron"
+  heading: ["Lake Lugano", "Below"]
   story:
-    - "Via Ferrata calls to me because of the unique relationship it creates between my body and vertical rock. Hundreds of meters above the ground, attached to iron rungs bolted into stone, I find a clarity that comes from pure focus. The exposure strips away everything else."
-    - "What I love is how it democratizes verticality—you don't need elite climbing skills to experience the profound presence of being on a sheer cliff face. Every rung is a decision, every meter is a meditation. That's where I feel most alive."
-  gear: "Via Ferrata requires a certified climbing helmet, a sit harness, and a dedicated via ferrata lanyard set with energy absorber—the critical piece that arrests a fall on the steel cable. Sturdy approach shoes or mountaineering boots with stiff soles grip iron rungs and rock confidently. Reinforced gloves protect hands from metal abrasion. Every component is rated to withstand fall forces well beyond body weight."
-  returnLabel: "Valley Floor"
+    - "A via ferrata is a route up a rock face with a steel cable, rungs and ladders fixed to the wall. You are clipped in the whole time, so you can climb steep terrain without being an experienced climber."
+    - "I guide on the San Salvatore above Lugano. You climb with the city and the lake below you. Parts of it are steep and exposed, so you should be fit and comfortable with heights."
+  gear: "You need a climbing harness, a helmet and a via ferrata set with an energy absorber. Ordinary slings are no replacement, because they don't soften a fall. Gloves protect your hands from the cable, and stiff soles stand better on the rungs. Stay off the route when thunderstorms are forecast."
 
 de:
   name: Klettersteig
-  description: "Klettersteige in der Schweiz: Eindrücke, Ausrüstung und Tipps für ausgesetzte Wege aus Eisen und Fels."
+  title: "Klettersteig San Salvatore, Lugano | Stefan Carlen"
+  description: "Klettersteig mit Stefan Carlen: die Route am San Salvatore über Lugano, was dich erwartet, was du brauchst und wie du eine Begleitung buchst."
   card:
-    text: "Senkrechte Felswände auf «Eisenwegen» bezwingen. Eine packende Mischung aus Wandern und Klettern an Stahlseilen und Leitern."
-  tagline: "eiserne Pfade – wo uralter Fels auf menschlichen Geist trifft"
-  heading: { lead: "Vertikale", accent: "Präsenz" }
+    text: "Steiler Fels, Stahlseil und unten der Luganersee."
+  photoAlt: "Stefan Carlen lehnt sich an einem Klettersteig aus der Felswand, tief unten im Tal liegt eine Stadt"
+  tagline: "auf Eisen zu klettern"
+  heading: ["Unten liegt der", "Luganersee"]
   story:
-    - "Klettersteig zieht mich an wegen der einzigartigen Beziehung, die er zwischen meinem Körper und vertikalem Fels schafft. Hunderte Meter über dem Boden, befestigt an eisernen Klammern, die in Stein eingebohrt sind, finde ich eine Klarheit, die aus reinem Fokus entsteht. Die Exposition lässt alles andere fallen."
-    - "Was ich liebe, ist, wie es die Vertikalität demokratisiert – man braucht keine Elite-Kletterkenntnisse, um das tiefe Präsenzgefühl auf einem senkrechten Fels zu erleben. Jeder Bolzen ist eine Entscheidung, jeder Meter eine Meditation. Das ist der Ort, wo ich mich am lebendigsten fühle."
-  gear: "Für Via Ferrata braucht man einen zertifizierten Kletterhelm, einen Sitzgurt und ein Klettersteigset mit Bandfalldämpfer – das entscheidende Element, das einen Sturz am Stahlseil abfängt. Stabile Zustiegsschuhe oder Bergschuhe mit steifer Sohle greifen sicher auf Eisensprossen und Fels. Verstärkte Handschuhe schützen die Hände vor Metallabrieb. Jede Komponente ist auf Sturzbelastungen weit über dem Körpergewicht ausgelegt."
-  returnLabel: "Talgrund"
+    - "Ein Klettersteig ist eine Route durch eine Felswand, in der Stahlseil, Tritte und Leitern fest montiert sind. Man ist die ganze Zeit gesichert und kann so auch steiles Gelände begehen, ohne viel Klettererfahrung zu haben."
+    - "Ich begleite dich am San Salvatore über Lugano. Beim Klettern liegen die Stadt und der See unter dir. Einige Stellen sind steil und ausgesetzt, du solltest also fit und schwindelfrei sein."
+  gear: "Du brauchst einen Klettergurt, einen Helm und ein Klettersteigset mit Falldämpfer. Normale Schlingen sind kein Ersatz, weil sie einen Sturz nicht abfedern. Handschuhe schützen vor dem Stahlseil, und mit steifen Sohlen stehst du besser auf den Tritten. Bei Gewittergefahr bleibst du unten."

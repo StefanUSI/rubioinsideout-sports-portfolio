@@ -1,7 +1,7 @@
 /** Brand facts. Everything that names the site, its author or its channels. */
 export const site = {
   url: "https://rubioinsideout.ch",
-  brand: "rubioinsideout",
+  brand: "RubioInsideOut",
   author: "Stefan Carlen",
   jobTitle: "Multi-sport athlete & content creator",
   social: {

@@ -6,29 +6,33 @@ photo: ../../assets/sports/weightlifting/card.jpg
 hero: ../../assets/sports/weightlifting/hero.jpg
 clip: weightlifting
 skills: { strength: 5, endurance: 1, technique: 3, mentalGame: 3 }
+related: [calisthenics, skiing, highlining]
+service: coaching
 
 en:
   name: Weightlifting
-  description: "Weightlifting technique and heavy lifts, from the big barbell basics to clean, powerful execution."
+  title: "Squat, Bench Press and Deadlift | Stefan Carlen"
+  description: "How Stefan Carlen trained with the barbell: squat, bench press and deadlift in a 5x5 plan, with a 160 kg deadlift and 110 kg bench press on video."
   card:
-    text: "The pursuit of raw strength. Perfecting the Olympic lifts with power and grace."
-  tagline: "perfect form—transforming force into grace under load"
-  heading: { lead: "The", accent: "Perfect", tail: "Lift" }
+    text: "Squat, bench press and deadlift with the barbell."
+  photoAlt: "Stefan Carlen at the top of a deadlift with a loaded barbell and a wide stance"
+  tagline: "lifting heavy with good form"
+  heading: ["The Bar Goes Up or It", "Doesn't"]
   story:
-    - "Weightlifting fascinates me because it's the ultimate blend of power and precision. There's nothing ambiguous about it—you either lift the weight or you don't. But what I love is the craft of finding the perfect technique to make heavy weight feel light."
-    - "Every session is me learning my body better—how to generate power from the ground up, how to position myself for maximum efficiency, how to maintain focus under extreme load. It's deeply technical, incredibly challenging, and absolutely rewarding when it all clicks."
-  gear: "Olympic weightlifting centers on a quality barbell—20kg for men, 15kg for women—with calibrated bumper plates that can be safely dropped from overhead. Lifting shoes with a raised heel and rigid sole provide the ankle mobility and stable base essential for deep squats. Wrist wraps support under heavy loads, a leather belt braces the core for max-effort lifts, and chalk ensures a secure grip. Simplicity is the point—every tool earns its place."
-  returnLabel: "The Arena"
+    - "In 2014 I walked into a gym for the first time. A year later I left the machines and trained squat, bench press and deadlift with free weights, five sets of five."
+    - "My heaviest lifts on video are a 160 kg deadlift and a 110 kg bench press, both at around 72 kg body weight. What I like about it is how clear it is. And with good technique, the same weight feels lighter."
+  gear: "A barbell, plates and a rack cover almost everything. Flat shoes are best for deadlifts, a raised heel helps with squats. A belt and chalk make sense once the weights get heavy. Before that, the money is better spent on someone who looks at your technique."
 
 de:
   name: Gewichtheben
-  description: "Gewichtheben: Technik, Ausrüstung und schwere Lifts mit der Langhantel, sauber ausgeführt."
+  title: "Kniebeuge, Bankdrücken, Kreuzheben | Stefan Carlen"
+  description: "So hat Stefan Carlen mit der Langhantel trainiert: Kniebeuge, Bankdrücken und Kreuzheben im 5x5-Plan, mit 160 kg Kreuzheben und 110 kg Bankdrücken."
   card:
-    text: "Das Streben nach roher Kraft. Die olympischen Lifts mit Power und Eleganz perfektionieren."
-  tagline: "perfekte Form – Kraft in Anmut unter Last verwandeln"
-  heading: { lead: "Der", accent: "Perfekte", tail: "Lift" }
+    text: "Kniebeuge, Bankdrücken und Kreuzheben mit der Langhantel."
+  photoAlt: "Stefan Carlen am höchsten Punkt eines Kreuzhebens mit beladener Langhantel und breitem Stand"
+  tagline: "schwer und sauber zu heben"
+  heading: ["Die Stange geht hoch", "oder nicht"]
   story:
-    - "Gewichtheben fasziniert mich, weil es die ultimative Mischung aus Kraft und Präzision ist. Es gibt keine Zweideutigkeit – entweder man hebt das Gewicht oder nicht. Aber was ich liebe, ist das Handwerk, die perfekte Technik zu finden, damit schwere Gewichte sich leicht anfühlen."
-    - "Jede Einheit ist, wie ich meinen Körper besser kennen lerne – wie man Kraft von unten nach oben aufbaut, wie man sich für maximale Effizienz positioniert, wie man unter extremer Last fokussiert bleibt. Es ist sehr technisch, unglaublich anspruchsvoll und absolut lohnend, wenn alles zusammenkommt."
-  gear: "Olympisches Gewichtheben dreht sich um eine hochwertige Langhantel – 20 kg für Männer, 15 kg für Frauen – mit kalibrierten Bumper-Plates, die sicher von oben fallen gelassen werden können. Gewichtheberschuhe mit erhöhter Ferse und steifer Sohle bieten die Sprunggelenksmobilität und stabile Basis, die für tiefe Kniebeugen unerlässlich sind. Handgelenkbandagen stützen bei schweren Lasten, ein Ledergürtel stabilisiert den Rumpf bei Maximalversuchen, und Chalk sorgt für sicheren Griff. Einfachheit ist das Prinzip – jedes Werkzeug verdient seinen Platz."
-  returnLabel: "Die Arena"
+    - "2014 war ich zum ersten Mal in einem Fitnessstudio. Ein Jahr später habe ich die Maschinen stehen lassen und Kniebeuge, Bankdrücken und Kreuzheben mit freien Gewichten trainiert, fünf Sätze mit je fünf Wiederholungen."
+    - "Meine schwersten Versuche auf Video sind 160 kg im Kreuzheben und 110 kg im Bankdrücken, beide bei rund 72 kg Körpergewicht. Mir gefällt, wie eindeutig das ist. Und mit guter Technik fühlt sich dasselbe Gewicht leichter an."
+  gear: "Langhantel, Scheiben und ein Rack decken fast alles ab. Fürs Kreuzheben sind flache Schuhe am besten, bei Kniebeugen hilft ein erhöhter Absatz. Gürtel und Magnesium lohnen sich, sobald es schwer wird. Vorher ist das Geld besser bei jemandem angelegt, der sich deine Technik anschaut."

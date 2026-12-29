@@ -7,29 +7,32 @@ hero: ../../assets/sports/mountaineering/hero.jpg
 clip: mountaineering
 focus: "80% 50%"
 skills: { strength: 1, endurance: 5, technique: 3, mentalGame: 5 }
+related: [viaferrata, highlining, skiing]
 
 en:
   name: Mountaineering
-  description: "Mountaineering logs covering alpine objectives, route beta, and safe summit pushes across rugged terrain."
+  title: "Mountaineering Above 6000 m in Bolivia | Stefan Carlen"
+  description: "Stefan Carlen on Huayna Potosí (6088 m) and Illimani (6438 m) in Bolivia: videos from both mountains, notes on altitude and a gear list."
   card:
-    text: "Ascending the world's most challenging peaks. A test of endurance, skill, and respect for the high alpine environment."
-  tagline: "vertical discipline—conquering oneself before the summit"
-  heading: { lead: "Above the", accent: "Clouds" }
+    text: "Two mountains above 6000 metres in Bolivia."
+  photoAlt: "Mountaineer with a backpack climbing towards a sharp snow-covered peak at sunset"
+  tagline: "taking one more step"
+  heading: ["Above", "6000 Metres"]
   story:
-    - "Mountaineering calls to me because it's the purest form of exploration. When you're at 19,000 feet with nothing but rock, ice, and sky around you, you find out who you really are. The mountain doesn't care about your ego or your goals—it demands respect, focus, and complete presence."
-    - "What I love is the challenge on every level. Physically, you're pushing your body to its limits in an unforgiving environment. Mentally, you're problem-solving constantly—finding the route, managing risk, staying composed. And spiritually, there's something profound about being in places so few humans ever reach, witnessing landscapes that few eyes have ever seen."
-  gear: "Mountaineering demands equipment you can trust with your life. Rigid boots anchor crampons on ice and mixed terrain, while an ice axe provides self-arrest capability on steep slopes. A certified harness, dynamic rope, and protection hardware handle technical sections. Add a helmet for rockfall, layered expedition clothing rated to extreme cold, and a reliable navigation system. Every item must perform flawlessly in the most demanding conditions on earth."
-  returnLabel: "Basecamp"
+    - "In Bolivia I went up two mountains above 6000 metres: Huayna Potosí (6088 m) and Illimani (6438 m), the second-highest in the country. You set off in the middle of the night while the snow is still frozen, and watch the sun rise above the clouds."
+    - "At that height everything is slow. You take a step, you breathe, you take the next one. Fitness helps, but patience and good acclimatisation help more. And turning around is part of it."
+  gear: "On a glacier you need stiff boots with crampons, an ice axe, a harness, a rope and a helmet. Bring several thin layers, a down jacket for the breaks, warm gloves, and a headlamp for the start at night. If you have no glacier experience, go with a guide."
 
 de:
   name: Bergsteigen
-  description: "Bergsteigen über 6000 Metern: Tourenberichte und Videos von Huayna Potosí und Illimani in Bolivien."
+  title: "Bergsteigen über 6000 m in Bolivien | Stefan Carlen"
+  description: "Stefan Carlen am Huayna Potosí (6088 m) und Illimani (6438 m) in Bolivien: Videos von beiden Bergen, Hinweise zur Höhe und eine Ausrüstungsliste."
   card:
-    text: "Aufstieg auf die anspruchsvollsten Gipfel. Eine Prüfung von Ausdauer, Können und Respekt vor dem Hochgebirge."
-  tagline: "vertikale Disziplin – sich selbst vor dem Gipfel besiegen"
-  heading: { lead: "Über den", accent: "Wolken" }
+    text: "Zwei Berge über 6000 Meter in Bolivien."
+  photoAlt: "Bergsteiger mit Rucksack steigt bei Sonnenuntergang auf einen spitzen, verschneiten Gipfel zu"
+  tagline: "noch einen Schritt zu machen"
+  heading: ["Über", "6000 Meter"]
   story:
-    - "Bergsteigen zieht mich an, weil es die reinste Form der Erkundung ist. Wenn man auf 5.800 Metern steht, umgeben von nichts als Fels, Eis und Himmel, findet man heraus, wer man wirklich ist. Der Berg kümmert sich nicht um das Ego oder die Ziele – er verlangt Respekt, Fokus und vollständige Präsenz."
-    - "Was ich liebe, ist die Herausforderung auf jeder Ebene. Körperlich treibt man den Körper an seine Grenzen in einer unbarmherzigen Umgebung. Mental löst man ständig Probleme – die Route finden, Risiken managen, gefasst bleiben. Und spirituell gibt es etwas Tiefgründiges daran, an Orten zu sein, die so wenige Menschen je erreichen, Landschaften zu bezeugen, die so wenige Augen je gesehen haben."
-  gear: "Bergsteigen erfordert Ausrüstung, der man sein Leben anvertrauen kann. Steigeisenfeste Bergschuhe verankern auf Eis und Mischgelände, während ein Eispickel Selbstsicherung und Balance an steilen Hängen ermöglicht. Ein zertifizierter Klettergurt, dynamisches Seil und Sicherungsmaterial bewältigen technische Passagen. Dazu ein Helm gegen Steinschlag, mehrschichtige Expeditionskleidung für extreme Kälte und ein zuverlässiges Navigationssystem. Jeder Gegenstand muss unter den anspruchsvollsten Bedingungen der Erde einwandfrei funktionieren."
-  returnLabel: "Basislager"
+    - "In Bolivien war ich an zwei Bergen über 6000 Meter: am Huayna Potosí (6088 m) und am Illimani (6438 m), dem zweithöchsten des Landes. Man geht mitten in der Nacht los, solange der Schnee gefroren ist, und sieht die Sonne über den Wolken aufgehen."
+    - "In dieser Höhe geht alles langsam. Ein Schritt, atmen, der nächste Schritt. Fitness hilft, aber Geduld und eine gute Akklimatisation helfen mehr. Und Umkehren gehört dazu."
+  gear: "Auf dem Gletscher brauchst du steigeisenfeste Schuhe mit Steigeisen, Pickel, Klettergurt, Seil und Helm. Nimm mehrere dünne Schichten mit, eine Daunenjacke für die Pausen, warme Handschuhe und eine Stirnlampe für den Start in der Nacht. Ohne Gletschererfahrung gehst du am besten mit einem Bergführer."

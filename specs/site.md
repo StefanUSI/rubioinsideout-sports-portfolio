@@ -4,7 +4,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 
 ## CONTENT
 
-- **CONTENT-1** Every sport in `src/content/sports` has a page with its title, story, skill levels, gear and a link back to the disciplines.
+- **CONTENT-1** Every sport in `src/content/sports` has a page with its title, story, skill levels, gear related sports, a matching offer where there is one, and a link to all sports.
 - **CONTENT-2** The home page links to every discipline, including handstands.
 - **CONTENT-3** The timeline is readable at any scroll position; no entry is hidden until it reaches a certain spot.
 - **CONTENT-4** The video library lists every catalogued video and can be filtered by sport.
@@ -23,16 +23,18 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 
 ## MEDIA
 
-- **MEDIA-1** The home hero plays a different clip after each one ends, and on click.
+- **MEDIA-1** The home hero plays its clips in random order: a different one after each ends, and on click.
 - **MEDIA-2** No video is loaded for visitors who prefer reduced motion or save data.
 - **MEDIA-3** A single control pauses all motion on the page.
 - **MEDIA-4** YouTube is contacted only after the visitor presses play.
 - **MEDIA-5** Published images carry no EXIF data such as GPS coordinates.
+- **MEDIA-6** The home hero is black and white and turns to colour: under a mouse on hover, on touch screens by itself shortly after each clip starts.
 
 ## GALLERY
 
 - **GALLERY-1** Handstand photos can be filtered by region and country, and the map highlights the selection.
 - **GALLERY-2** A photo opens in a viewer that works by keyboard (arrows, Escape) and returns focus when closed.
+- **GALLERY-3** Photos whose place is known are captioned with it, e.g. "Machu Picchu, Peru, 2023", and one of each such place opens the gallery.
 
 ## SYNERGY
 
@@ -45,7 +47,13 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 ## SEO
 
 - **SEO-1** Each page has a unique title (60 characters or fewer), a unique description (155 or fewer), a canonical address and a share image that exists.
-- **SEO-2** Structured data is valid JSON, and the sitemap lists every indexable page in both languages.
+- **SEO-2** Structured data is valid JSON that names the person, the website and the page, and the sitemap lists every indexable page in both languages.
+- **SEO-3** AI assistants can read the site: crawlers are allowed, all content is in the HTML without scripts, and `/llms.txt` gives an overview.
+
+## LAYOUT
+
+- **LAYOUT-1** On phones, sports appear two per row, and filters and videos are rows to swipe through.
+- **LAYOUT-2** On large monitors the layout scales up instead of staying a narrow column.
 
 ## A11Y
 

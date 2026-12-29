@@ -20,7 +20,9 @@ test("[CONTENT-1] every sport has a complete page in both languages", () => {
     expect(page.match(/<h1/g), path).toHaveLength(1);
     expect(page.match(/<dt/g), path).toHaveLength(4);
     expect(page, path).toContain('class="story"');
-    expect(page, path).toContain(path.startsWith("/de") ? 'href="/de#sports"' : 'href="/#sports"');
+    const prefix = path.startsWith("/de") ? "/de" : "";
+    expect(page, path).toContain(`href="${prefix || "/"}#sports"`);
+    if (/pumpfoiling|viaferrata/.test(path)) expect(page.split("<aside")[1], path).toContain(`href="${prefix || "/"}#contact"`);
   }
 });
 
@@ -60,7 +62,7 @@ test("[I18N-1] pages declare their language and link to their counterpart", () =
 });
 
 test("[I18N-2] German pages carry no English interface text and no raw keys", () => {
-  const english = ["Essential Gear", "Return to", "The art of", "Latest", "About Me", "Get in Touch", "Send Message", "Filter by", "Skip to content", "All Rights Reserved", "Mental Game", "Get in touch", "Select a sport"];
+  const english = ["What You Need", "Related", "The art of", "All sports", "About Me", "Get in Touch", "Send Message", "Filter by", "Skip to content", "All Rights Reserved", "Mental Game", "Get in touch", "Select a sport"];
   for (const path of paths) {
     const text = visibleText(german(path));
     for (const phrase of english) expect(text, `${german(path)}: "${phrase}"`).not.toContain(phrase);
@@ -101,12 +103,36 @@ test("[SEO-1] titles, descriptions, canonical addresses and share images are sou
 
 test("[SEO-2] structured data parses and the sitemap is complete", () => {
   for (const path of allPages) {
-    const blocks = [...html(path).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
-    expect(blocks.length, path).toBe(2);
-    for (const [, json] of blocks) expect(JSON.parse(json!)["@context"]).toBe("https://schema.org");
+    const { "@context": context, "@graph": graph } = JSON.parse(match(html(path), /<script type="application\/ld\+json">([\s\S]*?)<\/script>/)) as { "@context": string; "@graph": Record<string, unknown>[] };
+    expect(context).toBe("https://schema.org");
+    const types = graph.map((node) => node["@type"]);
+    expect(types, path).toEqual(expect.arrayContaining(["Person", "WebSite", ["/", "/de"].includes(path) ? "ProfilePage" : "WebPage"]));
+    expect(graph.find((node) => node["@type"] === "Person")).toMatchObject({ name: "Stefan Carlen", alternateName: "RubioInsideOut" });
   }
   const listed = [...readFileSync("dist/sitemap-0.xml", "utf8").matchAll(/<loc>([^<]+)/g)].map((m) => new URL(m[1]!).pathname);
   expect(listed.sort()).toEqual([...allPages].sort());
+});
+
+test("[SEO-3] AI assistants can read the site", () => {
+  const robots = readFileSync("dist/robots.txt", "utf8");
+  expect(robots).toContain("Allow: /");
+  expect(robots).not.toContain("Disallow");
+  const overview = readFileSync("dist/llms.txt", "utf8");
+  for (const [, address] of overview.matchAll(/\]\((https:\/\/rubioinsideout\.ch[^)#]*)/g)) {
+    const path = new URL(address!).pathname;
+    expect(allPages, path).toContain(path);
+  }
+  for (const sport of sports) expect(overview).toContain(`${origin}/${sport})`);
+  // The story is in the delivered HTML, not added by a script.
+  expect(visibleText("/freediving")).toContain("I reached 30 metres by pulling myself down the rope");
+});
+
+test("[GALLERY-3] photos with a known place are captioned with it", () => {
+  expect(visibleText("/handstands")).toContain("Machu Picchu, Peru, 2023");
+  expect(visibleText("/handstands")).toContain("El Junco, Galápagos, Ecuador, 2023");
+  const captions = [...html("/handstands").matchAll(/alt="Handstand: ([^"]+)"/g)].map((m) => m[1]!);
+  expect(new Set(captions.slice(0, 20)).size, "openers are all different places").toBe(20);
+  expect(html("/de/handstands")).toContain('alt="Handstand: Tatacoa-Wüste, Kolumbien, 2023"');
 });
 
 test("[PERF-1] JavaScript stays under 15 KB compressed per page", () => {

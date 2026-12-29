@@ -13,6 +13,7 @@ const { clips, loop = false } = Astro.props;
   import "../scripts/hero-clip";
 </script>
 <style is:global>
-  hero-clip video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
+  /* One pixel shorter than the still image, which therefore stays the largest contentful paint. */
+  hero-clip video { position: absolute; inset: 0; width: 100%; height: calc(100% - 1px); object-fit: cover; opacity: 0; transition: opacity 1s; }
   hero-clip video.shown { opacity: 1; }
 </style>

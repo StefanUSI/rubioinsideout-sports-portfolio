@@ -6,31 +6,34 @@ photo: ../../assets/sports/surfskating/card.jpg
 hero: ../../assets/sports/surfskating/hero.jpg
 clip: surfskating
 skills: { strength: 1, endurance: 5, technique: 3, mentalGame: 3 }
+related: [snowboarding, pumpfoiling, inlineskating]
 
 en:
   name: Surfskating
-  description: "Surfskating lines that mirror ocean flow along with board setup tips for urban sessions."
+  title: "Surfskating and Pumptrack | Stefan Carlen"
+  description: "Surfskating with Stefan Carlen: surf turns on asphalt, pumptrack sessions in Niederrohrdorf and Angresse, and how surfskate trucks work."
   card:
     note: "Longboarding, Pumptrack"
-    text: "Carving the pavement like a wave. Master of balance and fluid generated speed."
-  tagline: "flowing lines where pavement answers back"
-  heading: { lead: "Concrete", accent: "Flow" }
+    text: "Surf turns on asphalt, in bowls and on the pumptrack."
+  photoAlt: "Stefan Carlen riding a surfskate over the hip of a concrete bowl"
+  tagline: "surfing on asphalt"
+  heading: ["Surfing on", "Asphalt"]
   story:
-    - "Surfskating gave me the sensation I had been looking for all along: the rhythm of surfing translated onto dry land. What pulls me in is the feeling of linking turns with intention, reading slight slopes, and letting the board move in long, clean arcs instead of forcing speed."
-    - "Every session becomes a study in timing and style. The pavement turns into a wave substitute, and small details start to matter: body position, shoulder rotation, how smoothly one carve dissolves into the next. That simplicity is exactly why it stays so compelling."
-  gear: "The surfskate setup is all about the truck system. A specialized front truck adapter—like Carver’s CX or C7, Yow’s Meraki, or Smoothstar’s Thruster—provides the surf-like turning radius that defines the sport. Paired with a mid-length deck and grippy soft wheels, it translates weight shifts into fluid arcs. A helmet is essential for bowl and ramp sessions, and slide gloves expand the trick vocabulary."
-  returnLabel: "Open Road"
+    - "The front truck of a surfskate swings so far that you build up speed just by turning. No pushing needed. Once the first turns link up, it's hard to stop."
+    - "I ride the pumptrack in Niederrohrdorf, concrete bowls, and wherever the asphalt is smooth. In France I tried the new pumptrack in Angresse, close to the surf beaches of Hossegor."
+  gear: "The front truck makes the difference. Systems such as Carver CX and C7, YOW or SmoothStar turn much further than a normal skateboard truck. A C7 feels loose and surfy, a CX is steadier and better on a pumptrack. Take soft, grippy wheels, and wear a helmet as soon as you ride bowls or ramps."
 
 de:
   name: Surfskating
-  description: "Surfskating auf Asphalt und Pumptrack: fliessende Linien wie auf dem Meer und Tipps zum Board-Setup."
+  title: "Surfskating und Pumptrack | Stefan Carlen"
+  description: "Surfskating mit Stefan Carlen: Surf-Turns auf Asphalt, Sessions auf den Pumptracks in Niederrohrdorf und Angresse und wie Surfskate-Achsen funktionieren."
   card:
     note: "Longboarding, Pumptrack"
-    text: "Den Asphalt carven wie eine Welle. Balance und fliessend erzeugtes Tempo."
-  tagline: "fliessende Linien, wo das Pflaster zurückantwortet"
-  heading: { lead: "Beton-", accent: "Fluss" }
+    text: "Surf-Turns auf Asphalt, in Bowls und auf dem Pumptrack."
+  photoAlt: "Stefan Carlen fährt mit dem Surfskate über die Kante einer Betonbowl"
+  tagline: "auf Asphalt zu surfen"
+  heading: ["Surfen auf", "Asphalt"]
   story:
-    - "Surfskaten gab mir das Gefühl, nach dem ich immer gesucht hatte: den Rhythmus des Surfens auf trockenem Land. Was mich anzieht, ist das Gefühl, Kurven mit Intention zu verbinden, leichte Gefälle zu lesen und das Board in langen, sauberen Bögen gleiten zu lassen, anstatt Geschwindigkeit zu erzwingen."
-    - "Jede Einheit wird zu einer Studie in Timing und Stil. Das Pflaster verwandelt sich in einen Wellen-Ersatz, und kleine Details beginnen zu zählen: Körperposition, Schulterrotation, wie fliessend ein Carve in den nächsten übergeht. Diese Einfachheit ist genau der Grund, warum es so fesselnd bleibt."
-  gear: "Beim Surfskate-Setup dreht sich alles um das Trucksystem. Ein spezialisierter Front-Truck-Adapter – wie Carvers CX oder C7, Yows Meraki oder Smoothstars Thruster – liefert den surfähnlichen Wendekreis, der den Sport definiert. Gepaart mit einem mittelgrossen Deck und griffigen Softwheels übersetzt er Gewichtsverlagerungen in fliessende Bögen. Ein Helm ist bei Bowl- und Rampen-Sessions unverzichtbar, und Slidehandschuhe erweitern das Trick-Repertoire."
-  returnLabel: "Offene Strasse"
+    - "Die vordere Achse eines Surfskates schwenkt so weit aus, dass man allein durch das Kurvenfahren Tempo aufbaut. Anstossen muss man nicht. Sobald die ersten Kurven ineinander übergehen, will man nicht mehr aufhören."
+    - "Ich fahre auf dem Pumptrack in Niederrohrdorf, in Betonbowls und überall, wo der Asphalt glatt ist. In Frankreich habe ich den neuen Pumptrack in Angresse ausprobiert, gleich bei den Surfstränden von Hossegor."
+  gear: "Entscheidend ist die vordere Achse. Systeme wie Carver CX und C7, YOW oder SmoothStar lenken viel weiter ein als eine normale Skateboard-Achse. Eine C7 fühlt sich locker und nach Surfen an, eine CX ist stabiler und besser für den Pumptrack. Nimm weiche Rollen mit viel Grip und trag einen Helm, sobald du in Bowls oder auf Rampen fährst."

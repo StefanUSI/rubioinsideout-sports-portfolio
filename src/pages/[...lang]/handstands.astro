@@ -2,13 +2,16 @@
 import { getImage, Image, Picture } from "astro:assets";
 import hero from "../../assets/sports/handstands/card.jpg";
 import Icon from "../../components/Icon.astro";
+import RelatedSports from "../../components/RelatedSports.astro";
 import WorldMap from "../../components/WorldMap.astro";
 import { regions, type Region } from "../../data/places";
 import { site } from "../../data/site";
 import { useUi } from "../../data/ui";
 import Layout from "../../layouts/Layout.astro";
-import { countryName, photos } from "../../utils/gallery";
+import { caption, countryName, photos } from "../../utils/gallery";
+import { spots } from "../../data/spots";
 import { localePaths } from "../../utils/i18n";
+import { project } from "../../utils/projection";
 
 export const getStaticPaths = localePaths;
 const { locale } = Astro.props;
@@ -20,16 +23,19 @@ const countries = [...new Map(photos.map((p) => [p.code, p.region]))]
 const usedRegions = (Object.keys(regions) as Region[]).filter((r) => countries.some((c) => c.region === r));
 
 const items = await Promise.all(
-  photos.map(async ({ image, code, region, year, upTo }) => ({
+  photos.map(async (photo) => {
+    const { image, code, region } = photo;
+    return {
     image, code, region,
-    caption: `${countryName(locale, code)}, ${upTo ? `${t.upTo} ` : ""}${year}`,
+    caption: caption(locale, photo),
     large: (await getImage({ src: image, width: Math.min(1600, image.width), format: "webp", quality: 72 })).src,
-  })),
+    };
+  }),
 );
 ---
 <Layout {locale} path="/handstands" title={t.title} description={t.description} name={t.name} image={hero} theme={{ bg: "#0f172a", fg: "#ffffff", accent: "#70e000" }} overlay>
   <section class="relative isolate flex min-h-svh items-center justify-center overflow-hidden px-4 text-center">
-    <Picture src={hero} alt="" formats={["avif"]} fallbackFormat="webp" widths={[640, 960, 1280, 1920]} sizes="100vw" quality={50} loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover grayscale" />
+    <Picture src={hero} alt="" formats={["avif"]} fallbackFormat="webp" widths={[640, 960, 1280, 1920, 2560]} sizes="100vw" quality={38} loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover grayscale" />
     <div class="absolute inset-0 -z-10 bg-linear-to-b from-[#0f172a]/60 via-black/30 to-[#0f172a]"></div>
     <div class="[text-shadow:0_2px_24px_rgb(0_0_0/0.5)]">
       <h1 class="font-display text-[clamp(3.25rem,15vw,12rem)] leading-[0.95] uppercase">Hand<span class="outlined [--stroke:var(--accent)]">stands</span></h1>
@@ -42,16 +48,18 @@ const items = await Promise.all(
     <p class="mx-auto max-w-3xl text-center text-lg leading-relaxed">{t.intro}</p>
 
     <photo-gallery class="mt-16 block">
-      <WorldMap countries={countries.map((c) => c.code)} class="mx-auto max-w-5xl [--land:#334155]" />
+      <WorldMap countries={countries.map((c) => c.code)} class="mx-auto max-w-5xl [--land:#334155]">
+        {spots.map((s) => { const { x, y } = project(...s.at); return <span class="dot" style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`}></span>; })}
+      </WorldMap>
 
       <div class="needs-js">
         <p class="label mt-10 mb-4">{t.byRegion}</p>
-        <div class="flex flex-wrap gap-3" role="group" aria-label={t.byRegion}>
+        <div class="rail flex flex-wrap gap-3" role="group" aria-label={t.byRegion}>
           <button type="button" class="chip" data-region="" aria-pressed="true">{t.all}</button>
           {usedRegions.map((r) => <button type="button" class="chip" data-region={r} aria-pressed="false">{regions[r][locale]}</button>)}
         </div>
         <p class="label mt-8 mb-4">{t.byCountry}</p>
-        <div class="flex flex-wrap gap-3" role="group" aria-label={t.byCountry}>
+        <div class="rail flex flex-wrap gap-3" role="group" aria-label={t.byCountry}>
           <button type="button" class="chip" data-country="" aria-pressed="true">{t.all}</button>
           {countries.map((c) => <button type="button" class="chip" data-country={c.code} data-in={c.region} aria-pressed="false">{c.name}</button>)}
         </div>
@@ -80,10 +88,13 @@ const items = await Promise.all(
       </dialog>
     </photo-gallery>
   </div>
+  <RelatedSports {locale} ids={["calisthenics", "highlining", "flowarts"]} />
 </Layout>
 <script>
   import "../../scripts/gallery";
 </script>
 <style>
   photo-gallery { --chip-on: var(--accent); }
+  .dot { position: absolute; width: 0.375rem; height: 0.375rem; margin: -0.1875rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0f172a; pointer-events: none; }
+  @media (max-width: 640px) { .dot { display: none; } }
 </style>

@@ -6,29 +6,32 @@ photo: ../../assets/sports/snowboarding/card.jpg
 hero: ../../assets/sports/snowboarding/card.jpg
 clip: snowboarding
 skills: { strength: 3, endurance: 5, technique: 5, mentalGame: 4 }
+related: [skiing, surfskating, pumpfoiling]
 
 en:
   name: Snowboarding
-  description: "Powder runs, freeride descents, and technical snowboarding stories from the Alps and beyond."
+  title: "Snowboarding and Carving in the Alps | Stefan Carlen"
+  description: "Snowboard carving in the Swiss Alps with Stefan Carlen: steep slopes, powder and freestyle terrain, with videos and tips on choosing a board."
   card:
-    text: "Carving through fresh powder. Technical precision meets absolute freedom on the mountain."
-  tagline: "rhythmic flow—where the mountain becomes your canvas"
-  heading: { lead: "The", accent: "Art of Carves" }
+    text: "Laying down carves, riding powder and playing in freestyle terrain."
+  photoAlt: "Snowboarder in black leaning into a carve, snow spraying towards the camera"
+  tagline: "trusting one edge"
+  heading: ["Style before", "Speed"]
   story:
-    - "I fell in love with snowboarding the moment I realized it's not about speed—it's about style. There's an artistry to a perfectly executed carve that you can feel through your entire body. The way the edge bites into the snow, the subtle weight shifts, the flow from one turn into the next—it's like dancing with gravity."
-    - "What draws me back season after season is how dynamic it is. You could ride the same run a hundred times and have a hundred different experiences depending on the snow, the conditions, and your own state of mind. That constant possibility, that endless variation—that's what I'm chasing."
-  gear: "A solid snowboard setup starts with the right board—camber profile, flex, and width matched to your riding style. Responsive bindings connect your intentions to the board, while properly fitted boots provide the comfort and control for all-day sessions. Add a certified helmet, anti-fog goggles, and layered outerwear that handles everything from powder days to spring slush."
-  returnLabel: "The Slopes"
+    - "I started snowboarding in 2020, a year after skiing. What got me hooked was the carve. You lean in, the edge bites, and the board pulls you around the turn."
+    - "I care more about style than about speed. The same run feels different every time, depending on the snow and on how I feel that day. That is reason enough to ride it again."
+  gear: "Match the board to your weight, your boot size and the way you ride. A stiffer board holds better at speed, a softer one forgives more. Boots should sit tight at the heel without squeezing the toes. Add bindings that fit the boots, a helmet and goggles."
 
 de:
   name: Snowboarden
-  description: "Powder, Freeride und technisches Carving: Snowboard-Geschichten und Videos aus den Alpen."
+  title: "Snowboarden und Carven in den Alpen | Stefan Carlen"
+  description: "Snowboard-Carving in den Schweizer Alpen mit Stefan Carlen: steile Hänge, Powder und Freestyle, mit Videos und Tipps zur Wahl des Boards."
   card:
-    text: "Durch frischen Powder carven. Technische Präzision trifft auf absolute Freiheit am Berg."
-  tagline: "rhythmischer Fluss – wo der Berg zur Leinwand wird"
-  heading: { lead: "Die", accent: "Kunst des Carvens" }
+    text: "Carven, Powder fahren und im Freestyle-Gelände spielen."
+  photoAlt: "Snowboarder in Schwarz legt sich in einen Carve, Schnee spritzt in Richtung Kamera"
+  tagline: "einer Kante zu vertrauen"
+  heading: ["Stil vor", "Tempo"]
   story:
-    - "Ich verliebte mich ins Snowboarden in dem Moment, als ich erkannte, dass es nicht um Geschwindigkeit geht – es geht um Stil. Ein perfekt ausgeführter Carve hat eine Kunstfertigkeit, die man durch den ganzen Körper spürt. Die Art, wie die Kante in den Schnee greift, die subtilen Gewichtsverlagerungen, der Fluss von einer Kurve in die nächste – es ist wie Tanzen mit der Schwerkraft."
-    - "Was mich Saison für Saison zurückzieht, ist die Dynamik. Man könnte dieselbe Piste hundertmal fahren und hundert verschiedene Erlebnisse haben, abhängig vom Schnee, den Bedingungen und dem eigenen Gemütszustand. Diese ständige Möglichkeit, diese endlose Variation – das ist es, was ich verfolge."
-  gear: "Ein solides Snowboard-Setup beginnt mit dem richtigen Board – Camber-Profil, Flex und Breite passend zum Fahrstil. Responsive Bindungen übertragen die Absicht auf das Board, während gut sitzende Boots den Komfort und die Kontrolle für ganztägige Sessions bieten. Dazu ein zertifizierter Helm, beschlagfreie Skibrille und mehrschichtige Outdoorbekleidung für jede Bedingung."
-  returnLabel: "Die Pisten"
+    - "Mit dem Snowboarden habe ich 2020 angefangen, ein Jahr nach dem Skifahren. Gepackt hat mich das Carven. Man lehnt sich hinein, die Kante greift, und das Board zieht einen durch die Kurve."
+    - "Stil ist mir wichtiger als Tempo. Dieselbe Piste fühlt sich jedes Mal anders an, je nach Schnee und je nachdem, wie ich drauf bin. Das reicht mir als Grund, sie nochmals zu fahren."
+  gear: "Das Board sollte zu deinem Gewicht, deiner Schuhgrösse und deinem Fahrstil passen. Ein härteres Board hält bei Tempo besser, ein weicheres verzeiht mehr. Die Boots müssen an der Ferse fest sitzen, ohne an den Zehen zu drücken. Dazu passende Bindungen, Helm und Skibrille."

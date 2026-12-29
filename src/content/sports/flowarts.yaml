@@ -5,31 +5,34 @@ effect: orbit
 photo: ../../assets/sports/flowarts/card.jpg
 hero: ../../assets/sports/flowarts/card.jpg
 skills: { strength: 1, endurance: 3, technique: 5, mentalGame: 4 }
+related: [highlining, iceskating, calisthenics]
 
 en:
   name: Flowarts
-  description: "Flow arts demos featuring juggling, poi, and kinetic movement for calming yet energetic performances."
+  title: "Flow Arts: Juggling, Poi and Rope | Stefan Carlen"
+  description: "Juggling, poi and rope jumping with Stefan Carlen: how he got into flow arts, what it trains, and which props are good to start with."
   card:
     note: "Juggling, Poi, Rope Jumping"
-    text: "The hypnotic art of prop manipulation. Juggling, spinning, and moving in rhythm."
-  tagline: "rhythmic meditation—objects become extensions of intent"
-  heading: { lead: "Movement in", accent: "Rhythm" }
+    text: "Juggling, poi and rope jumping."
+  photoAlt: "Silhouette of a juggler keeping five balls in the air in front of a setting sun"
+  tagline: "keeping things in the air"
+  heading: ["Drop It, Pick It Up,", "Repeat"]
   story:
-    - "Flowarts are my creative meditation. There's something about spinning props in rhythm—whether it's poi, juggling balls, or a rope—that puts me in a headspace I can't find anywhere else. It's pure flow state: your mind quiets down, your body takes over, and you become one with the movement."
-    - "What I love is that there's no end goal. You're not competing or trying to reach a destination. You're just exploring what's possible with rhythm, timing, and expression. It's art disguised as sport, and that's exactly why I'm drawn to it."
-  gear: "Flowarts gear is as varied as the discipline itself. Poi—whether sock poi for beginners or LED poi for performances—are the most common entry point. Contact juggling balls, staffs, and rope darts each open different movement vocabularies. For fire performances, Kevlar wicks and fuel safety equipment are essential. The key is starting simple and letting the props evolve with your practice."
-  returnLabel: "The Circle"
+    - "I started juggling in 2019 and took up poi in 2026. Rope jumping belongs here too. All three are about rhythm, and you notice at once when your mind wanders, because something ends up on the floor."
+    - "There is nothing to win. I practise a pattern until it runs by itself, then I try the next one. Sometimes I combine things, like juggling on a slackline at sunset."
+  gear: "Start with three filled juggling balls that don't roll away when you drop them. For poi, a pair of long socks with something soft in the toes will do for the first weeks. LED poi look great at night. Leave fire poi until you are really confident, and never use them alone."
 
 de:
   name: Flowarts
-  description: "Flowarts mit Jonglierbällen, Poi und Seil: Bewegungskunst zwischen Ruhe und Energie."
+  title: "Flowarts: Jonglieren, Poi und Seil | Stefan Carlen"
+  description: "Jonglieren, Poi und Seilspringen mit Stefan Carlen: wie er dazu kam, was man dabei trainiert und womit man am besten anfängt."
   card:
     note: "Jonglieren, Poi, Seilspringen"
-    text: "Die hypnotische Kunst der Bewegung mit Objekten. Jonglieren, drehen und im Rhythmus bleiben."
-  tagline: "rhythmische Meditation – Objekte werden Erweiterungen der Absicht"
-  heading: { lead: "Bewegung im", accent: "Rhythmus" }
+    text: "Jonglieren, Poi und Seilspringen."
+  photoAlt: "Silhouette eines Jongleurs mit fünf Bällen in der Luft vor der untergehenden Sonne"
+  tagline: "Dinge in der Luft zu halten"
+  heading: ["Fallen lassen, aufheben,", "weiter"]
   story:
-    - "Flowarts sind meine kreative Meditation. Es gibt etwas an rotierenden Requisiten im Rhythmus – ob Poi, Jonglierball oder Seil – das mich in einen Geisteszustand versetzt, den ich nirgendwo sonst finde. Es ist purer Flow-Zustand: der Geist beruhigt sich, der Körper übernimmt, und man wird eins mit der Bewegung."
-    - "Was ich liebe, ist, dass es kein Endziel gibt. Man konkurriert nicht und versucht nicht, ein Ziel zu erreichen. Man erkundet einfach, was mit Rhythmus, Timing und Ausdruck möglich ist. Es ist Kunst, die als Sport verkleidet ist, und genau deshalb bin ich davon fasziniert."
-  gear: "Flowarts-Ausrüstung ist so vielfältig wie die Disziplin selbst. Poi – ob Socken-Poi für Anfänger oder LED-Poi für Auftritte – sind der häufigste Einstieg. Kontaktjonglage-Bälle, Stäbe und Rope Darts eröffnen jeweils unterschiedliche Bewegungsvokabulare. Für Feuer-Performances sind Kevlar-Dochte und Sicherheitsausrüstung unerlässlich. Der Schlüssel liegt darin, einfach zu beginnen und die Props mit der Praxis weiterzuentwickeln."
-  returnLabel: "Der Kreis"
+    - "Mit dem Jonglieren habe ich 2019 angefangen, mit Poi 2026. Seilspringen gehört auch dazu. Bei allen dreien geht es um Rhythmus, und wenn man mit den Gedanken woanders ist, merkt man es sofort: Dann liegt etwas am Boden."
+    - "Zu gewinnen gibt es nichts. Ich übe ein Muster, bis es von allein läuft, und probiere dann das nächste. Manchmal kombiniere ich auch, zum Beispiel Jonglieren auf der Slackline bei Sonnenuntergang."
+  gear: "Fang mit drei gefüllten Jonglierbällen an, die nicht wegrollen, wenn sie herunterfallen. Für Poi reichen in den ersten Wochen zwei lange Socken mit etwas Weichem in der Spitze. LED-Poi sehen nachts super aus. Mit Feuer-Poi wartest du, bis du wirklich sicher bist, und machst es nie allein."

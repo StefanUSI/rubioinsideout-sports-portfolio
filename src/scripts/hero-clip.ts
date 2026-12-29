@@ -61,6 +61,7 @@ class HeroClip extends HTMLElement {
       video.classList.add("shown");
       const label = this.closest("section")?.querySelector("[data-clip-label]");
       if (label && clip.label) label.textContent = clip.label;
+      this.#colour(video);
       setTimeout(() => { while (video.previousElementSibling) video.previousElementSibling.remove(); }, 1000);
     }, { once: true });
     video.addEventListener("ended", () => {
@@ -73,6 +74,13 @@ class HeroClip extends HTMLElement {
     this.#video = video;
     this.append(video);
     this.#sync();
+  }
+
+  /** On touch screens nothing can hover, so every clip starts grey and then turns to colour. */
+  #colour(video: HTMLVideoElement) {
+    const hero = this.closest<HTMLElement>("section")!;
+    delete hero.dataset.colour;
+    setTimeout(() => { if (video === this.#video) hero.dataset.colour = ""; }, 1200);
   }
 
   #sync() {

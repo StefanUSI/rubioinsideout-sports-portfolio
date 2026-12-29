@@ -8,6 +8,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import { site } from "../data/site";
 import { useUi } from "../data/ui";
+import { graph } from "../utils/structured-data";
 import "../styles/global.css";
 import { href, locales, type Locale } from "../utils/i18n";
 
@@ -24,27 +25,17 @@ interface Props {
   /** The header floats over a dark hero until the visitor scrolls. */
   overlay?: boolean;
   noindex?: boolean;
+  /** Further schema.org objects describing this page. */
+  structuredData?: object[];
 }
-const { locale, path, title, description, name, image = defaultImage, theme, overlay = false, noindex = false } = Astro.props;
+const { locale, path, title, description, name, image = defaultImage, theme, overlay = false, noindex = false, structuredData = [] } = Astro.props;
 const t = useUi(locale);
 
 const absolute = (p: string) => new URL(p, site.url).href.replace(/\/$/, p === "/" ? "/" : "");
 const url = absolute(href(locale, path));
 const share = await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 75 });
 
-const person = { "@type": "Person", name: site.author, url: site.url, jobTitle: site.jobTitle, sameAs: Object.values(site.social) };
-const structuredData = name
-  ? [
-      { "@context": "https://schema.org", "@type": "WebPage", name, description, url, inLanguage: locale, author: person, isPartOf: { "@type": "WebSite", name: site.brand, url: site.url } },
-      { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-        { "@type": "ListItem", position: 1, name: site.brand, item: absolute(href(locale, "/")) },
-        { "@type": "ListItem", position: 2, name, item: url },
-      ] },
-    ]
-  : [
-      { "@context": "https://schema.org", "@type": "WebSite", name: site.brand, url, description, inLanguage: locale, author: person },
-      { "@context": "https://schema.org", ...person },
-    ];
+const jsonLd = graph({ locale, url, home: absolute(href(locale, "/")), title, description, image: new URL(share.src, site.url).href, name, extra: structuredData });
 ---
 <!doctype html>
 <html lang={locale}>
@@ -80,7 +71,7 @@ const structuredData = name
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-jetbrains" />
     <noscript><style is:inline>.needs-js { display: none !important; }</style></noscript>
-    {!noindex && structuredData.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />)}
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
   </head>
   <body style={theme && `--bg:${theme.bg};--fg:${theme.fg};--accent:${theme.accent}`}>
     <a href="#main" class="fixed left-2 top-2 z-[60] -translate-y-20 bg-black px-4 py-3 text-white focus:translate-y-0">{t.skipToContent}</a>

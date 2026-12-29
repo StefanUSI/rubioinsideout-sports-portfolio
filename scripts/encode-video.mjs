@@ -20,7 +20,7 @@ const only = process.argv.slice(2);
 
 const VARIANTS = {
   // Landscape masters keep 16:9; portrait and square masters are cropped to 3:2.
-  wide: ({ w, h }) => (w > h ? { ar: 16 / 9, width: 1280 } : { ar: 3 / 2, width: 1080 }),
+  wide: ({ w, h }) => (w > h ? { ar: 16 / 9, width: 1600 } : { ar: 3 / 2, width: 1080 }),
   tall: () => ({ ar: 9 / 16, width: 540 }),
 };
 const CODECS = {
@@ -29,8 +29,8 @@ const CODECS = {
 };
 /** Bitrate ceilings keep busy scenes (snow, fireworks) within PERF-3. */
 const CAPS = {
-  av1: { wide: ["-svtav1-params", "tune=0:mbr=1300"], tall: ["-svtav1-params", "tune=0:mbr=750"] },
-  h264: { wide: ["-maxrate", "1800k", "-bufsize", "2700k"], tall: ["-maxrate", "1000k", "-bufsize", "1500k"] },
+  av1: { wide: ["-svtav1-params", "tune=0:mbr=1700"], tall: ["-svtav1-params", "tune=0:mbr=750"] },
+  h264: { wide: ["-maxrate", "1850k", "-bufsize", "2700k"], tall: ["-maxrate", "1000k", "-bufsize", "1500k"] },
 };
 
 /** Display size of a master, taking phone rotation metadata into account. */

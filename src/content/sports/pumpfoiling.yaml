@@ -5,31 +5,36 @@ effect: ripple
 photo: ../../assets/sports/pumpfoiling/card.jpg
 hero: ../../assets/sports/pumpfoiling/card.jpg
 clip: pumpfoiling
+focus: "50% 12%"
 waves: true
 skills: { strength: 1, endurance: 5, technique: 5, mentalGame: 3 }
+related: [surfskating, snowboarding, freediving]
+service: pumpfoil
 
 en:
   name: Pumpfoiling
-  description: "Pumpfoiling adventures across lakes and oceans, showcasing wing setups and the rhythmic timing of each ride."
+  title: "Pumpfoiling in Lugano and Gear Rental | Stefan Carlen"
+  description: "Pumpfoiling without wind or engine: how it works, what gear you need, videos from Lugano, and pumpfoil equipment to rent from Stefan Carlen."
   card:
-    text: "Flying above the water's surface. Harnessing energy from the dock to the wave."
-  tagline: "weightless motion—flying without wind, conquering without engines"
-  heading: { lead: "Above the", accent: "Surface" }
+    text: "Flying above the water with nothing but your legs."
+  photoAlt: "Stefan Carlen holding a pumpfoil board with its mast and wings"
+  tagline: "flying without wind or engine"
+  heading: ["Just Keep", "Pumping"]
   story:
-    - "Pumpfoiling is my closest experience to actual flight. There's something magical about rising above the water without a motor, without the wind—just pure human power converting into weightless, effortless glide. When you get the rhythm right, when your legs sync with the foil's movement, you enter a flow state that's unlike anything else."
-    - "I love the challenge of it. Every session is a puzzle—finding the right technique, understanding how the foil responds, pushing your fitness and efficiency. And that moment when you stop sinking and start flying? That's what keeps me coming back. It's the result of perfect timing, perfect power, perfect presence."
-  gear: "Pumpfoiling revolves around the hydrofoil—a mast, front wing, stabilizer, and fuselage that together generate lift from water. The board is compact and light, designed to transfer pumping energy efficiently. Wing size determines the balance between lift and speed: larger wings for easier takeoff, smaller ones for high-speed efficiency. A wetsuit and impact vest provide warmth and protection. Small adjustments to mast position or shim angle change everything."
-  returnLabel: "Main Deck"
+    - "On a pumpfoil you fly above the water without wind, waves or an engine. You jump off a dock with the board, and from then on your legs keep you in the air. If you stop pumping, you sink."
+    - "I learned pumpfoiling and wingfoiling within a month in 2025. The start is the hardest part, and you will swim a lot. Then one day the rhythm is there and the board glides. I have also done it at night under fireworks. The videos are below."
+  gear: "A pumpfoil has a mast, a fuselage, a front wing, a small stabiliser at the back and a short board. Beginners do better with a large front wing, because it lifts early and glides longer. Smaller wings are faster but cost more strength. Wear a wetsuit when it's cold, and an impact vest while you practise the start."
 
 de:
   name: Pumpfoiling
-  description: "Pumpfoiling auf See und Meer: Technik, Foil-Setup und das rhythmische Timing jeder Fahrt."
+  title: "Pumpfoiling in Lugano, Ausrüstung mieten | Stefan Carlen"
+  description: "Pumpfoiling ohne Wind und Motor: so funktioniert es, das brauchst du dafür, dazu Videos aus Lugano und Pumpfoil-Ausrüstung zum Mieten."
   card:
-    text: "Über die Wasseroberfläche fliegen. Energie nutzen vom Steg bis zur Welle."
-  tagline: "schwebende Bewegung – fliegen ohne Wind, siegen ohne Motoren"
-  heading: { lead: "Über der", accent: "Oberfläche" }
+    text: "Über das Wasser fliegen, nur mit der Kraft der Beine."
+  photoAlt: "Stefan Carlen hält ein Pumpfoil-Board mit Mast und Flügeln"
+  tagline: "ohne Wind und Motor zu fliegen"
+  heading: ["Immer weiter", "pumpen"]
   story:
-    - "Pumpfoiling ist meine nächste Erfahrung zum echten Fliegen. Es gibt etwas Magisches daran, ohne Motor, ohne Wind über das Wasser zu steigen – nur reine menschliche Kraft, die sich in schwereloses, müheloses Gleiten verwandelt. Wenn man den Rhythmus gefunden hat, wenn die Beine sich mit der Bewegung des Foils synchronisieren, tritt man in einen Flow-Zustand ein, der einzigartig ist."
-    - "Ich liebe die Herausforderung. Jede Einheit ist ein Puzzle – die richtige Technik finden, verstehen, wie das Foil reagiert, Fitness und Effizienz steigern. Und dieser Moment, wenn man aufhört zu sinken und anfängt zu fliegen? Das ist es, was mich zurückzieht. Es ist das Ergebnis von perfektem Timing, perfekter Kraft, perfekter Präsenz."
-  gear: "Beim Pumpfoiling dreht sich alles um das Hydrofoil – Mast, Frontwing, Stabilizer und Fuselage erzeugen gemeinsam Auftrieb aus dem Wasser. Das Board ist kompakt und leicht, entworfen, um Pumpenergie effizient zu übertragen. Die Flügelgrösse bestimmt das Gleichgewicht zwischen Auftrieb und Geschwindigkeit: grössere Flügel für leichteres Abheben, kleinere für Highspeed-Effizienz. Neoprenanzug und Prallschutzweste bieten Wärme und Schutz. Kleine Anpassungen an Mastposition oder Shim-Winkel verändern alles."
-  returnLabel: "Hauptdeck"
+    - "Mit dem Pumpfoil fliegst du ohne Wind, Wellen oder Motor über das Wasser. Du springst mit dem Board vom Steg, und ab dann halten dich deine Beine in der Luft. Wer aufhört zu pumpen, sinkt."
+    - "2025 habe ich Pumpfoilen und Wingfoilen innerhalb eines Monats gelernt. Der Start ist das Schwierigste, und man schwimmt viel. Irgendwann stimmt der Rhythmus, und das Board gleitet. Ich war auch schon nachts unter einem Feuerwerk unterwegs. Die Videos dazu findest du weiter unten."
+  gear: "Ein Pumpfoil besteht aus Mast, Fuselage, Frontflügel, einem kleinen Stabilisator hinten und einem kurzen Board. Für den Anfang ist ein grosser Frontflügel besser, weil er früh trägt und länger gleitet. Kleinere Flügel sind schneller, kosten aber mehr Kraft. Bei Kälte brauchst du einen Neoprenanzug, und solange du den Start übst, eine Prallschutzweste."

@@ -6,29 +6,32 @@ photo: ../../assets/sports/iceskating/card.jpg
 hero: ../../assets/sports/iceskating/card.jpg
 clip: iceskating
 skills: { strength: 2, endurance: 3, technique: 5, mentalGame: 2 }
+related: [inlineskating, skiing, flowarts]
 
 en:
   name: Ice Skating
-  description: "Freestyle ice skating that merges precise edge work, stops, and cold-weather artistry in Saas-Fee."
+  title: "Freestyle Ice Skating in Saas-Fee | Stefan Carlen"
+  description: "Freestyle ice skating with Stefan Carlen in Saas-Fee: edges, turns and stops, how it compares with inline skating, and what to look for in skates."
   card:
-    text: "Gliding on frozen surfaces. Precision edge-work and explosive power on the ice."
-  tagline: "floating on razor's edge—where physics becomes poetry"
-  heading: { lead: "The", accent: "Edge", tail: "Whisper" }
+    text: "Edges, turns and more ways to stop than you'd think."
+  photoAlt: "Stefan Carlen jumping on ice skates on a rink in front of snowy mountains"
+  tagline: "trusting a thin edge"
+  heading: ["Many Ways to", "Stop"]
   story:
-    - "Ice skating calls to me because it's where physics meets feeling. There's no friction, no second chances—just pure edge awareness and the constant micro-decisions your body makes."
-    - "I love the instant feedback: carve deeper, you go faster; lean wrong, you feel it immediately. Every session is like having a conversation with the ice."
-  gear: "Quality ice skates are everything—stiff boots that transfer every ankle movement to the blade, with edges sharpened to a precise hollow that matches your style. Blade guards protect your edges off the ice, while moisture-wicking layers and fitted gloves keep you warm without restricting movement. A well-maintained pair of skates becomes an extension of your feet."
-  returnLabel: "The Rink"
+    - "I started ice skating in 2020. It is close to inline skating, but the ice answers faster. Lean a little too far and you know at once."
+    - "I skate freestyle, so edges, turns and above all stops. There are more ways to stop on ice than most people think. I filmed five minutes of them, and you'll find the video below."
+  gear: "Get skates that hold your ankle firmly. They may feel stiff at first, that's normal. Have the blades sharpened regularly, dry them after every session, and use guards when you walk off the ice. Gloves are worth it, because sooner or later you will put a hand down."
 
 de:
   name: Eislaufen
-  description: "Freestyle-Eislaufen in Saas-Fee: präzise Kantenarbeit, Stopps und winterliche Bewegungskunst."
+  title: "Freestyle-Eislaufen in Saas-Fee | Stefan Carlen"
+  description: "Freestyle-Eislaufen mit Stefan Carlen in Saas-Fee: Kanten, Drehungen und Stopps, der Unterschied zum Inline-Skating und Tipps zu Schlittschuhen."
   card:
-    text: "Über gefrorene Flächen gleiten. Präzise Kantenarbeit und explosive Kraft auf dem Eis."
-  tagline: "auf Messerschneide gleiten – wo Physik zur Poesie wird"
-  heading: { lead: "Das", accent: "Kanten-", tail: "Flüstern" }
+    text: "Kanten, Drehungen und mehr Arten zu bremsen, als man denkt."
+  photoAlt: "Stefan Carlen springt mit Schlittschuhen auf einer Eisbahn vor verschneiten Bergen"
+  tagline: "einer schmalen Kante zu vertrauen"
+  heading: ["Viele Arten zu", "bremsen"]
   story:
-    - "Eislaufen zieht mich an, weil es dort ist, wo Physik auf Gefühl trifft. Keine Reibung, keine zweite Chance – nur reines Kantenbewusstsein und die ständigen Mikro-Entscheidungen des Körpers."
-    - "Ich liebe das sofortige Feedback: tiefer carven, schneller fahren; falsch lehnen, sofort spüren. Jede Einheit ist wie ein Gespräch mit dem Eis."
-  gear: "Hochwertige Schlittschuhe sind alles – steife Schuhe, die jede Knöchelbewegung auf die Kufe übertragen, mit Kanten, die auf einen präzisen Schliff geschärft sind. Kufenschützer bewahren die Kanten ausserhalb des Eises, während feuchtigkeitsableitende Schichten und passende Handschuhe warm halten, ohne die Bewegung einzuschränken. Ein gut gepflegtes Paar Schlittschuhe wird zur Verlängerung der eigenen Füsse."
-  returnLabel: "Die Eisbahn"
+    - "Ich bin seit 2020 auf dem Eis. Es ist dem Inline-Skating ähnlich, nur antwortet das Eis schneller. Wer sich etwas zu weit hineinlehnt, merkt es sofort."
+    - "Ich laufe Freestyle, also Kanten, Drehungen und vor allem Stopps. Auf dem Eis gibt es mehr Arten zu bremsen, als die meisten denken. Fünf Minuten davon habe ich gefilmt, das Video findest du weiter unten."
+  gear: "Nimm Schlittschuhe, die den Knöchel gut halten. Am Anfang fühlen sie sich steif an, das ist normal. Lass die Kufen regelmässig schleifen, trockne sie nach jeder Session und trag Kufenschoner, wenn du vom Eis gehst. Handschuhe lohnen sich, denn früher oder später stützt man sich ab."

@@ -27,7 +27,7 @@ Changes follow the spec: see [`specs/README.md`](specs/README.md).
 | --- | --- |
 | A sport: texts, colours, skills, effect | `src/content/sports/<sport>.yaml` |
 | A new sport | Add a YAML file and `src/assets/sports/<sport>/card.jpg`. Page, navigation, home card and sitemap follow |
-| Handstand photos | Drop files into `src/assets/handstands/<year>-<place>/`. New places go into `src/data/places.ts` |
+| Handstand photos | Drop files into `src/assets/handstands/<year>-<place>/`. New countries go into `src/data/places.ts`, names of exact places into `src/data/spots.ts` |
 | YouTube videos | `src/data/videos.ts` (`featured: true` puts one on the home page) |
 | Hero clips | Master in `media/video/`, entry in `media/clips.json`, then `npm run media:video` |
 | Services, timeline, synergy map | `src/data/` |

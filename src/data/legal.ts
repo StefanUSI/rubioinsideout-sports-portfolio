@@ -7,7 +7,7 @@ interface LegalDoc { title: string; description: string; heading: string; sectio
 export const legalTexts: Localized<{ legal: LegalDoc & { responsible: string; address: string; email: string }; privacy: LegalDoc }> = {
   "en": {
     "legal": {
-      "title": "Legal Notice | rubioinsideout",
+      "title": "Legal Notice | RubioInsideOut",
       "description": "Impressum and legal information for rubioinsideout.ch, run by Stefan Carlen, Niederrohrdorf, Switzerland.",
       "heading": "Legal Notice (Impressum)",
       "responsible": "Responsible Person",
@@ -29,7 +29,7 @@ export const legalTexts: Localized<{ legal: LegalDoc & { responsible: string; ad
       ]
     },
     "privacy": {
-      "title": "Privacy Policy | rubioinsideout",
+      "title": "Privacy Policy | RubioInsideOut",
       "description": "Privacy policy for rubioinsideout.ch: no cookies, no tracking, nDSG and GDPR compliant.",
       "heading": "Privacy Policy",
       "sections": [
@@ -78,7 +78,7 @@ export const legalTexts: Localized<{ legal: LegalDoc & { responsible: string; ad
   },
   "de": {
     "legal": {
-      "title": "Impressum | rubioinsideout",
+      "title": "Impressum | RubioInsideOut",
       "description": "Impressum und rechtliche Angaben zu rubioinsideout.ch, betrieben von Stefan Carlen, Niederrohrdorf, Schweiz.",
       "heading": "Impressum",
       "responsible": "Verantwortliche Person",
@@ -100,7 +100,7 @@ export const legalTexts: Localized<{ legal: LegalDoc & { responsible: string; ad
       ]
     },
     "privacy": {
-      "title": "Datenschutzerklärung | rubioinsideout",
+      "title": "Datenschutzerklärung | RubioInsideOut",
       "description": "Datenschutzerklärung von rubioinsideout.ch: keine Cookies, kein Tracking, gemäss nDSG und DSGVO.",
       "heading": "Datenschutzerklärung",
       "sections": [
