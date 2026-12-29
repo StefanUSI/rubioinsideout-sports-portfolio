@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://rubioinsideout.ch/sitemap-index.xml
+Sitemap: https://www.rubioinsideout.ch/sitemap-index.xml

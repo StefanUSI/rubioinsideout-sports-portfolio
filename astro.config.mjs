@@ -12,7 +12,7 @@ const font = (name, cssVariable, file, weight, fallbacks) => ({
 });
 
 export default defineConfig({
-  site: "https://rubioinsideout.ch",
+  site: "https://www.rubioinsideout.ch",
   trailingSlash: "never",
   // /skiing is written as skiing.html, which keeps the addresses of the previous site.
   build: { format: "file" },

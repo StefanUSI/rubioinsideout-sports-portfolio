@@ -6,7 +6,7 @@ import sharp from "sharp";
 import { videos } from "../src/data/videos";
 import { allPages, german, paths, sports } from "./pages";
 
-const origin = "https://rubioinsideout.ch";
+const origin = "https://www.rubioinsideout.ch";
 const html = (path: string) => readFileSync(path === "/" ? "dist/index.html" : `dist${path}.html`, "utf8");
 const match = (text: string, pattern: RegExp) => text.match(pattern)?.[1] ?? "";
 const decode = (text: string) => text.replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/&quot;/g, '"');
@@ -118,7 +118,7 @@ test("[SEO-3] AI assistants can read the site", () => {
   expect(robots).toContain("Allow: /");
   expect(robots).not.toContain("Disallow");
   const overview = readFileSync("dist/llms.txt", "utf8");
-  for (const [, address] of overview.matchAll(/\]\((https:\/\/rubioinsideout\.ch[^)#]*)/g)) {
+  for (const [, address] of overview.matchAll(/\]\((https:\/\/www\.rubioinsideout\.ch[^)#]*)/g)) {
     const path = new URL(address!).pathname;
     expect(allPages, path).toContain(path);
   }
