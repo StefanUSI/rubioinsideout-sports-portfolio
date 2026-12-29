@@ -1,5 +1,5 @@
 ---
-import { getImage, Image, Picture } from "astro:assets";
+import { getImage, Picture } from "astro:assets";
 import hero from "../../assets/sports/handstands/card.jpg";
 import Icon from "../../components/Icon.astro";
 import RelatedSports from "../../components/RelatedSports.astro";
@@ -21,6 +21,9 @@ const countries = [...new Map(photos.map((p) => [p.code, p.region]))]
   .map(([code, region]) => ({ code, region, name: countryName(locale, code) }))
   .sort((a, b) => a.name.localeCompare(b.name, locale));
 const usedRegions = (Object.keys(regions) as Region[]).filter((r) => countries.some((c) => c.region === r));
+
+// Phones show 48vw, but 38vw is declared: twice the pixel density is sharp enough, three times only costs data.
+const sizes = "(min-width: 1280px) 25rem, (min-width: 768px) 32vw, 38vw";
 
 const items = await Promise.all(
   photos.map(async (photo) => {
@@ -70,7 +73,7 @@ const items = await Promise.all(
         {items.map((p) => (
           <li data-in={p.region} data-code={p.code}>
             <a href={p.large} data-photo class="group relative block aspect-square overflow-hidden bg-white/5">
-              <Image src={p.image} alt={`${t.alt} ${p.caption}`} width={840} height={840} fit="cover" position="attention" widths={[280, 560, 840]} sizes="(min-width: 1280px) 25rem, (min-width: 768px) 32vw, 48vw" quality={60} class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+              <Picture src={p.image} alt={`${t.alt} ${p.caption}`} formats={["avif"]} fallbackFormat="webp" width={840} height={840} fit="cover" position="attention" widths={[420, 840]} sizes={sizes} quality={48} class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
               <span class="label absolute inset-x-0 bottom-0 bg-linear-to-t from-black/85 to-transparent p-3 pt-10 !text-[0.6875rem] !tracking-wider sm:p-4 sm:pt-12" aria-hidden="true">{p.caption}</span>
             </a>
           </li>

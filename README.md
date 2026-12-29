@@ -14,7 +14,7 @@ npm run dev
 | Command | Purpose |
 | --- | --- |
 | `npm run dev` | Local site with live reload on port 4321 |
-| `npm run build` | Production build in `dist/`. The first one encodes about 1,000 images and takes a minute or two, later ones a few seconds |
+| `npm run build` | Production build in `dist/`. The first one encodes more than 1,000 images and takes a few minutes, later ones a few seconds |
 | `npm run preview` | Serves `dist/` with the real Netlify headers and redirects |
 | `npm run verify` | Everything CI checks: spec coverage, types, build, tests |
 | `npm run media:video` | Encodes hero clips from their masters (needs ffmpeg) |

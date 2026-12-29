@@ -20,8 +20,10 @@ const newestFirst: Photo[] = Object.entries(files)
   })
   .sort((a, b) => b.year - a.year || a.path.localeCompare(b.path));
 
-/** One photo of each named place opens the gallery, then all others follow, newest first. */
-const openers = new Set([...new Map([...newestFirst].reverse().filter((p) => p.spot).map((p) => [p.spot, p])).values()].reverse());
+/** One photo of each named place opens the gallery, countries taking turns; all others follow, newest first. */
+const onePerSpot = newestFirst.filter((p, i) => p.spot && newestFirst.findIndex((q) => q.spot === p.spot) === i);
+const turn = (p: Photo) => onePerSpot.filter((q) => q.code === p.code).indexOf(p);
+const openers = new Set([...onePerSpot].sort((a, b) => turn(a) - turn(b)));
 export const photos: Photo[] = [...openers, ...newestFirst.filter((p) => !openers.has(p))];
 
 const names = Object.fromEntries((["en", "de"] as const).map((l) => [l, new Intl.DisplayNames([l], { type: "region" })])) as Record<Locale, Intl.DisplayNames>;

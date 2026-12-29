@@ -1,6 +1,6 @@
 /** What a visitor experiences, on a desktop and on a phone. */
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { devices, expect, test, type Page } from "@playwright/test";
 import { templates } from "./pages";
 
 const isPhone = () => test.info().project.name === "phone";
@@ -267,16 +267,24 @@ test("[A11Y-2] no page scrolls sideways at 320 px", async ({ page }) => {
   }
 });
 
-test("[PERF-2] pages are light before any video", async ({ page }) => {
+test("[PERF-2] pages are light before any video", async ({ browser }) => {
   test.skip(!isPhone(), "phones only");
-  await page.route("**/*.mp4", (route) => route.abort());
-  const sizes: { url: string; size: number; type: string }[] = [];
-  page.on("requestfinished", async (r) => { const s = await r.sizes(); sizes.push({ url: r.url(), size: s.responseBodySize + s.responseHeadersSize, type: r.resourceType() }); });
   for (const path of ["/", "/handstands", "/videos", "/services", "/skiing", "/viaferrata", "/inlineskating"]) {
-    sizes.length = 0;
+    // A fresh context per page: nothing comes from the cache of the previous one.
+    const context = await browser.newContext(devices["Pixel 7"]);
+    const page = await context.newPage();
+    await page.route("**/*.mp4", (route) => route.abort());
+    const transfers: Promise<{ url: string; size: number; type: string }>[] = [];
+    page.on("requestfinished", (r) => transfers.push(r.sizes().then((s) => ({ url: r.url(), size: s.responseBodySize + s.responseHeadersSize, type: r.resourceType() }))));
     await page.goto(path, { waitUntil: "networkidle" });
-    expect(sizes.reduce((sum, r) => sum + r.size, 0), path).toBeLessThan(700_000);
-    for (const { url, size } of sizes.filter((r) => r.type === "image")) expect(size, url).toBeLessThan(200_000);
+    // Browsers preload lazy images up to 2500 px ahead, depending on the connection. Count the worst case.
+    await page.evaluate(() => { for (const img of document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')) if (img.getBoundingClientRect().top < innerHeight + 2500) img.loading = "eager"; });
+    await page.waitForTimeout(500);
+    await page.waitForLoadState("networkidle");
+    const files = await Promise.all(transfers);
+    expect(files.reduce((sum, f) => sum + f.size, 0), path).toBeLessThan(700_000);
+    for (const { url, size } of files.filter((f) => f.type === "image")) expect(size, url).toBeLessThan(200_000);
+    await context.close();
   }
 });
 
