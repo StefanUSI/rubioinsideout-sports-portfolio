@@ -31,7 +31,7 @@ const sportVideos = videos.filter((v) => v.sport === id);
 const offer = services.find((s) => s.id === data.service);
 ---
 <Layout {locale} path={`/${id}`} title={text.title} description={text.description} name={text.name} structuredData={offer ? [serviceData(locale, offer)] : []} image={data.clips[0] ? getStill(data.clips[0]).wide : (data.hero ?? data.photo)} {theme} overlay>
-  <section class="relative isolate overflow-hidden md:flex md:min-h-svh md:items-end">
+  <section class="relative isolate overflow-clip md:flex md:h-[max(100svh,min(62.5vw,145svh))] md:items-end">
     <div class="relative -z-10 aspect-[4/5] max-h-[78svh] w-full md:absolute md:inset-0 md:aspect-auto md:max-h-none">
       <HeroMedia {locale} clips={data.clips} photo={data.hero} focus={data.focus}>
         {data.effect !== "none" && <Effect kind={data.effect} />}
@@ -39,7 +39,7 @@ const offer = services.find((s) => s.id === data.service);
       </HeroMedia>
     </div>
 
-    <div class="hero-title container-page relative -mt-14 pb-4 md:mt-0 md:flex md:items-end md:justify-between md:gap-10 md:pb-14">
+    <div class="hero-title container-page relative -mt-14 pb-4 md:sticky md:bottom-0 md:mt-0 md:flex md:items-end md:justify-between md:gap-10 md:pb-14">
       <h1 class="font-display text-[clamp(3rem,14vw,6rem)] leading-[0.95] whitespace-nowrap uppercase md:text-[clamp(5rem,9.5vw,9.5rem)]" aria-label={text.name}>
         {data.wordmark[0]}<span class={dark ? undefined : "outlined"} style={dark ? `color:color-mix(in srgb,${data.theme.accent} 72%,white)` : undefined}>{data.wordmark[1]}</span>
       </h1>

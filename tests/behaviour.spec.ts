@@ -31,6 +31,16 @@ test("[CONTENT-5] cards name the disciplines a sport covers", async ({ page }) =
   await expect(page.locator("#about").getByRole("link", { name: "RubioInsideOut" })).toHaveAttribute("href", "https://www.instagram.com/rubioinsideout/");
 });
 
+test("[CONTENT-7] the home page says where to find Stefan, and where he likely is now", async ({ page }) => {
+  for (const [month, here] of [["01", "Saas-Fee"], ["07", "Lugano"], ["10", "Baden & Zurich"]] as const) {
+    await page.clock.setFixedTime(new Date(`2027-${month}-15T12:00:00`));
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    const section = page.locator("#where");
+    for (const place of ["Saas-Fee", "Lugano", "Baden & Zurich", "In the World"]) await expect(section.getByRole("heading", { name: place })).toBeAttached();
+    await expect(section.locator("li", { has: page.getByText("This time of year").filter({ visible: true }) }).getByRole("heading")).toHaveText(here);
+  }
+});
+
 test("[CONTENT-6] certificates name who issued them", async ({ page }) => {
   for (const [path, level] of [["/freediving", "AIDA Level 2"], ["/snowboarding", "SSBS Level 2"], ["/skiing", "Swiss Snowsports & SSBS"], ["/de/skiing", "Swiss Snowsports & SSBS"]] as const) {
     await page.goto(path, { waitUntil: "domcontentloaded" });
@@ -279,6 +289,10 @@ test("[LAYOUT-4] hero clips fill the whole width of any desktop", async ({ page 
       expect(box.x, path).toBe(0);
       expect(box.width, path).toBe(hero.width);
       expect(await video(page).evaluate((v) => { const s = getComputedStyle(v); return [s.maskImage, s.filter, s.objectFit]; })).toEqual(["none", "none", "cover"]);
+      expect(await video(page).evaluate((v: HTMLVideoElement) => Math.min(1, v.clientHeight / v.clientWidth / (v.videoHeight / v.videoWidth))), `${path} at ${width}x${height}`).toBeGreaterThan(0.75);
+      const title = () => page.locator("h1").evaluate((h) => h.getBoundingClientRect());
+      expect((await title()).bottom, "the title is in sight at once").toBeLessThan(height);
+      expect((await title()).top).toBeGreaterThan(height / 2);
     }
   }
 });
@@ -306,6 +320,28 @@ test("[MEDIA-2] reduced motion: effects stay on phones and stop on computers, vi
     if (isPhone()) expect(moving, path).toBeGreaterThan(10);
     else expect(moving, path).toBe(0);
   }
+});
+
+test("[MEDIA-10] the photo banner can be dragged both ways without opening a sport", async ({ page }) => {
+  test.skip(isPhone(), "the mouse; a finger uses the same code");
+  await page.goto("/");
+  const box = (await page.locator(".marquee").evaluate((el) => { el.scrollIntoView({ block: "center", behavior: "instant" }); return el.getBoundingClientRect().toJSON(); })) as DOMRect;
+  const y = box.y + box.height / 2;
+  for (const by of [-300, 300]) {
+    await page.mouse.move(700, y);
+    const before = await banner(page);
+    await page.mouse.down();
+    await page.mouse.move(700 + by, y, { steps: 10 });
+    await page.waitForTimeout(150); // held still: no flick
+    const moved = (await banner(page)) - before;
+    await page.mouse.up();
+    const round = await page.locator(".marquee > div").evaluate((el: HTMLElement) => el.offsetWidth / 2);
+    // It repeats after half its width, so moving by d looks the same as by d minus one round.
+    expect(Math.min(...[-round, 0, round].map((turn) => Math.abs(moved + turn - by))), `${by}`).toBeLessThan(12);
+    await expect(page).toHaveURL(/\/$/);
+  }
+  await page.locator(".marquee a").nth(3).click();
+  await expect(page).not.toHaveURL(/\/$/);
 });
 
 test("[MEDIA-9] holding a finger or the mouse button freezes the video", async ({ page }) => {

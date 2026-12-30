@@ -16,15 +16,17 @@ const particles = Array.from({ length: count }, () => `--x:${(random() * 100).to
 <div class:list={["loops effect", kind]} aria-hidden="true">{particles.map((style) => <i style={style} />)}</div>
 
 <style>
-  .effect { position: absolute; inset: 0; overflow: hidden; pointer-events: none; content-visibility: auto; }
+  .effect { --fall: 108vh; position: absolute; inset: 0; overflow: hidden; pointer-events: none; content-visibility: auto; }
+  /* Heroes are taller than the screen on computers. */
+  @media (min-width: 768px) { .effect { --fall: max(108vh, min(66vw, 152vh)); } }
   i { position: absolute; display: block; left: calc(var(--x) * 1%); animation: 8s linear var(--d) infinite; }
 
   .snow i { top: -2%; width: calc(2px + var(--s) * 4px); aspect-ratio: 1; border-radius: 50%; background: #fff; opacity: 0.8; animation-name: fall; animation-duration: calc(6s + var(--s) * 6s); }
   .rain i { top: -5%; width: 2px; height: calc(8px + var(--s) * 10px); border-radius: 2px; background: rgb(200 225 245 / 0.7); animation-name: fall; animation-duration: calc(1.6s + var(--s) * 1.4s); }
-  @keyframes fall { to { transform: translate(3vw, 108vh); } }
+  @keyframes fall { to { transform: translate(3vw, var(--fall)); } }
 
   .bubbles i { bottom: -3%; width: calc(4px + var(--s) * 10px); aspect-ratio: 1; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.5); background: rgb(140 210 255 / 0.25); animation-name: rise; animation-duration: calc(9s + var(--s) * 9s); }
-  @keyframes rise { to { transform: translate(calc((var(--s) - 0.5) * 60px), -108vh) scale(0.4); opacity: 0; } }
+  @keyframes rise { to { transform: translate(calc((var(--s) - 0.5) * 60px), calc(-1 * var(--fall))) scale(0.4); opacity: 0; } }
 
   .haze i { top: calc(var(--s) * 70%); width: 45vw; aspect-ratio: 2; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 255 255 / 0.16), transparent); animation-name: drift; animation-duration: 28s; animation-timing-function: ease-in-out; }
   @keyframes drift { 50% { transform: translateX(12vw); } }
