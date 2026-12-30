@@ -3,7 +3,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { devices, expect, test, type Page } from "@playwright/test";
 import { templates } from "./pages";
 
-const isPhone = () => test.info().project.name === "phone";
+const isPhone = () => !!test.info().project.use.isMobile;
 const video = (page: Page) => page.locator("hero-clip video").last();
 
 /** Scrolls through the page so that lazy images load and reveal animations run. */
@@ -148,6 +148,43 @@ test("[MEDIA-2] no video loads for visitors who prefer less", async ({ browser }
   }
 });
 
+test("[MEDIA-2] a play button starts the video on request", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  for (const path of ["/", "/skiing"]) {
+    await page.goto(path);
+    await expect(page.locator("hero-clip video")).toHaveCount(0);
+    await page.getByRole("button", { name: "Play video and motion" }).click();
+    await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+  }
+});
+
+test("[MEDIA-7] refused autoplay leaves a play button, and one tap starts the video", async ({ page }) => {
+  // What battery savers do: playing is allowed only after the visitor has touched the page.
+  await page.addInitScript(() => {
+    const play = HTMLMediaElement.prototype.play;
+    let touched = false;
+    addEventListener("click", () => { touched = true; }, { capture: true });
+    HTMLMediaElement.prototype.play = function () { return touched ? play.call(this) : Promise.reject(new DOMException("refused", "NotAllowedError")); };
+  });
+  for (const path of ["/", "/skiing"]) {
+    await page.goto(path);
+    await expect(page.getByRole("button", { name: "Play video and motion" })).toBeVisible();
+    await page.locator("h1").click();
+    await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+    await expect(page.getByRole("button", { name: "Pause motion" })).toBeVisible();
+  }
+});
+
+test("[MEDIA-7] impatient taps do not interrupt a loading clip", async ({ page }) => {
+  const requested = new Set<string>(); // clip names, because a browser may need the second format
+  await page.route("**/*.mp4", async (route) => { requested.add(route.request().url().match(/([\w-]+)-(?:wide|tall)/)![1]!); await new Promise((r) => setTimeout(r, 2500)); await route.continue().catch(() => {}); });
+  await page.goto("/", { waitUntil: "domcontentloaded" }); // the load event would wait for the video
+  await expect(video(page)).toBeAttached();
+  await page.evaluate(() => { for (let tap = 0; tap < 4; tap++) document.querySelector("h1")!.click(); });
+  await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+  expect(requested.size).toBe(1);
+});
+
 test("[MEDIA-3] one control pauses all motion", async ({ page }) => {
   await page.goto("/skiing");
   await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
@@ -156,13 +193,15 @@ test("[MEDIA-3] one control pauses all motion", async ({ page }) => {
   await page.getByRole("button", { name: "Pause motion" }).click();
   await expect.poll(running).toBe(0);
   expect(await video(page).evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-  await page.getByRole("button", { name: "Resume motion" }).click();
+  await page.getByRole("button", { name: "Play video and motion" }).click();
   await expect.poll(running).toBeGreaterThan(0);
 });
 
 test("[MEDIA-4] YouTube is contacted only after pressing play", async ({ page }) => {
   const foreign: string[] = [];
-  await page.route(/^https:/, (route) => { foreign.push(route.request().url()); return route.fulfill({ contentType: "text/html", body: "player" }); });
+  // Stands in for YouTube: plays when told to and reports it, as the real player does.
+  const player = `<script>let id; addEventListener("message", ({ data }) => { const m = JSON.parse(data); if (m.func === "playVideo") { document.title = "playing"; parent.postMessage('{"event":"infoDelivery","info":{"playerState":1}}', "*"); } })</script>`;
+  await page.route(/^https:/, (route) => { foreign.push(route.request().url()); return route.fulfill({ contentType: "text/html", body: player }); });
   await page.goto("/videos");
   await scrollThrough(page);
   expect(foreign).toEqual([]);
@@ -170,6 +209,7 @@ test("[MEDIA-4] YouTube is contacted only after pressing play", async ({ page })
   await expect(page.locator("iframe")).toHaveAttribute("src", /^https:\/\/www\.youtube-nocookie\.com\/embed\//);
   expect(foreign.every((url) => url.startsWith("https://www.youtube-nocookie.com/"))).toBe(true);
   expect(foreign.length).toBeGreaterThan(0);
+  await expect.poll(() => page.frames().at(-1)!.title()).toBe("playing");
 });
 
 test("[GALLERY-1] photos filter by region and country, and the map follows", async ({ page }) => {

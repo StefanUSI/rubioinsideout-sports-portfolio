@@ -24,10 +24,11 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 ## MEDIA
 
 - **MEDIA-1** The home hero plays its clips in random order: a different one after each ends, and on click.
-- **MEDIA-2** No video is loaded for visitors who prefer reduced motion or save data.
+- **MEDIA-2** For visitors who prefer reduced motion or save data, no video loads by itself; a play button starts it.
 - **MEDIA-3** A single control pauses all motion on the page.
-- **MEDIA-4** YouTube is contacted only after the visitor presses play.
+- **MEDIA-4** YouTube is contacted only after the visitor presses play, and one press is enough on phones too.
 - **MEDIA-5** Published images carry no EXIF data such as GPS coordinates.
+- **MEDIA-7** Where a phone refuses autoplay, a play button appears and the first tap starts the video. Taps never interrupt a clip that is still loading.
 - **MEDIA-6** The home hero is black and white and turns to colour: under a mouse on hover, on touch screens by itself shortly after each clip starts.
 
 ## GALLERY

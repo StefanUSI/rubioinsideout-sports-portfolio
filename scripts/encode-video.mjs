@@ -30,7 +30,7 @@ const CODECS = {
 /** Bitrate ceilings keep busy scenes (snow, fireworks) within PERF-3. */
 const CAPS = {
   av1: { wide: ["-svtav1-params", "tune=0:mbr=1700"], tall: ["-svtav1-params", "tune=0:mbr=750"] },
-  h264: { wide: ["-maxrate", "1850k", "-bufsize", "2700k"], tall: ["-maxrate", "1000k", "-bufsize", "1500k"] },
+  h264: { wide: ["-maxrate", "1850k", "-bufsize", "2700k"], tall: ["-maxrate", "850k", "-bufsize", "1300k"] },
 };
 
 /** Display size of a master, taking phone rotation metadata into account. */
@@ -47,8 +47,10 @@ function cropFilter({ w, h }, { ar, width }, clip) {
   const ch = Math.floor(Math.min(h, cw / ar) / 2) * 2;
   const x = Math.round((usableW - cw) * (clip.focusX ?? 0.5));
   const y = Math.round((h - ch) * (clip.focusY ?? 0.5));
+  // Exact standard sizes such as 540x960: odd ones trip up some phone decoders.
   const outW = Math.min(width, cw);
-  return `crop=${cw}:${ch}:${x}:${y},scale=${outW}:-2:flags=lanczos`;
+  const outH = Math.round(outW / ar / 2) * 2;
+  return `crop=${cw}:${ch}:${x}:${y},scale=${outW}:${outH}:flags=lanczos,setsar=1`;
 }
 
 async function encode(name, clip) {

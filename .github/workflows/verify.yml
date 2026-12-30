@@ -23,5 +23,5 @@ jobs:
           key: astro-images-${{ hashFiles('src/assets/**', 'src/**/*.astro') }}
           restore-keys: astro-images-
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps chromium webkit
       - run: npm run verify
