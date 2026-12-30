@@ -42,6 +42,7 @@ class HeroClip extends HTMLElement {
   connectedCallback() {
     this.#clips = JSON.parse(this.dataset.clips ?? "[]");
     this.#hero = this.closest("section")!;
+    if (variant === "wide") this.#fillSides();
 
     new IntersectionObserver(([entry]) => { this.#visible = entry!.isIntersecting; this.#sync(); }).observe(this);
     document.addEventListener("motionchange", () => {
@@ -93,10 +94,14 @@ class HeroClip extends HTMLElement {
     video.loop = this.#clips.length === 1;
     video.preload = "auto";
 
+    video.addEventListener("loadedmetadata", () => video.style.setProperty("--ratio", String(video.videoWidth / video.videoHeight)));
     video.addEventListener("playing", () => {
       if (video !== this.#video) return; // skipped before it could start
       this.#loading = false;
       video.classList.add("shown");
+      // Clips differ in width: what was there before must not show at the sides.
+      this.parentElement!.dataset.playing = "";
+      for (const other of this.querySelectorAll("video")) if (other !== video) other.classList.remove("shown");
       const label = this.#hero.querySelector("[data-clip-label]");
       if (label) label.textContent = clip.label;
       setTimeout(() => { while (video.previousElementSibling) video.previousElementSibling.remove(); }, 700);
@@ -111,6 +116,36 @@ class HeroClip extends HTMLElement {
     video.append(...sources.map((source) => Object.assign(document.createElement("source"), source)));
     this.append(video);
     this.#sync();
+  }
+
+  /**
+   * Paints what is showing into a tiny canvas, which the stylesheet blurs into a backdrop. The
+   * edges of the picture are mirrored outwards, so colours continue seamlessly where it ends.
+   */
+  #fillSides() {
+    const canvas = this.#hero.querySelector<HTMLCanvasElement>("canvas.backdrop");
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context) return;
+    const still = this.#hero.querySelector("img");
+    setInterval(() => {
+      if (!this.#visible || document.hidden) return;
+      const video = this.#video?.classList.contains("shown") ? this.#video : undefined;
+      const source = video ?? (still?.complete ? still : undefined);
+      if (!source) return;
+      const [w, h] = source instanceof HTMLVideoElement ? [source.videoWidth, source.videoHeight] : [source.naturalWidth, source.naturalHeight];
+      const cut = Math.max(0, h - (w * source.clientHeight) / source.clientWidth); // hidden at top and bottom
+      const width = (canvas.width * source.clientWidth) / this.clientWidth;
+      const left = (canvas.width - width) / 2;
+      // Only the outermost strip, so that the athlete never appears a second time.
+      const strip = Math.min(w * 0.12, (w * left) / width);
+      context.globalAlpha = 0.3; // changes glide instead of flicker
+      context.drawImage(source, 0, cut / 2, w, h - cut, left, 0, width, canvas.height);
+      for (const [from, edge] of [[0, left], [w - strip, canvas.width]] as const) {
+        context.setTransform(-1, 0, 0, 1, edge, 0);
+        context.drawImage(source, from, cut / 2, strip, h - cut, 0, 0, left, canvas.height);
+        context.resetTransform();
+      }
+    }, 100);
   }
 
   #sync() {

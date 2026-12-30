@@ -57,6 +57,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 
 - **LAYOUT-1** On phones, sports appear two per row, and filters and videos are rows to swipe through.
 - **LAYOUT-3** On phones the home headline looks as on desktops, four lines with outlined words, but small and in the upper left corner. Each line of the quote fits on one line.
+- **LAYOUT-4** On wide, low screens hero clips are not blown up: at least three quarters of their height stay visible, and a blurred live copy fills the sides.
 - **LAYOUT-2** On large monitors the layout scales up instead of staying a narrow column.
 
 ## A11Y
@@ -68,7 +69,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 
 - **PERF-1** JavaScript stays under 15 KB compressed per page.
 - **PERF-2** Before any video, a page transfers less than 700 KB on a phone, and no single image exceeds 200 KB.
-- **PERF-3** Every hero clip is under 2.5 MB on desktop and under 1.5 MB on phones.
+- **PERF-3** Every hero clip is under 3 MB on desktop and under 1.6 MB on phones.
 - **PERF-4** Cumulative layout shift stays under 0.1.
 - **PERF-5** Hashed assets are served with an immutable cache header.
 

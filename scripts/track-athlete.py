@@ -103,6 +103,6 @@ tracks = json.load(open("media/tracks.json")) if os.path.exists("media/tracks.js
 for name in sys.argv[1:] or clips:
     frames, w, h = read(clips[name])
     boxes, seen = follow(frames, w, h)
-    tracks[name] = {"wide": path(boxes, clips[name], w, h, "wide", 16 / 9 if w > h else 3 / 2), "tall": path(boxes, clips[name], w, h, "tall", 4 / 5)}
+    tracks[name] = {"wide": path(boxes, clips[name], w, h, "wide", 16 / 9 if w > h else 1), "tall": path(boxes, clips[name], w, h, "tall", 4 / 5)}
     print(f"{name}: athlete found in {seen} of {len(frames)} frames")
 json.dump({k: v for k, v in tracks.items() if k in clips}, open("media/tracks.json", "w"), separators=(",", ":"))

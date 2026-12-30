@@ -24,7 +24,7 @@ const featured = videos.filter((v) => v.featured);
 
 const clips = [
   "snowboarding-2", "skiing", "iceskating", "iceskating-2", "freediving", "pumpfoiling", "weightlifting", "highlining", "highlining-cusco", "surfskating", "surfskating-france",
-  "handstand-chile", "handstand-rio", "handstand-gavea", "inline-cusco", "mountaineering", "viaferrata", "snowboarding", "snowboarding-3",
+  "handstand-chile", "handstand-rio", "inline-cusco", "mountaineering", "viaferrata", "snowboarding", "snowboarding-3",
 ];
 ---
 <Layout {locale} path="/" title={t.title} description={t.description} overlay>
@@ -103,9 +103,11 @@ const clips = [
 <style>
   /* With a mouse the film is black and white until the pointer rests on it. Touch screens cannot hover, so they get plain colour. */
   @media (hover: hover) {
-    .hero :global(.film) { filter: grayscale(1); transition: filter 0.7s; }
+    .hero { --grey: 1; }
+    .hero:hover { --grey: 0; }
+    .hero :global(.film:not(.backdrop)) { filter: grayscale(1); transition: filter 0.7s; }
     .veil { background: rgb(0 0 0 / 0.4); transition: background-color 0.7s; }
-    .hero:hover :global(.film) { filter: none; }
+    .hero:hover :global(.film:not(.backdrop)) { filter: none; }
     .hero:hover .veil { background: rgb(0 0 0 / 0.12); }
   }
 

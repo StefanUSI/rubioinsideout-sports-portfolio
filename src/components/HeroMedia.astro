@@ -32,11 +32,12 @@ const art = still && {
 };
 ---
 <div class="hero-media absolute inset-0">
+  {clips.length > 0 && <canvas class="film backdrop" width="64" height="24" aria-hidden="true"></canvas>}
   {art && still && (
     <picture>
       <source media="(max-width: 767px)" type="image/avif" srcset={art.tall} sizes="100vw" />
       <source type="image/avif" srcset={art.wide} sizes="100vw" />
-      <img srcset={art.fallback} sizes="100vw" width={still.wide.width} height={still.wide.height} alt="" fetchpriority="high" class="film" />
+      <img srcset={art.fallback} sizes="100vw" width={still.wide.width} height={still.wide.height} alt="" fetchpriority="high" class="film frame" style={`--ratio:${still.wide.width / still.wide.height}`} />
     </picture>
   )}
   {!art && photo && <Picture src={photo} alt="" formats={["avif"]} fallbackFormat="webp" widths={[640, 960, 1280, 1920, 2560]} sizes="100vw" quality={45} loading="eager" fetchpriority="high" class="film" style={`object-position:${focus}`} />}
@@ -56,6 +57,19 @@ const art = still && {
 </script>
 <style is:global>
   .hero-media .film, .hero-media .film video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  /*
+   * On wide, low screens a clip filling the width would show only a blown-up strip of itself.
+   * There it keeps to 1.25 times the width at which nothing is cut off, fades out at its sides,
+   * and a tiny live copy of it (see hero-clip.ts), blurred, fills the rest.
+   */
+  .hero-media { container-type: size; }
+  .hero-media .backdrop { display: none; }
+  @media (min-width: 768px) {
+    .hero-media .backdrop { display: block; filter: blur(1.5rem) grayscale(var(--grey, 0)); scale: 1.08; transition: filter 0.7s; }
+    .hero-media img.frame { transition: opacity 0.6s; }
+    .hero-media[data-playing] img.frame { opacity: 0; }
+    .hero-media img.frame, .hero-media .film video { --width: min(100cqw, 100cqh * var(--ratio) * 1.25); inset-inline: auto; left: 50%; width: var(--width); translate: -50% 0; --edge: clamp(0px, (100cqw - var(--width)) * 0.5, 14cqh); mask-image: linear-gradient(to right, transparent, #000 var(--edge), #000 calc(100% - var(--edge)), transparent); }
+  }
   /* One pixel shorter than the still, which therefore stays the largest contentful paint. */
   .hero-media .film video { height: calc(100% - 1px); opacity: 0; transition: opacity 0.6s; }
   .hero-media .film video.shown { opacity: 1; }

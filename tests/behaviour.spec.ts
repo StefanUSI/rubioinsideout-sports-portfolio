@@ -181,6 +181,21 @@ test("[LAYOUT-1] phones get a compact layout made for swiping", async ({ page })
   expect(await swipes("photo-gallery .rail >> nth=1")).toBe(true);
 });
 
+test("[LAYOUT-4] wide, low screens show most of a clip instead of a blown-up strip", async ({ page }) => {
+  test.skip(isPhone(), "desktop only");
+  for (const [width, height] of [[1920, 700], [2560, 1000]] as const) {
+    await page.setViewportSize({ width, height });
+    for (const path of ["/snowboarding", "/skiing", "/handstands"]) {
+      await page.goto(path, { waitUntil: "domcontentloaded" });
+      await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+      const share = await video(page).evaluate((v: HTMLVideoElement) => Math.min(1, v.clientHeight / v.clientWidth / (v.videoHeight / v.videoWidth)));
+      expect(share, `${path} at ${width}x${height}`).toBeGreaterThan(0.75);
+      const painted = () => page.locator("canvas.backdrop").evaluate((c: HTMLCanvasElement) => c.getContext("2d")!.getImageData(16, 9, 1, 1).data[3]);
+      await expect.poll(painted).toBeGreaterThan(200);
+    }
+  }
+});
+
 test("[LAYOUT-2] large monitors get a larger layout", async ({ page }) => {
   test.skip(isPhone(), "desktop only");
   await page.setViewportSize({ width: 2560, height: 1440 });
