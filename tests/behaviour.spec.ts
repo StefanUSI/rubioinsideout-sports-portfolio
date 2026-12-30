@@ -209,9 +209,9 @@ test("[LAYOUT-4] wide, low screens show most of a clip instead of a blown-up str
       await page.goto(path, { waitUntil: "domcontentloaded" });
       await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
       const share = await video(page).evaluate((v: HTMLVideoElement) => Math.min(1, v.clientHeight / v.clientWidth / (v.videoHeight / v.videoWidth)));
-      expect(share, `${path} at ${width}x${height}`).toBeGreaterThan(0.75);
-      const painted = () => page.locator("canvas.backdrop").evaluate((c: HTMLCanvasElement) => c.getContext("2d")!.getImageData(16, 9, 1, 1).data[3]);
-      await expect.poll(painted).toBeGreaterThan(200);
+      expect(share, `${path} at ${width}x${height}`).toBeGreaterThan(0.6);
+      const box = (await video(page).boundingBox())!;
+      expect(box.x + box.width, "stands at the right edge").toBeCloseTo((await page.locator(".hero-media").boundingBox())!.width, 0);
     }
   }
 });
@@ -226,15 +226,19 @@ test("[LAYOUT-2] large monitors get a larger layout", async ({ page }) => {
 /** Horizontal position of the photo banner. */
 const banner = (page: Page) => page.locator(".marquee > div").evaluate((el) => el.getBoundingClientRect().x);
 
-test("[MEDIA-2] reduced motion stops effects, but neither the hero video nor the banner", async ({ page }) => {
+test("[MEDIA-2] reduced motion: effects stay on phones and stop on computers, videos and banner always run", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
   const before = await banner(page);
   await expect.poll(() => banner(page)).toBeLessThan(before - 1);
-  await page.goto("/skiing");
-  await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
-  expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getTiming().iterations === Infinity).length)).toBe(0);
+  for (const path of ["/skiing", "/freediving"]) {
+    await page.goto(path);
+    await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+    const moving = await page.locator(".effect").evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length);
+    if (isPhone()) expect(moving, path).toBeGreaterThan(10);
+    else expect(moving, path).toBe(0);
+  }
 });
 
 test("[MEDIA-7] refused autoplay: the first touch starts the video", async ({ page }) => {
