@@ -21,19 +21,18 @@ const tracks = existsSync("media/tracks.json") ? JSON.parse(readFileSync("media/
 const only = process.argv.slice(2);
 
 const VARIANTS = {
-  // Landscape masters keep 16:9; portrait and square masters become 3:2.
-  wide: (landscape) => (landscape ? [1600, 900] : [1080, 720]),
+  // Landscape masters keep 16:9. Portrait and square ones stay square, so that little is cut off;
+  // the page fills the sides (see HeroMedia).
+  wide: (landscape) => (landscape ? [1600, 900] : [1080, 1080]),
   tall: () => [720, 900],
 };
 const CODECS = {
-  av1: ["-c:v", "libsvtav1", "-preset", "8", "-crf", "42"],
-  h264: ["-c:v", "libx264", "-preset", "slow", "-crf", "28", "-profile:v", "high"],
+  av1: (kbps) => ["-c:v", "libsvtav1", "-preset", "8", "-crf", "34", "-svtav1-params", `tune=0:mbr=${kbps}`],
+  h264: (kbps) => ["-c:v", "libx264", "-preset", "medium", "-crf", "23", "-profile:v", "high", "-maxrate", `${kbps}k`, "-bufsize", `${kbps}k`],
 };
-/** Bitrate ceilings keep busy scenes (snow, fireworks) within PERF-3. */
-const CAPS = {
-  av1: { wide: ["-svtav1-params", "tune=0:mbr=1700"], tall: ["-svtav1-params", "tune=0:mbr=850"] },
-  h264: { wide: ["-maxrate", "1850k", "-bufsize", "2700k"], tall: ["-maxrate", "1050k", "-bufsize", "1600k"] },
-};
+/** File budgets in kilobytes (PERF-3). Short clips may use a higher bitrate than long ones. */
+const BUDGET = { wide: 2250, tall: 1300 };
+const bitrate = (variant, seconds) => Math.min(6000, Math.round((BUDGET[variant] * 8 * 0.92) / seconds));
 
 /** Display size of a master, taking phone rotation metadata into account. */
 async function probe(file) {
@@ -68,13 +67,15 @@ function framing(clip, track, { w, h }, [outW, outH]) {
 async function encode(name, clip) {
   const src = `media/video/${clip.src}`;
   const size = await probe(src);
+  const { stdout } = await run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]);
+  const seconds = Math.min(clip.max, Number(stdout) - (clip.start ?? 0));
   for (const [variant, target] of Object.entries(VARIANTS)) {
     const vf = framing(clip, tracks[name]?.[variant], size, target(size.w > size.h));
     const input = ["-v", "error", "-y", "-ss", String(clip.start ?? 0), "-t", String(clip.max), "-i", src, "-an", "-map_metadata", "-1"];
     for (const [codec, args] of Object.entries(CODECS)) {
       const out = `${OUT}/${name}-${variant}.${codec}.mp4`;
       if (existsSync(out) && !only.includes(name)) continue;
-      await run("ffmpeg", [...input, "-vf", `${vf},fps=30,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=yuv420p`, ...args, ...CAPS[codec][variant], "-g", "150", "-movflags", "+faststart", out]);
+      await run("ffmpeg", [...input, "-vf", `${vf},fps=30,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=yuv420p`, ...args(bitrate(variant, seconds)), "-g", "150", "-movflags", "+faststart", out]);
     }
     // The picture shown until the video runs is a frame of that video, framed the same way.
     const still = `${OUT}/${name}-${variant}.jpg`;

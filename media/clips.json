@@ -100,12 +100,6 @@
     "max": 8,
     "still": 1
   },
-  "handstand-gavea": {
-    "src": "body_handstand.mp4",
-    "start": 1.2,
-    "max": 8,
-    "still": 1.5
-  },
   "inline-cusco": {
     "src": "home_aggr.mp4",
     "max": 2.8,

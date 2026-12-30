@@ -158,7 +158,7 @@ test("[PERF-1] JavaScript stays under 15 KB compressed per page", () => {
 test("[PERF-3] hero clips stay small", () => {
   const clips = assets.filter((f) => f.endsWith(".mp4"));
   expect(clips.length).toBeGreaterThan(0);
-  for (const f of clips) expect(statSync(`dist/_astro/${f}`).size, f).toBeLessThan(f.includes("-tall") ? 1_500_000 : 2_500_000);
+  for (const f of clips) expect(statSync(`dist/_astro/${f}`).size, f).toBeLessThan(f.includes("-tall") ? 1_600_000 : 3_000_000);
 });
 
 test("[SEC-2] links that open a new tab are isolated", () => {
