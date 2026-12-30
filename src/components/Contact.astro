@@ -1,0 +1,40 @@
+---
+/** Netlify Forms contact form. Posts normally without JavaScript; the script only keeps the visitor on the page. */
+import { useUi } from "../data/ui";
+import { href, type Locale } from "../utils/i18n";
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { contact: t } = useUi(locale);
+const fields = [
+  { name: "from_name", label: t.name, placeholder: t.namePlaceholder, type: "text", autocomplete: "name" },
+  { name: "from_email", label: t.email, placeholder: t.emailPlaceholder, type: "email", autocomplete: "email" },
+  { name: "subject", label: t.subject, placeholder: t.subjectPlaceholder, type: "text", wide: true },
+] as const;
+const input = "mt-1 block w-full border-b-2 border-white/50 bg-transparent py-3 text-base outline-none placeholder:text-white/60 focus:border-white focus-visible:outline-none focus:shadow-[0_2px_0_0_#fff]";
+---
+<section id="contact" class="section container-page">
+  <div class="card-brutal !bg-black p-6 !text-white sm:p-12">
+    <h2 class="mb-8 font-display text-heading uppercase">{t.heading}</h2>
+    <form name="contact" method="POST" action={href(locale, "/thanks")} data-netlify="true" netlify-honeypot="bot-field" data-sending={t.sending} data-success={t.success} data-error={t.error}>
+      <input type="hidden" name="form-name" value="contact" />
+      <p hidden><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+      <div class="grid gap-8 md:grid-cols-2">
+        {fields.map((f) => (
+          <label class:list={["block", "wide" in f && "md:col-span-2"]}>
+            <span class="label">{f.label}</span>
+            <input name={f.name} type={f.type} autocomplete={"autocomplete" in f ? f.autocomplete : undefined} placeholder={f.placeholder} required maxlength="200" class={input} />
+          </label>
+        ))}
+        <label class="block md:col-span-2">
+          <span class="label">{t.message}</span>
+          <textarea name="message" rows="4" placeholder={t.messagePlaceholder} required maxlength="5000" class:list={[input, "resize-y"]}></textarea>
+        </label>
+      </div>
+      <p role="status" class="label mt-6 min-h-5"></p>
+      <button class="mt-4 min-h-14 w-full bg-white font-display text-xl tracking-widest text-black uppercase transition-colors hover:bg-zinc-200 disabled:opacity-60">{t.send}</button>
+    </form>
+  </div>
+</section>
+<script>
+  import "../scripts/contact";
+</script>

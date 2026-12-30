@@ -1,0 +1,38 @@
+order: 1
+wordmark: [Alpine, Skiing]
+theme: { bg: "#FFFFFF", accent: "#000000", tone: light }
+effect: snow
+photo: ../../assets/sports/skiing/card.jpg
+hero: ../../assets/sports/skiing/hero.jpg
+clip: skiing
+focus: "34% 80%"
+skills: { strength: 3, endurance: 5, technique: 5, mentalGame: 2 }
+related: [snowboarding, inlineskating, mountaineering]
+
+en:
+  name: Skiing
+  title: "Skiing in the Swiss Alps | Stefan Carlen"
+  description: "Stefan Carlen skis and films in the Swiss Alps, including Saas-Fee: carving, quick edge changes and switch skiing, with videos and gear advice."
+  card:
+    text: "Carving, quick edge changes and skiing switch in the Swiss Alps."
+  photoAlt: "Skier in a red jacket carving a turn on a wide slope in front of snowy mountains"
+  tagline: "carving clean lines"
+  heading: ["Forwards and", "Backwards"]
+  story:
+    - "I started skiing in 2019 and have tried to get a little better every season since. What keeps me interested is the precision. When the edge holds and the turn closes cleanly, you feel it straight away. When it doesn't, you feel that too."
+    - "At the moment I work on carving, quick edge changes and skiing switch, which means backwards. No two days are the same, because the snow, the slope and the light keep changing. And I simply like being up there."
+  gear: "Boots matter most. If they fit well, the ski does what your foot does. Choose skis for the slopes you actually ski, then add poles, a helmet and goggles. Dress in layers, because you will be warm on the run and cold on the lift."
+
+de:
+  name: Skifahren
+  title: "Skifahren in den Schweizer Alpen | Stefan Carlen"
+  description: "Stefan Carlen fährt und filmt in den Schweizer Alpen, unter anderem in Saas-Fee: Carving, schnelle Kantenwechsel und Switch, mit Videos und Tipps."
+  card:
+    text: "Carving, schnelle Kantenwechsel und Switch-Fahren in den Schweizer Alpen."
+  photoAlt: "Skifahrer in roter Jacke carvt auf einer breiten Piste vor verschneiten Bergen"
+  tagline: "saubere Schwünge zu ziehen"
+  heading: ["Vorwärts und", "rückwärts"]
+  story:
+    - "Ich fahre seit 2019 Ski und versuche, jede Saison etwas besser zu werden. Mich reizt die Präzision. Wenn die Kante hält und der Schwung sauber aufgeht, merkt man das sofort. Wenn nicht, auch."
+    - "Im Moment arbeite ich an Carving, schnellen Kantenwechseln und am Switch-Fahren, also rückwärts. Kein Tag ist wie der andere, weil sich Schnee, Hang und Licht ständig ändern. Und ich bin einfach gern da oben."
+  gear: "Am wichtigsten sind die Schuhe. Wenn sie gut sitzen, macht der Ski, was der Fuss macht. Wähle die Ski passend zu den Pisten, die du wirklich fährst. Dazu kommen Stöcke, Helm und Skibrille. Zieh mehrere Schichten an, denn auf der Abfahrt wird dir warm und auf dem Lift kalt."

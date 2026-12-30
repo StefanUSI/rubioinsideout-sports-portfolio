@@ -1,0 +1,40 @@
+order: 4
+wordmark: [Pump, foiling]
+theme: { bg: "#313A43", accent: "#2EC4B6", tone: dark }
+effect: ripple
+photo: ../../assets/sports/pumpfoiling/card.jpg
+hero: ../../assets/sports/pumpfoiling/card.jpg
+clip: pumpfoiling
+focus: "50% 12%"
+waves: true
+skills: { strength: 1, endurance: 5, technique: 5, mentalGame: 3 }
+related: [surfskating, snowboarding, freediving]
+service: pumpfoil
+
+en:
+  name: Pumpfoiling
+  title: "Pumpfoiling in Lugano and Gear Rental | Stefan Carlen"
+  description: "Pumpfoiling without wind or engine: how it works, what gear you need, videos from Lugano, and pumpfoil equipment to rent from Stefan Carlen."
+  card:
+    text: "Flying above the water with nothing but your legs."
+  photoAlt: "Stefan Carlen holding a pumpfoil board with its mast and wings"
+  tagline: "flying without wind or engine"
+  heading: ["Just Keep", "Pumping"]
+  story:
+    - "On a pumpfoil you fly above the water without wind, waves or an engine. You jump off a dock with the board, and from then on your legs keep you in the air. If you stop pumping, you sink."
+    - "I learned pumpfoiling and wingfoiling within a month in 2025. The start is the hardest part, and you will swim a lot. Then one day the rhythm is there and the board glides. I have also done it at night under fireworks. The videos are below."
+  gear: "A pumpfoil has a mast, a fuselage, a front wing, a small stabiliser at the back and a short board. Beginners do better with a large front wing, because it lifts early and glides longer. Smaller wings are faster but cost more strength. Wear a wetsuit when it's cold, and an impact vest while you practise the start."
+
+de:
+  name: Pumpfoiling
+  title: "Pumpfoiling in Lugano, Ausrüstung mieten | Stefan Carlen"
+  description: "Pumpfoiling ohne Wind und Motor: so funktioniert es, das brauchst du dafür, dazu Videos aus Lugano und Pumpfoil-Ausrüstung zum Mieten."
+  card:
+    text: "Über das Wasser fliegen, nur mit der Kraft der Beine."
+  photoAlt: "Stefan Carlen hält ein Pumpfoil-Board mit Mast und Flügeln"
+  tagline: "ohne Wind und Motor zu fliegen"
+  heading: ["Immer weiter", "pumpen"]
+  story:
+    - "Mit dem Pumpfoil fliegst du ohne Wind, Wellen oder Motor über das Wasser. Du springst mit dem Board vom Steg, und ab dann halten dich deine Beine in der Luft. Wer aufhört zu pumpen, sinkt."
+    - "2025 habe ich Pumpfoilen und Wingfoilen innerhalb eines Monats gelernt. Der Start ist das Schwierigste, und man schwimmt viel. Irgendwann stimmt der Rhythmus, und das Board gleitet. Ich war auch schon nachts unter einem Feuerwerk unterwegs. Die Videos dazu findest du weiter unten."
+  gear: "Ein Pumpfoil besteht aus Mast, Fuselage, Frontflügel, einem kleinen Stabilisator hinten und einem kurzen Board. Für den Anfang ist ein grosser Frontflügel besser, weil er früh trägt und länger gleitet. Kleinere Flügel sind schneller, kosten aber mehr Kraft. Bei Kälte brauchst du einen Neoprenanzug, und solange du den Start übst, eine Prallschutzweste."

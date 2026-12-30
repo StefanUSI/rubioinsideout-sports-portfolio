@@ -1,0 +1,51 @@
+order: 6
+wordmark: [Inline, Skating]
+theme: { bg: "#1c1917", accent: "#FFBE0B", tone: dark }
+effect: none
+photo: ../../assets/sports/inlineskating/card.jpg
+hero: ../../assets/sports/inlineskating/card.jpg
+skills: { strength: 2, endurance: 5, technique: 4, mentalGame: 3 }
+cities:
+  - { name: Barcelona, lat: 41.39, lon: 2.17 }
+  - { name: Berlin, lat: 52.52, lon: 13.4 }
+  - { name: Paris, lat: 48.86, lon: 2.35 }
+  - { name: London, lat: 51.51, lon: -0.13 }
+  - { name: Medellín, lat: 6.24, lon: -75.57 }
+  - { name: Quito, lat: -0.22, lon: -78.5 }
+  - { name: Buenos Aires, lat: -34.6, lon: -58.4 }
+  - { name: Rio de Janeiro, lat: -22.9, lon: -43.2 }
+  - { name: Guayaquil, lat: -2.19, lon: -79.9 }
+  - { name: Oaxaca, lat: 17.07, lon: -96.7 }
+  - { name: Kuala Lumpur, lat: 3.14, lon: 101.7 }
+  - { name: Doha, lat: 25.29, lon: 51.53 }
+related: [iceskating, surfskating, skiing]
+
+en:
+  name: Inline Skating
+  title: "Inline Skating in Cities Worldwide | Stefan Carlen"
+  description: "Freeskating, wizard and aggressive skating with Stefan Carlen: city tours through Paris, Munich, Doha, Kuala Lumpur and Lima, all on video."
+  card:
+    note: "Freeskating, Aggressive, Wizard"
+    text: "Getting to know cities on eight wheels."
+  photoAlt: "Stefan Carlen jumping on inline skates in front of a fountain and church towers"
+  tagline: "finding a way through the city"
+  heading: ["Every City Is a", "Skatepark"]
+  story:
+    - "When I travel, my skates come along. I have skated through Paris, Munich, Bergamo, Bordeaux, Doha, Singapore, Melaka, Kuala Lumpur and Lima, and along the French coast from Hossegor to Saint-Jean-de-Luz. You cover more ground than on foot and see more than from a bus."
+    - "In Zürich there is the Monday Night Skating, where a big group rolls through the city together. The rest of the time I mix freeskating, wizard and aggressive skating, depending on the ground and my mood."
+  gear: "For the city, a hard boot with four 80 mm wheels is a good all-rounder: quick enough to get somewhere, short enough to turn. Softer wheels grip better and swallow rough asphalt. Wear a helmet and wrist guards, and add knee and elbow pads for aggressive skating."
+
+de:
+  name: Inline-Skating
+  title: "Inline-Skating in Städten weltweit | Stefan Carlen"
+  description: "Freeskating, Wizard und Aggressive Skating mit Stefan Carlen: Stadttouren durch Paris, München, Doha, Kuala Lumpur und Lima, alle auf Video."
+  card:
+    note: "Freeskating, Aggressive, Wizard"
+    text: "Städte auf acht Rollen kennenlernen."
+  photoAlt: "Stefan Carlen springt auf Inlineskates vor einem Brunnen und Kirchtürmen"
+  tagline: "einen Weg durch die Stadt zu finden"
+  heading: ["Jede Stadt ist ein", "Skatepark"]
+  story:
+    - "Wenn ich reise, sind die Skates dabei. Ich bin durch Paris, München, Bergamo, Bordeaux, Doha, Singapur, Melaka, Kuala Lumpur und Lima gefahren und der französischen Küste entlang von Hossegor bis Saint-Jean-de-Luz. Man kommt weiter als zu Fuss und sieht mehr als aus dem Bus."
+    - "In Zürich gibt es das Monday Night Skating, bei dem eine grosse Gruppe zusammen durch die Stadt rollt. Sonst mische ich Freeskating, Wizard und Aggressive, je nach Untergrund und Laune."
+  gear: "Für die Stadt ist ein harter Schuh mit vier 80-mm-Rollen ein guter Allrounder: schnell genug, um voranzukommen, und kurz genug, um zu drehen. Weichere Rollen haben mehr Grip und schlucken rauen Asphalt. Trag Helm und Handgelenkschoner, für Aggressive Skating auch Knie- und Ellbogenschoner."

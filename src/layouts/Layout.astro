@@ -1,0 +1,84 @@
+---
+/** Document shell: head metadata, theme, header and footer of every page. */
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+import { Font } from "astro:assets";
+import defaultImage from "../assets/sports/highlining/card.jpg";
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { site } from "../data/site";
+import { useUi } from "../data/ui";
+import { graph } from "../utils/structured-data";
+import "../styles/global.css";
+import { href, locales, type Locale } from "../utils/i18n";
+
+interface Props {
+  locale: Locale;
+  /** Path without language prefix, e.g. "/skiing". */
+  path: string;
+  title: string;
+  description: string;
+  /** Page name for the breadcrumb; omitted on the home page. */
+  name?: string;
+  image?: ImageMetadata;
+  theme?: { bg: string; fg: string; accent: string };
+  /** The header floats over a dark hero until the visitor scrolls. */
+  overlay?: boolean;
+  noindex?: boolean;
+  /** Further schema.org objects describing this page. */
+  structuredData?: object[];
+}
+const { locale, path, title, description, name, image = defaultImage, theme, overlay = false, noindex = false, structuredData = [] } = Astro.props;
+const t = useUi(locale);
+
+const absolute = (p: string) => new URL(p, site.url).href.replace(/\/$/, p === "/" ? "/" : "");
+const url = absolute(href(locale, path));
+const share = await getImage({ src: image, width: 1200, height: 630, fit: "cover", format: "jpg", quality: 75 });
+
+const jsonLd = graph({ locale, url, home: absolute(href(locale, "/")), title, description, image: new URL(share.src, site.url).href, name, extra: structuredData });
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.author} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <meta name="robots" content="max-image-preview:large" />
+        <link rel="canonical" href={url} />
+        {locales.map((l) => <link rel="alternate" hreflang={l} href={absolute(href(l, path))} />)}
+        <link rel="alternate" hreflang="x-default" href={absolute(path)} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:locale" content={locale === "de" ? "de_CH" : "en_US"} />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(share.src, site.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={overlay ? "#000000" : (theme?.bg ?? "#ffffff")} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <Font cssVariable="--font-anton" preload />
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-jetbrains" />
+    <noscript><style is:inline>.needs-js { display: none !important; }</style></noscript>
+    {!noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
+  </head>
+  <body style={theme && `--bg:${theme.bg};--fg:${theme.fg};--accent:${theme.accent}`}>
+    <a href="#main" class="fixed left-2 top-2 z-[60] -translate-y-20 bg-black px-4 py-3 text-white focus:translate-y-0">{t.skipToContent}</a>
+    <Header {locale} {path} {overlay} />
+    <main id="main" tabindex="-1" class="min-h-[70vh] outline-none">
+      <slot />
+    </main>
+    <Footer {locale} />
+  </body>
+</html>

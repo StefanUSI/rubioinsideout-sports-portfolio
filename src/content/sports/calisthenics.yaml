@@ -1,0 +1,37 @@
+order: 10
+wordmark: [Cali, sthenics]
+theme: { bg: "#0a0a0a", accent: "#FB8500", tone: dark }
+effect: grid
+photo: ../../assets/sports/calisthenics/card.jpg
+hero: ../../assets/sports/calisthenics/card.jpg
+skills: { strength: 5, endurance: 2, technique: 3, mentalGame: 3 }
+related: [weightlifting, flowarts, highlining]
+service: coaching
+
+en:
+  name: Calisthenics
+  title: "Calisthenics Skills and Strength | Stefan Carlen"
+  description: "Calisthenics with Stefan Carlen since 2016: slow muscle-ups, back lever, V-sit, handstand push-ups and weighted pull-ups, all on video."
+  card:
+    text: "Muscle-ups, levers and handstand push-ups with your own body weight."
+  photoAlt: "Silhouette of Stefan Carlen holding his body straight out from a post above a lake at sunset"
+  tagline: "moving your own weight"
+  heading: ["Your Body Is the", "Gym"]
+  story:
+    - "I got into calisthenics in 2016, after a year of training with free weights. You need very little for it, and there is no way to cheat. You can hold the position or you can't."
+    - "I trained slow muscle-ups, the back lever, the V-sit, the shoulder flag and handstand push-ups. At 66 kg I did pull-ups with 40 kg added. Progress takes months, and then one day something works that was impossible the week before."
+  gear: "A pull-up bar and a pair of gymnastic rings are enough to start. Parallettes are easier on the wrists and give you room for handstand push-ups. Resistance bands help with moves you can't do yet, and chalk keeps your hands from slipping."
+
+de:
+  name: Calisthenics
+  title: "Calisthenics: Skills und Kraft | Stefan Carlen"
+  description: "Calisthenics mit Stefan Carlen seit 2016: langsame Muscle-ups, Back Lever, V-Sit, Handstand-Liegestütze und Klimmzüge mit Gewicht, alles auf Video."
+  card:
+    text: "Muscle-ups, Lever und Handstand-Liegestütze mit dem eigenen Körpergewicht."
+  photoAlt: "Silhouette von Stefan Carlen, der seinen Körper an einem Pfosten gestreckt über einem See hält, bei Sonnenuntergang"
+  tagline: "das eigene Gewicht zu beherrschen"
+  heading: ["Der Körper ist das", "Fitnessstudio"]
+  story:
+    - "Zu Calisthenics kam ich 2016, nach einem Jahr Training mit freien Gewichten. Man braucht sehr wenig dafür, und schummeln geht nicht. Entweder man hält die Position oder nicht."
+    - "Ich habe langsame Muscle-ups, den Back Lever, den V-Sit, die Shoulder Flag und Handstand-Liegestütze trainiert. Mit 66 kg Körpergewicht habe ich Klimmzüge mit 40 kg Zusatzgewicht gemacht. Fortschritt dauert Monate, und dann klappt eines Tages etwas, das in der Woche davor noch unmöglich war."
+  gear: "Für den Anfang reichen eine Klimmzugstange und ein Paar Turnringe. Parallettes schonen die Handgelenke und geben Platz für Handstand-Liegestütze. Widerstandsbänder helfen bei Übungen, die du noch nicht schaffst, und mit Magnesium rutschst du nicht ab."

@@ -1,0 +1,28 @@
+---
+/** Links to sports that share something with the current one, plus the way back to all of them. */
+import { Image } from "astro:assets";
+import { useUi } from "../data/ui";
+import { href, type Locale } from "../utils/i18n";
+import { getDisciplines } from "../utils/sports";
+interface Props { locale: Locale; ids: string[] }
+const { locale, ids } = Astro.props;
+const { sport: t } = useUi(locale);
+const disciplines = await getDisciplines(locale);
+const related = ids.map((id) => disciplines.find((d) => d.id === id)!);
+---
+<section class="section container-page">
+  <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+    <h2 class="font-display text-section uppercase">{t.related}</h2>
+    <a href={href(locale, "/#sports")} class="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4">{t.all}</a>
+  </div>
+  <ul class="grid grid-cols-3 gap-2 sm:gap-6">
+    {related.map((d) => (
+      <li>
+        <a href={d.url} class="group relative block aspect-[4/5] overflow-hidden rounded-xl bg-black sm:aspect-[4/3]">
+          <Image src={d.photo} alt="" width={640} height={640} fit="cover" widths={[240, 420, 640]} sizes="(min-width: 80rem) 25rem, 32vw" quality={60} class="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
+          <span class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/90 to-transparent p-2 pt-12 font-display text-[clamp(0.8125rem,3.4vw,1.75rem)] leading-tight text-white uppercase hyphens-auto sm:p-5 sm:pt-16">{d.name}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

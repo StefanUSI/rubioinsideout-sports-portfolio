@@ -1,0 +1,18 @@
+{
+  "$comment": "Hero clips. `src` is a master in media/video. `wide` serves desktop, `tall` serves phones. focusX/focusY (0-1) steer the crop. Run `npm run media:video` after editing.",
+  "skiing":         { "src": "home_skiing.mp4", "max": 10, "still": 4.9 },
+  "snowboarding":   { "src": "home_snowboarding.mp4", "max": 10, "focusY": 0.5 },
+  "iceskating":     { "src": "home_iceskating.mp4", "start": 18, "max": 10, "focusY": 0.55 },
+  "pumpfoiling":    { "src": "home_pumpfoiling.mp4", "start": 8, "max": 10, "focusY": 0.6 },
+  "freediving":     { "src": "hero_freediving.mp4", "max": 10, "focusY": 0.35 },
+  "highlining":     { "src": "hero_highlining.mp4", "max": 11, "focusY": 0.55 },
+  "surfskating":    { "src": "hero_surfskating.mp4", "max": 10, "still": 1.0 },
+  "mountaineering": { "src": "hero_mountaineering.mp4", "max": 8, "still": 7.5, "focusX": 0.85 },
+  "weightlifting":  { "src": "home_weightlifting.mp4", "max": 10, "still": 11, "trimRight": 0.15, "focusX": 0.52 },
+  "viaferrata":     { "src": "home_viaferrata1.mp4", "max": 10, "focusY": 0.72 },
+  "highlining-cusco":   { "src": "home_highlining.mp4", "max": 8, "focusX": 0.5 },
+  "surfskating-france": { "src": "home_surfskating.mp4", "max": 8 },
+  "handstand-chile":    { "src": "home_handstand.mp4", "max": 8 },
+  "handstand-rio":      { "src": "home_handstand2.mp4", "max": 8, "focusY": 0.5 },
+  "inline-cusco":       { "src": "home_aggr.mp4", "max": 8, "focusY": 0.5 }
+}

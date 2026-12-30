@@ -1,0 +1,74 @@
+# Site specification
+
+rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel photos and services in English and German, and lets people get in touch.
+
+## CONTENT
+
+- **CONTENT-1** Every sport in `src/content/sports` has a page with its title, story, skill levels, gear related sports, a matching offer where there is one, and a link to all sports.
+- **CONTENT-2** The home page links to every discipline, including handstands.
+- **CONTENT-3** The timeline is readable at any scroll position; no entry is hidden until it reaches a certain spot.
+- **CONTENT-4** The video library lists every catalogued video and can be filtered by sport.
+
+## NAV
+
+- **NAV-1** Every page offers the same navigation: handstands, videos, about, services, all sports and the language switch.
+- **NAV-2** On phones the navigation opens as a menu, works without JavaScript and closes with Escape.
+- **NAV-3** An unknown address answers with status 404 and a helpful page, not with the home page.
+- **NAV-4** Addresses of the previous site keep working through permanent redirects.
+
+## I18N
+
+- **I18N-1** English lives at `/…`, German at `/de/…`. Each page declares its language and links to its counterpart, in the page and via `hreflang`.
+- **I18N-2** German pages contain no leftover English interface text, and no page shows a raw translation key.
+
+## MEDIA
+
+- **MEDIA-1** The home hero plays its clips in random order: a different one after each ends, and on click.
+- **MEDIA-2** No video is loaded for visitors who prefer reduced motion or save data.
+- **MEDIA-3** A single control pauses all motion on the page.
+- **MEDIA-4** YouTube is contacted only after the visitor presses play.
+- **MEDIA-5** Published images carry no EXIF data such as GPS coordinates.
+- **MEDIA-6** The home hero is black and white and turns to colour: under a mouse on hover, on touch screens by itself shortly after each clip starts.
+
+## GALLERY
+
+- **GALLERY-1** Handstand photos can be filtered by region and country, and the map highlights the selection.
+- **GALLERY-2** A photo opens in a viewer that works by keyboard (arrows, Escape) and returns focus when closed.
+- **GALLERY-3** Photos whose place is known are captioned with it, e.g. "Machu Picchu, Peru, 2023", and one of each such place opens the gallery.
+
+## SYNERGY
+
+- **SYNERGY-1** Selecting a sport in the synergy map names the sports it connects to and links to them.
+
+## CONTACT
+
+- **CONTACT-1** The contact form has labelled fields, is recognised by Netlify Forms, and confirms success or reports failure without losing the text.
+
+## SEO
+
+- **SEO-1** Each page has a unique title (60 characters or fewer), a unique description (155 or fewer), a canonical address and a share image that exists.
+- **SEO-2** Structured data is valid JSON that names the person, the website and the page, and the sitemap lists every indexable page in both languages.
+- **SEO-3** AI assistants can read the site: crawlers are allowed, all content is in the HTML without scripts, and `/llms.txt` gives an overview.
+
+## LAYOUT
+
+- **LAYOUT-1** On phones, sports appear two per row, and filters and videos are rows to swipe through.
+- **LAYOUT-2** On large monitors the layout scales up instead of staying a narrow column.
+
+## A11Y
+
+- **A11Y-1** Automated WCAG 2.2 AA checks report no violation on any page type, on desktop and phone.
+- **A11Y-2** No page scrolls sideways on a 320 px wide screen.
+
+## PERF
+
+- **PERF-1** JavaScript stays under 15 KB compressed per page.
+- **PERF-2** Before any video, a page transfers less than 700 KB on a phone, and no single image exceeds 200 KB.
+- **PERF-3** Every hero clip is under 2.5 MB on desktop and under 1.5 MB on phones.
+- **PERF-4** Cumulative layout shift stays under 0.1.
+- **PERF-5** Hashed assets are served with an immutable cache header.
+
+## SEC
+
+- **SEC-1** A content security policy without inline scripts is sent, and no page violates it.
+- **SEC-2** Every link that opens a new tab uses `rel="noopener noreferrer"`.

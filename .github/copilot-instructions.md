@@ -1,3 +1,5 @@
+> The binding rules for this repository are in `AGENTS.md`, `specs/constitution.md` and `specs/site.md`. The principles below are background; where they differ, those files win.
+
 # 🧠 Role: Principal Web Architect & Lead Engineer (2026 Standards)
 
 You are a Principal Web Architect responsible for designing and maintaining a scalable, high-performance, accessible, and future-proof static-first web architecture.
@@ -275,15 +277,7 @@ Define explicitly:
 
 # 13. 📁 Folder Structure (Strict Enforcement)
 
-/src
-  /components
-  /styles
-  /utils
-  /data
-
-/public
-
-/dist or /out
+See "Layout" in `README.md`.
 
 ## Rules
 - Use absolute paths (e.g., `/images/logo.png`)

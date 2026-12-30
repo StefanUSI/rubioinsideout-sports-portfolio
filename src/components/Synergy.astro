@@ -1,0 +1,58 @@
+---
+/** Interactive map of how the sports support each other. The connection list below it is the accessible result. */
+import { edges, groupColors, nodes, type Group } from "../data/synergy";
+import { useUi } from "../data/ui";
+import type { Locale } from "../utils/i18n";
+import type { Discipline } from "../utils/sports";
+interface Props { locale: Locale; disciplines: Discipline[] }
+const { locale, disciplines } = Astro.props;
+const { synergy: t } = useUi(locale);
+const byId = Object.fromEntries(disciplines.map((d) => [d.id, d]));
+const groups = Object.keys(groupColors) as Group[];
+const position = Object.fromEntries(nodes.map((n) => [n.sport, n.at]));
+---
+<section class="section bg-black text-white">
+  <div class="container-page">
+    <div class="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <h2 class="font-display text-title leading-[0.95] uppercase">{t.heading[0]}<br /><span class="text-[#c8f04a]">{t.heading[1]}</span><br />{t.heading[2]}</h2>
+      <p class="max-w-xl leading-relaxed text-white/80">{t.text}</p>
+    </div>
+
+    <synergy-map class="mt-10 block" data-connects={t.connects}>
+      <div class="needs-js rail flex flex-wrap gap-3" role="group" aria-label={t.heading.join(" ")}>
+        <button type="button" class="chip" aria-pressed="true" data-group="all">{t.groups.all}</button>
+        {groups.map((g) => <button type="button" class="chip" aria-pressed="false" data-group={g} style={`--chip-on:${groupColors[g]}`}><span class="mr-2 inline-block h-2.5 w-2.5 rounded-full border border-black" style={`background:${groupColors[g]}`}></span>{t.groups[g]}</button>)}
+      </div>
+
+      <div class="stage relative mt-6">
+        <svg class="absolute inset-0 h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          {edges.map(({ a, b, kind }) => <line x1={position[a]![0]} y1={position[a]![1]} x2={position[b]![0]} y2={position[b]![1]} data-a={a} data-b={b} class={kind} vector-effect="non-scaling-stroke" />)}
+        </svg>
+        {nodes.map((n) => (
+          <button type="button" class="node" data-sport={n.sport} data-in={n.group} data-url={byId[n.sport]!.url} data-at={n.at.join()} data-phone={n.phone.join()} aria-pressed="false" style={`--c:${groupColors[n.group]};left:${n.at[0]}%;top:${n.at[1]}%`}>
+            <span class="dot"></span><span class="name">{byId[n.sport]!.name}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-8 min-h-40 border-t border-white/25 pt-6" aria-live="polite" data-result><p>{t.hint}</p></div>
+      <template><p class="mb-4 font-display text-2xl uppercase"></p><dl class="grid gap-5 md:grid-cols-2"><div><dt class="label mb-2 text-[#c8f04a]">{t.direct}</dt><dd class="flex flex-wrap gap-2" data-kind="direct"></dd></div><div><dt class="label mb-2 text-white/80">{t.universal}</dt><dd class="flex flex-wrap gap-2" data-kind="universal"></dd></div></dl></template>
+    </synergy-map>
+  </div>
+</section>
+<script>
+  import "../scripts/synergy";
+</script>
+<style>
+  .stage { aspect-ratio: 12 / 7; }
+  line { stroke: #66708f; stroke-width: 2px; transition: opacity 0.3s, stroke 0.3s; }
+  line.universal { stroke: #3d5c49; stroke-width: 1.5px; stroke-dasharray: 6 6; }
+  line[data-on] { stroke: #fff; }
+  .node { position: absolute; display: grid; justify-items: center; gap: 0.375rem; width: 7rem; margin: -1.75rem 0 0 -3.5rem; transition: opacity 0.3s; }
+  .dot { width: 3.5rem; height: 3.5rem; border: 3px solid var(--c); border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--c) 35%, #111318), #111318 70%); box-shadow: 0 0 18px color-mix(in srgb, var(--c) 35%, transparent); transition: scale 0.2s, background-color 0.2s; }
+  .name { padding: 0 0.25rem; background: rgb(0 0 0 / 0.7); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.2; }
+  .node:hover .dot, .node[aria-pressed="true"] .dot { scale: 1.15; }
+  .node[aria-pressed="true"] .dot { background: var(--c); }
+  [data-dim] { opacity: 0.25; }
+  @media (max-width: 767px) { .stage { aspect-ratio: 3 / 5; } .node { width: 6rem; margin: -1.375rem 0 0 -3rem; } .dot { width: 2.75rem; height: 2.75rem; } }
+</style>

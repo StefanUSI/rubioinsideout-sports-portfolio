@@ -1,0 +1,9 @@
+---
+/** Two-part display heading; the second part is drawn as an outline. */
+interface Props { parts: string[]; level?: 1 | 2; class?: string }
+const { parts, level = 2, class: className } = Astro.props;
+const Tag = `h${level}` as const;
+---
+<Tag class:list={["font-display text-title leading-[0.95] uppercase", className]}>
+  {parts.map((part, i) => <><span class:list={["block", i === 1 && "outlined"]}>{part}</span>{" "}</>)}
+</Tag>

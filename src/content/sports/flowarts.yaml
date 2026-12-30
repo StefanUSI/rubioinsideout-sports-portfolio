@@ -1,0 +1,38 @@
+order: 12
+wordmark: [Flow, arts]
+theme: { bg: "#050505", accent: "#9B5DE5", tone: dark }
+effect: orbit
+photo: ../../assets/sports/flowarts/card.jpg
+hero: ../../assets/sports/flowarts/card.jpg
+skills: { strength: 1, endurance: 3, technique: 5, mentalGame: 4 }
+related: [highlining, iceskating, calisthenics]
+
+en:
+  name: Flowarts
+  title: "Flow Arts: Juggling, Poi and Rope | Stefan Carlen"
+  description: "Juggling, poi and rope jumping with Stefan Carlen: how he got into flow arts, what it trains, and which props are good to start with."
+  card:
+    note: "Juggling, Poi, Rope Jumping"
+    text: "Juggling, poi and rope jumping."
+  photoAlt: "Silhouette of a juggler keeping five balls in the air in front of a setting sun"
+  tagline: "keeping things in the air"
+  heading: ["Drop It, Pick It Up,", "Repeat"]
+  story:
+    - "I started juggling in 2019 and took up poi in 2026. Rope jumping belongs here too. All three are about rhythm, and you notice at once when your mind wanders, because something ends up on the floor."
+    - "There is nothing to win. I practise a pattern until it runs by itself, then I try the next one. Sometimes I combine things, like juggling on a slackline at sunset."
+  gear: "Start with three filled juggling balls that don't roll away when you drop them. For poi, a pair of long socks with something soft in the toes will do for the first weeks. LED poi look great at night. Leave fire poi until you are really confident, and never use them alone."
+
+de:
+  name: Flowarts
+  title: "Flowarts: Jonglieren, Poi und Seil | Stefan Carlen"
+  description: "Jonglieren, Poi und Seilspringen mit Stefan Carlen: wie er dazu kam, was man dabei trainiert und womit man am besten anfängt."
+  card:
+    note: "Jonglieren, Poi, Seilspringen"
+    text: "Jonglieren, Poi und Seilspringen."
+  photoAlt: "Silhouette eines Jongleurs mit fünf Bällen in der Luft vor der untergehenden Sonne"
+  tagline: "Dinge in der Luft zu halten"
+  heading: ["Fallen lassen, aufheben,", "weiter"]
+  story:
+    - "Mit dem Jonglieren habe ich 2019 angefangen, mit Poi 2026. Seilspringen gehört auch dazu. Bei allen dreien geht es um Rhythmus, und wenn man mit den Gedanken woanders ist, merkt man es sofort: Dann liegt etwas am Boden."
+    - "Zu gewinnen gibt es nichts. Ich übe ein Muster, bis es von allein läuft, und probiere dann das nächste. Manchmal kombiniere ich auch, zum Beispiel Jonglieren auf der Slackline bei Sonnenuntergang."
+  gear: "Fang mit drei gefüllten Jonglierbällen an, die nicht wegrollen, wenn sie herunterfallen. Für Poi reichen in den ersten Wochen zwei lange Socken mit etwas Weichem in der Spitze. LED-Poi sehen nachts super aus. Mit Feuer-Poi wartest du, bis du wirklich sicher bist, und machst es nie allein."

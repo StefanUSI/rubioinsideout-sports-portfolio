@@ -1,0 +1,15 @@
+---
+import { useUi } from "../../data/ui";
+import Layout from "../../layouts/Layout.astro";
+import { href, localePaths } from "../../utils/i18n";
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const { contact: t } = useUi(locale);
+---
+<Layout {locale} path="/thanks" title={t.thanksTitle} description={t.thanksText} noindex>
+  <div class="container-page py-24 text-center">
+    <h1 class="mb-6 font-display text-title uppercase">{t.success}</h1>
+    <p class="mb-10 text-lg">{t.thanksText}</p>
+    <a href={href(locale, "/")} class="btn">{t.home}</a>
+  </div>
+</Layout>

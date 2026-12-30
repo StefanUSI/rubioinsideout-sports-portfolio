@@ -1,0 +1,31 @@
+---
+import { Image } from "astro:assets";
+import { timeline } from "../data/timeline";
+import type { Locale } from "../utils/i18n";
+import type { Discipline } from "../utils/sports";
+interface Props { locale: Locale; heading: string; disciplines: Discipline[] }
+const { locale, heading, disciplines } = Astro.props;
+---
+<section class="section container-page pt-0">
+  <h2 class="mb-12 text-center font-display text-heading uppercase">{heading}</h2>
+  <ol class="relative mx-auto grid max-w-4xl gap-10 before:absolute before:inset-y-0 before:left-10 before:w-1.5 before:-translate-x-1/2 before:bg-black md:before:left-1/2">
+    {timeline.map(({ year, sport, title, text }, i) => {
+      const page = disciplines.find((d) => d.id === sport);
+      return (
+        <li class:list={["reveal group relative grid grid-cols-[5rem_1fr] items-center gap-5 md:grid-cols-[1fr_8rem_1fr]", i % 2 && "md:[&>:first-child]:order-3 md:[&>:nth-child(2)]:order-2 md:[&>:last-child]:text-right"]}>
+          <div class:list={["card-brutal p-5 max-md:col-start-2 max-md:row-start-1", i % 2 === 0 && "md:text-right"]}>
+            <p class="label md:hidden">{year}</p>
+            <h3 class="font-display text-2xl uppercase">{page ? <a href={page.url} class="after:absolute after:inset-0 hover:underline">{title[locale]}</a> : title[locale]}</h3>
+            <p class="mt-1">{text[locale]}</p>
+          </div>
+          <div class="flex justify-center max-md:col-start-1 max-md:row-start-1">
+            {page
+              ? <Image src={page.photo} alt="" width={256} height={256} fit="cover" quality={60} class="h-20 w-20 rounded-full border-4 border-black object-cover md:h-32 md:w-32" />
+              : <span class="h-8 w-8 rounded-full bg-black"></span>}
+          </div>
+          <p class="font-display text-4xl max-md:hidden">{year}</p>
+        </li>
+      );
+    })}
+  </ol>
+</section>

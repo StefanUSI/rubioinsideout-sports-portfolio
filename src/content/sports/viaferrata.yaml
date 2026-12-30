@@ -1,0 +1,39 @@
+order: 13
+wordmark: [Via, Ferrata]
+theme: { bg: "#756832", accent: "#F2D98E", tone: dark }
+effect: none
+photo: ../../assets/sports/viaferrata/card.jpg
+hero: ../../assets/sports/viaferrata/hero.jpg
+clip: viaferrata
+focus: "50% 70%"
+skills: { strength: 3, endurance: 3, technique: 2, mentalGame: 3 }
+related: [mountaineering, highlining, calisthenics]
+service: viaferrata
+
+en:
+  name: Via Ferrata
+  title: "Via Ferrata San Salvatore, Lugano | Stefan Carlen"
+  description: "Via ferrata with Stefan Carlen: the San Salvatore route above Lugano, what to expect, which gear you need and how to book a guided climb."
+  card:
+    text: "Steep rock, steel cable and Lake Lugano below."
+  photoAlt: "Stefan Carlen leaning out from a rock face on a via ferrata, a town in the valley far below"
+  tagline: "climbing on iron"
+  heading: ["Lake Lugano", "Below"]
+  story:
+    - "A via ferrata is a route up a rock face with a steel cable, rungs and ladders fixed to the wall. You are clipped in the whole time, so you can climb steep terrain without being an experienced climber."
+    - "I guide on the San Salvatore above Lugano. You climb with the city and the lake below you. Parts of it are steep and exposed, so you should be fit and comfortable with heights."
+  gear: "You need a climbing harness, a helmet and a via ferrata set with an energy absorber. Ordinary slings are no replacement, because they don't soften a fall. Gloves protect your hands from the cable, and stiff soles stand better on the rungs. Stay off the route when thunderstorms are forecast."
+
+de:
+  name: Klettersteig
+  title: "Klettersteig San Salvatore, Lugano | Stefan Carlen"
+  description: "Klettersteig mit Stefan Carlen: die Route am San Salvatore über Lugano, was dich erwartet, was du brauchst und wie du eine Begleitung buchst."
+  card:
+    text: "Steiler Fels, Stahlseil und unten der Luganersee."
+  photoAlt: "Stefan Carlen lehnt sich an einem Klettersteig aus der Felswand, tief unten im Tal liegt eine Stadt"
+  tagline: "auf Eisen zu klettern"
+  heading: ["Unten liegt der", "Luganersee"]
+  story:
+    - "Ein Klettersteig ist eine Route durch eine Felswand, in der Stahlseil, Tritte und Leitern fest montiert sind. Man ist die ganze Zeit gesichert und kann so auch steiles Gelände begehen, ohne viel Klettererfahrung zu haben."
+    - "Ich begleite dich am San Salvatore über Lugano. Beim Klettern liegen die Stadt und der See unter dir. Einige Stellen sind steil und ausgesetzt, du solltest also fit und schwindelfrei sein."
+  gear: "Du brauchst einen Klettergurt, einen Helm und ein Klettersteigset mit Falldämpfer. Normale Schlingen sind kein Ersatz, weil sie einen Sturz nicht abfedern. Handschuhe schützen vor dem Stahlseil, und mit steifen Sohlen stehst du besser auf den Tritten. Bei Gewittergefahr bleibst du unten."

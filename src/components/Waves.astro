@@ -1,0 +1,12 @@
+---
+/** Slowly travelling water line between two sections. */
+---
+<div class="loops relative h-16 overflow-hidden" aria-hidden="true">
+  <svg class="wave absolute h-full w-[200%]" viewBox="0 0 2400 100" preserveAspectRatio="none" fill="none" stroke="var(--accent)" stroke-width="2" opacity="0.4">
+    <path d="M0 50C200 10 400 10 600 50S1000 90 1200 50 1600 10 1800 50 2200 90 2400 50" />
+  </svg>
+</div>
+<style>
+  .wave { animation: wave 18s linear infinite; }
+  @keyframes wave { to { transform: translateX(-50%); } }
+</style>

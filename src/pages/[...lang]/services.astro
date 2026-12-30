@@ -1,0 +1,34 @@
+---
+import coaching from "../../assets/sports/calisthenics/card.jpg";
+import Heading from "../../components/Heading.astro";
+import Icon from "../../components/Icon.astro";
+import { services } from "../../data/services";
+import { useUi } from "../../data/ui";
+import Layout from "../../layouts/Layout.astro";
+import { href, localePaths } from "../../utils/i18n";
+import { serviceData } from "../../utils/structured-data";
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const { services: t, nav } = useUi(locale);
+---
+<Layout {locale} path="/services" title={t.title} description={t.description} name={nav.services} image={coaching} structuredData={services.filter((s) => !s.link).map((s) => serviceData(locale, s))}>
+  <div class="container-page py-16 md:py-24">
+    <Heading parts={t.heading} level={1} class="mb-8" />
+    <p class="mb-16 max-w-3xl text-lg leading-relaxed font-medium md:text-xl">{t.text}</p>
+    <ul class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {services.map(({ icon, title, text, link }) => (
+        <li class="card-brutal flex flex-col p-8">
+          <div class="mb-6 flex items-center gap-4">
+            <span class="bg-black p-3 text-white"><Icon name={icon} size={24} /></span>
+            <h2 class="font-display text-2xl leading-tight uppercase">{title[locale]}</h2>
+          </div>
+          <p class="mb-8 flex-1 leading-relaxed">{text[locale]}</p>
+          {link
+            ? <a href={link} target="_blank" rel="noopener noreferrer" class="btn">{t.airbnb}</a>
+            : <a href={href(locale, "/#contact")} class="btn" aria-label={`${t.ask}: ${title[locale]}`}>{t.ask}</a>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Layout>

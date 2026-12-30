@@ -1,0 +1,39 @@
+order: 8
+wordmark: [Surf, skating]
+theme: { bg: "#BEC5CA", accent: "#3E5463", tone: light }
+effect: none
+photo: ../../assets/sports/surfskating/card.jpg
+hero: ../../assets/sports/surfskating/hero.jpg
+clip: surfskating
+skills: { strength: 1, endurance: 5, technique: 3, mentalGame: 3 }
+related: [snowboarding, pumpfoiling, inlineskating]
+
+en:
+  name: Surfskating
+  title: "Surfskating and Pumptrack | Stefan Carlen"
+  description: "Surfskating with Stefan Carlen: surf turns on asphalt, pumptrack sessions in Niederrohrdorf and Angresse, and how surfskate trucks work."
+  card:
+    note: "Longboarding, Pumptrack"
+    text: "Surf turns on asphalt, in bowls and on the pumptrack."
+  photoAlt: "Stefan Carlen riding a surfskate over the hip of a concrete bowl"
+  tagline: "surfing on asphalt"
+  heading: ["Surfing on", "Asphalt"]
+  story:
+    - "The front truck of a surfskate swings so far that you build up speed just by turning. No pushing needed. Once the first turns link up, it's hard to stop."
+    - "I ride the pumptrack in Niederrohrdorf, concrete bowls, and wherever the asphalt is smooth. In France I tried the new pumptrack in Angresse, close to the surf beaches of Hossegor."
+  gear: "The front truck makes the difference. Systems such as Carver CX and C7, YOW or SmoothStar turn much further than a normal skateboard truck. A C7 feels loose and surfy, a CX is steadier and better on a pumptrack. Take soft, grippy wheels, and wear a helmet as soon as you ride bowls or ramps."
+
+de:
+  name: Surfskating
+  title: "Surfskating und Pumptrack | Stefan Carlen"
+  description: "Surfskating mit Stefan Carlen: Surf-Turns auf Asphalt, Sessions auf den Pumptracks in Niederrohrdorf und Angresse und wie Surfskate-Achsen funktionieren."
+  card:
+    note: "Longboarding, Pumptrack"
+    text: "Surf-Turns auf Asphalt, in Bowls und auf dem Pumptrack."
+  photoAlt: "Stefan Carlen fährt mit dem Surfskate über die Kante einer Betonbowl"
+  tagline: "auf Asphalt zu surfen"
+  heading: ["Surfen auf", "Asphalt"]
+  story:
+    - "Die vordere Achse eines Surfskates schwenkt so weit aus, dass man allein durch das Kurvenfahren Tempo aufbaut. Anstossen muss man nicht. Sobald die ersten Kurven ineinander übergehen, will man nicht mehr aufhören."
+    - "Ich fahre auf dem Pumptrack in Niederrohrdorf, in Betonbowls und überall, wo der Asphalt glatt ist. In Frankreich habe ich den neuen Pumptrack in Angresse ausprobiert, gleich bei den Surfstränden von Hossegor."
+  gear: "Entscheidend ist die vordere Achse. Systeme wie Carver CX und C7, YOW oder SmoothStar lenken viel weiter ein als eine normale Skateboard-Achse. Eine C7 fühlt sich locker und nach Surfen an, eine CX ist stabiler und besser für den Pumptrack. Nimm weiche Rollen mit viel Grip und trag einen Helm, sobald du in Bowls oder auf Rampen fährst."

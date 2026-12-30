@@ -1,0 +1,42 @@
+order: 5
+wordmark: [Free, diving]
+theme: { bg: "#001830", accent: "#0077B6", tone: dark }
+effect: bubbles
+photo: ../../assets/sports/freediving/card.jpg
+hero: ../../assets/sports/freediving/card.jpg
+clip: freediving
+waves: true
+skills: { strength: 1, endurance: 5, technique: 5, mentalGame: 5 }
+related: [highlining, pumpfoiling, mountaineering]
+
+en:
+  name: Freediving
+  title: "Freediving to 30 Metres on One Breath | Stefan Carlen"
+  description: "Certified freediver Stefan Carlen on diving to 30 metres on one breath, staying calm under water and meeting manta rays at Nusa Penida."
+  card:
+    text: "Down to 30 metres and back up on a single breath."
+  photoAlt: "Freediver with long fins gliding through deep blue water"
+  tagline: "letting go on one breath"
+  heading: ["One Breath,", "30 Metres"]
+  story:
+    - "Freediving means going down on a single breath. At Nusa Penida in Indonesia I reached 30 metres by pulling myself down the rope, which is called free immersion. With fins I went to 25 metres there, with manta rays nearby."
+    - "Strength doesn't help much. The calmer you are, the less oxygen you use. So a lot of the training is about relaxing, equalising in time and knowing when to turn around."
+    - "What I like most is the quiet. For the length of a dive there is nothing else to deal with."
+  gear: "A low-volume mask needs less air to equalise, and long fins move you with little effort. You also need a snorkel, a wetsuit that doesn't press on your chest, a rubber weight belt and a dive computer. On the line you wear a lanyard. The most important rule needs no gear at all: never dive alone."
+  certificate: { level: "Level 2", role: "Freediver", text: "Certified for dives beyond 20 metres, with training in rescue, equalisation and breath-hold physiology." }
+
+de:
+  name: Freitauchen
+  title: "Freitauchen auf 30 Meter | Stefan Carlen"
+  description: "Stefan Carlen ist zertifizierter Freitaucher: mit einem Atemzug auf 30 Meter, ruhig bleiben unter Wasser und Mantarochen vor Nusa Penida."
+  card:
+    text: "Mit einem einzigen Atemzug auf 30 Meter und wieder hoch."
+  photoAlt: "Freitaucher mit langen Flossen gleitet durch tiefblaues Wasser"
+  tagline: "mit einem Atemzug loszulassen"
+  heading: ["Ein Atemzug,", "30 Meter"]
+  story:
+    - "Beim Freitauchen geht man mit einem einzigen Atemzug nach unten. Vor Nusa Penida in Indonesien habe ich mich am Seil auf 30 Meter gezogen, das nennt sich Free Immersion. Mit Flossen war ich dort auf 25 Metern, mit Mantarochen in der Nähe."
+    - "Kraft hilft wenig. Je ruhiger man ist, desto weniger Sauerstoff braucht man. Im Training geht es deshalb viel ums Entspannen, um den rechtzeitigen Druckausgleich und darum zu wissen, wann man umkehrt."
+    - "Am besten gefällt mir die Stille. Solange der Tauchgang dauert, gibt es sonst nichts zu tun."
+  gear: "Eine Maske mit wenig Volumen braucht weniger Luft für den Druckausgleich, lange Flossen bringen dich mit wenig Aufwand voran. Dazu kommen Schnorchel, ein Neoprenanzug, der nicht auf die Brust drückt, ein Bleigurt aus Gummi und ein Tauchcomputer. Am Seil trägst du eine Sicherungsleine. Die wichtigste Regel braucht keine Ausrüstung: nie allein tauchen."
+  certificate: { level: "Level 2", role: "Freitaucher", text: "Zertifiziert für Tauchgänge über 20 Meter, mit Ausbildung in Rettung, Druckausgleich und Physiologie des Atemanhaltens." }

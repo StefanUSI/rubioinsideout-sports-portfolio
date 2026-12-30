@@ -1,0 +1,38 @@
+order: 9
+wordmark: [Mountain, eering]
+theme: { bg: "#0f172a", accent: "#8D6E63", tone: dark }
+effect: haze
+photo: ../../assets/sports/mountaineering/card.png
+hero: ../../assets/sports/mountaineering/hero.jpg
+clip: mountaineering
+focus: "80% 50%"
+skills: { strength: 1, endurance: 5, technique: 3, mentalGame: 5 }
+related: [viaferrata, highlining, skiing]
+
+en:
+  name: Mountaineering
+  title: "Mountaineering Above 6000 m in Bolivia | Stefan Carlen"
+  description: "Stefan Carlen on Huayna Potosí (6088 m) and Illimani (6438 m) in Bolivia: videos from both mountains, notes on altitude and a gear list."
+  card:
+    text: "Two mountains above 6000 metres in Bolivia."
+  photoAlt: "Mountaineer with a backpack climbing towards a sharp snow-covered peak at sunset"
+  tagline: "taking one more step"
+  heading: ["Above", "6000 Metres"]
+  story:
+    - "In Bolivia I went up two mountains above 6000 metres: Huayna Potosí (6088 m) and Illimani (6438 m), the second-highest in the country. You set off in the middle of the night while the snow is still frozen, and watch the sun rise above the clouds."
+    - "At that height everything is slow. You take a step, you breathe, you take the next one. Fitness helps, but patience and good acclimatisation help more. And turning around is part of it."
+  gear: "On a glacier you need stiff boots with crampons, an ice axe, a harness, a rope and a helmet. Bring several thin layers, a down jacket for the breaks, warm gloves, and a headlamp for the start at night. If you have no glacier experience, go with a guide."
+
+de:
+  name: Bergsteigen
+  title: "Bergsteigen über 6000 m in Bolivien | Stefan Carlen"
+  description: "Stefan Carlen am Huayna Potosí (6088 m) und Illimani (6438 m) in Bolivien: Videos von beiden Bergen, Hinweise zur Höhe und eine Ausrüstungsliste."
+  card:
+    text: "Zwei Berge über 6000 Meter in Bolivien."
+  photoAlt: "Bergsteiger mit Rucksack steigt bei Sonnenuntergang auf einen spitzen, verschneiten Gipfel zu"
+  tagline: "noch einen Schritt zu machen"
+  heading: ["Über", "6000 Meter"]
+  story:
+    - "In Bolivien war ich an zwei Bergen über 6000 Meter: am Huayna Potosí (6088 m) und am Illimani (6438 m), dem zweithöchsten des Landes. Man geht mitten in der Nacht los, solange der Schnee gefroren ist, und sieht die Sonne über den Wolken aufgehen."
+    - "In dieser Höhe geht alles langsam. Ein Schritt, atmen, der nächste Schritt. Fitness hilft, aber Geduld und eine gute Akklimatisation helfen mehr. Und Umkehren gehört dazu."
+  gear: "Auf dem Gletscher brauchst du steigeisenfeste Schuhe mit Steigeisen, Pickel, Klettergurt, Seil und Helm. Nimm mehrere dünne Schichten mit, eine Daunenjacke für die Pausen, warme Handschuhe und eine Stirnlampe für den Start in der Nacht. Ohne Gletschererfahrung gehst du am besten mit einem Bergführer."
