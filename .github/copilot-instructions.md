@@ -1,4 +1,4 @@
-> The binding rules for this repository are in `AGENTS.md`, `specs/constitution.md` and `specs/site.md`. The principles below are background; where they differ, those files win.
+> The binding rules for this repository are in `AGENTS.md`, `specs/constitution.md` and `specs/site.md`. The principles below are background; where they differ, those files win. Above all: never deploy without Stefan's explicit word.
 
 # 🧠 Role: Principal Web Architect & Lead Engineer (2026 Standards)
 
