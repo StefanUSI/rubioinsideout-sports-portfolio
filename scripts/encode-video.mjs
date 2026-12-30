@@ -2,9 +2,9 @@
 /**
  * Encodes the hero clips listed in media/clips.json into src/assets/video.
  *
- * Every master becomes a `wide` (desktop) and a `tall` (phone) crop, each as
- * AV1 with an H.264 fallback, silent and capped in length, so no visitor ever
- * downloads the multi-megabyte master. Requires ffmpeg on PATH.
+ * Every master becomes a `wide` (desktop) and a `tall` (phone) crop that keeps
+ * the athlete in frame, each as AV1 and H.264 plus a still, silent and capped
+ * in length, so no visitor ever downloads the multi-megabyte master. Requires ffmpeg on PATH.
  *
  *   npm run media:video              encode clips whose output is missing
  *   npm run media:video -- skiing    re-encode specific clips
@@ -16,12 +16,14 @@ import { promisify } from "node:util";
 const run = promisify(execFile);
 const OUT = "src/assets/video";
 const { $comment: _, ...clips } = JSON.parse(readFileSync("media/clips.json", "utf8"));
+/** Optional camera paths: { clip: { wide|tall: { size: [w, h], path: [[second, x, y], …] } } } */
+const tracks = existsSync("media/tracks.json") ? JSON.parse(readFileSync("media/tracks.json", "utf8")) : {};
 const only = process.argv.slice(2);
 
 const VARIANTS = {
-  // Landscape masters keep 16:9; portrait and square masters are cropped to 3:2.
-  wide: ({ w, h }) => (w > h ? { ar: 16 / 9, width: 1600 } : { ar: 3 / 2, width: 1080 }),
-  tall: () => ({ ar: 9 / 16, width: 540 }),
+  // Landscape masters keep 16:9; portrait and square masters become 3:2.
+  wide: (landscape) => (landscape ? [1600, 900] : [1080, 720]),
+  tall: () => [720, 900],
 };
 const CODECS = {
   av1: ["-c:v", "libsvtav1", "-preset", "8", "-crf", "42"],
@@ -29,8 +31,8 @@ const CODECS = {
 };
 /** Bitrate ceilings keep busy scenes (snow, fireworks) within PERF-3. */
 const CAPS = {
-  av1: { wide: ["-svtav1-params", "tune=0:mbr=1700"], tall: ["-svtav1-params", "tune=0:mbr=750"] },
-  h264: { wide: ["-maxrate", "1850k", "-bufsize", "2700k"], tall: ["-maxrate", "850k", "-bufsize", "1300k"] },
+  av1: { wide: ["-svtav1-params", "tune=0:mbr=1700"], tall: ["-svtav1-params", "tune=0:mbr=850"] },
+  h264: { wide: ["-maxrate", "1850k", "-bufsize", "2700k"], tall: ["-maxrate", "1050k", "-bufsize", "1600k"] },
 };
 
 /** Display size of a master, taking phone rotation metadata into account. */
@@ -41,33 +43,44 @@ async function probe(file) {
   return rotated ? { w: s.height, h: s.width } : { w: s.width, h: s.height };
 }
 
-function cropFilter({ w, h }, { ar, width }, clip) {
-  const usableW = Math.floor(w * (1 - (clip.trimRight ?? 0)));
-  const cw = Math.floor(Math.min(usableW, h * ar) / 2) * 2;
-  const ch = Math.floor(Math.min(h, cw / ar) / 2) * 2;
-  const x = Math.round((usableW - cw) * (clip.focusX ?? 0.5));
-  const y = Math.round((h - ch) * (clip.focusY ?? 0.5));
-  // Exact standard sizes such as 540x960: odd ones trip up some phone decoders.
-  const outW = Math.min(width, cw);
-  const outH = Math.round(outW / ar / 2) * 2;
-  return `crop=${cw}:${ch}:${x}:${y},scale=${outW}:${outH}:flags=lanczos,setsar=1`;
+/** ffmpeg expression that moves linearly through [time, value] points. */
+const follow = (points) =>
+  points.reduceRight((rest, [t, v], i) => {
+    const next = points[i + 1];
+    return next ? `if(lt(t,${next[0]}),${v}+(${next[1] - v})*(t-${t})/${(next[0] - t).toFixed(2)},${rest})` : String(v);
+  }, "0");
+
+/** Crop that follows the athlete (media/tracks.json), or the middle of the frame without a track. */
+function framing(clip, track, { w, h }, [outW, outH]) {
+  const steps = clip.rotate ? [`rotate=${clip.rotate}*PI/180`] : [];
+  if (track) {
+    const [cw, ch] = track.size;
+    const axis = (n) => follow(track.path.map((p) => [p[0], p[n]]));
+    steps.push(`crop=${cw}:${ch}:'${axis(1)}':'${axis(2)}'`);
+  } else {
+    const cw = Math.floor(Math.min(w, (h * outW) / outH) / 2) * 2;
+    steps.push(`crop=${cw}:${Math.floor((cw * outH) / outW / 2) * 2}`);
+  }
+  // Exact standard sizes: odd ones trip up some phone decoders.
+  return [...steps, `scale=${outW}:${outH}:flags=lanczos`, "setsar=1"].join(",");
 }
 
 async function encode(name, clip) {
   const src = `media/video/${clip.src}`;
   const size = await probe(src);
   for (const [variant, target] of Object.entries(VARIANTS)) {
-    const vf = cropFilter(size, target(size), clip);
+    const vf = framing(clip, tracks[name]?.[variant], size, target(size.w > size.h));
+    const input = ["-v", "error", "-y", "-ss", String(clip.start ?? 0), "-t", String(clip.max), "-i", src, "-an", "-map_metadata", "-1"];
     for (const [codec, args] of Object.entries(CODECS)) {
       const out = `${OUT}/${name}-${variant}.${codec}.mp4`;
       if (existsSync(out) && !only.includes(name)) continue;
-      await run("ffmpeg", ["-v", "error", "-y", "-ss", String(clip.start ?? 0), "-t", String(clip.max), "-i", src, "-an", "-map_metadata", "-1", "-vf", `${vf},fps=30,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=yuv420p`, ...args, ...CAPS[codec][variant], "-g", "150", "-movflags", "+faststart", out]);
+      await run("ffmpeg", [...input, "-vf", `${vf},fps=30,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,format=yuv420p`, ...args, ...CAPS[codec][variant], "-g", "150", "-movflags", "+faststart", out]);
     }
-  }
-  if (clip.still !== undefined) {
-    // A sharp frame doubles as the poster where the only photo is tiny.
-    const vf = cropFilter(size, { ar: size.w > size.h ? 16 / 9 : size.w / size.h, width: 1920 }, clip);
-    await run("ffmpeg", ["-v", "error", "-y", "-ss", String(clip.still), "-i", src, "-frames:v", "1", "-map_metadata", "-1", "-vf", vf, "-q:v", "2", `src/assets/sports/${name}/hero.jpg`]);
+    // The picture shown until the video runs is a frame of that video, framed the same way.
+    const still = `${OUT}/${name}-${variant}.jpg`;
+    if (!existsSync(still) || only.includes(name)) {
+      await run("ffmpeg", [...input, "-vf", `${vf},select='gte(t,${clip.still ?? 0.1})'`, "-frames:v", "1", "-q:v", "2", still]);
+    }
   }
   console.log(`encoded ${name}`);
 }

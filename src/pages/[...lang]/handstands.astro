@@ -1,6 +1,6 @@
 ---
 import { getImage, Picture } from "astro:assets";
-import hero from "../../assets/sports/handstands/card.jpg";
+import HeroMedia from "../../components/HeroMedia.astro";
 import Icon from "../../components/Icon.astro";
 import RelatedSports from "../../components/RelatedSports.astro";
 import WorldMap from "../../components/WorldMap.astro";
@@ -10,6 +10,7 @@ import { useUi } from "../../data/ui";
 import Layout from "../../layouts/Layout.astro";
 import { caption, countryName, photos } from "../../utils/gallery";
 import { spots } from "../../data/spots";
+import { getStill } from "../../utils/clips";
 import { localePaths } from "../../utils/i18n";
 import { project } from "../../utils/projection";
 
@@ -36,18 +37,21 @@ const items = await Promise.all(
   }),
 );
 ---
-<Layout {locale} path="/handstands" title={t.title} description={t.description} name={t.name} image={hero} theme={{ bg: "#0f172a", fg: "#ffffff", accent: "#70e000" }} overlay>
-  <section class="relative isolate flex min-h-svh items-center justify-center overflow-hidden px-4 text-center">
-    <Picture src={hero} alt="" formats={["avif"]} fallbackFormat="webp" widths={[640, 960, 1280, 1920, 2560]} sizes="100vw" quality={38} loading="eager" fetchpriority="high" class="absolute inset-0 -z-20 h-full w-full object-cover grayscale" />
-    <div class="absolute inset-0 -z-10 bg-linear-to-b from-[#0f172a]/60 via-black/30 to-[#0f172a]"></div>
-    <div class="[text-shadow:0_2px_24px_rgb(0_0_0/0.5)]">
-      <h1 class="font-display text-[clamp(3.25rem,15vw,12rem)] leading-[0.95] uppercase">Hand<span class="outlined [--stroke:var(--accent)]">stands</span></h1>
-      <p class="mx-auto mt-8 max-w-xl font-mono text-base tracking-[0.25em] uppercase md:text-xl md:tracking-[0.4em]">{t.tagline}</p>
-      <a href={site.social.instagramHandstands} target="_blank" rel="noopener noreferrer" class="btn btn-light mt-10 normal-case"><Icon name="instagram" size={18} />@rubioupsidedown</a>
+<Layout {locale} path="/handstands" title={t.title} description={t.description} name={t.name} image={getStill("handstand-chile").wide} theme={{ bg: "#0f172a", fg: "#ffffff", accent: "#70e000" }} overlay>
+  <section class="relative isolate overflow-hidden md:flex md:min-h-svh md:items-end">
+    <div class="relative -z-10 aspect-[4/5] max-h-[78svh] w-full md:absolute md:inset-0 md:aspect-auto md:max-h-none">
+      <HeroMedia {locale} clips={["handstand-chile", "handstand-rio", "handstand-gavea"]}><div class="hero-fade"></div></HeroMedia>
+    </div>
+    <div class="hero-title container-page relative -mt-14 pb-4 md:mt-0 md:flex md:items-end md:justify-between md:gap-10 md:pb-14">
+      <div>
+        <h1 class="font-display text-[clamp(3.25rem,17vw,6rem)] leading-[0.95] whitespace-nowrap uppercase md:text-[clamp(5rem,9.5vw,9.5rem)]">Hand<span class="text-(--accent)">stands</span></h1>
+        <p class="mt-3 font-mono text-sm font-bold tracking-[0.12em] uppercase italic md:text-lg md:tracking-[0.2em]">{t.tagline}</p>
+      </div>
+      <a href={site.social.instagramHandstands} target="_blank" rel="noopener noreferrer" class="btn btn-light mt-5 normal-case md:mb-2"><Icon name="instagram" size={18} />@rubioupsidedown</a>
     </div>
   </section>
 
-  <div class="container-page py-16">
+  <div class="container-page py-10 md:py-16">
     <p class="mx-auto max-w-3xl text-center text-lg leading-relaxed">{t.intro}</p>
 
     <photo-gallery class="mt-16 block">

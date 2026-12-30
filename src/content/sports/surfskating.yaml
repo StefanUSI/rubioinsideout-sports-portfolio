@@ -3,8 +3,7 @@ wordmark: [Surf, skating]
 theme: { bg: "#BEC5CA", accent: "#3E5463", tone: light }
 effect: none
 photo: ../../assets/sports/surfskating/card.jpg
-hero: ../../assets/sports/surfskating/hero.jpg
-clip: surfskating
+clips: [surfskating, surfskating-france]
 skills: { strength: 1, endurance: 5, technique: 3, mentalGame: 3 }
 related: [snowboarding, pumpfoiling, inlineskating]
 

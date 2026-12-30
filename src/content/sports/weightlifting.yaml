@@ -3,8 +3,7 @@ wordmark: [Weight, lifting]
 theme: { bg: "#111111", accent: "#e63946", tone: dark }
 effect: none
 photo: ../../assets/sports/weightlifting/card.jpg
-hero: ../../assets/sports/weightlifting/hero.jpg
-clip: weightlifting
+clips: [weightlifting]
 skills: { strength: 5, endurance: 1, technique: 3, mentalGame: 3 }
 related: [calisthenics, skiing, highlining]
 service: coaching

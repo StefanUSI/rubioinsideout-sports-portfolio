@@ -6,7 +6,11 @@ export const isPaused = () => root.dataset.motion === "paused";
 
 export function setMotion(running: boolean) {
   root.dataset.motion = running ? "running" : "paused";
-  for (const button of buttons) button.ariaLabel = (running ? button.dataset.pause : button.dataset.play) ?? "";
+  for (const button of buttons) {
+    const text = (running ? button.dataset.pause : button.dataset.play) ?? "";
+    button.ariaLabel = text;
+    button.querySelector("[data-motion-label]")!.textContent = text;
+  }
   document.dispatchEvent(new Event("motionchange"));
 }
 

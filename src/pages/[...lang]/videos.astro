@@ -4,6 +4,7 @@ import VideoCard from "../../components/VideoCard.astro";
 import { useUi } from "../../data/ui";
 import { videos } from "../../data/videos";
 import Layout from "../../layouts/Layout.astro";
+import { getStill } from "../../utils/clips";
 import { localePaths } from "../../utils/i18n";
 import { getSports } from "../../utils/sports";
 
@@ -14,7 +15,7 @@ const sports = (await getSports()).filter((s) => videos.some((v) => v.sport === 
 const byId = Object.fromEntries(sports.map((s) => [s.id, s.data]));
 const list = sports.flatMap((s) => videos.filter((v) => v.sport === s.id));
 ---
-<Layout {locale} path="/videos" title={t.title} description={t.description} name={nav.videos} image={byId.snowboarding!.hero} theme={{ bg: "#000000", fg: "#ffffff", accent: "#ffffff" }}>
+<Layout {locale} path="/videos" title={t.title} description={t.description} name={nav.videos} image={getStill("snowboarding-2").wide} theme={{ bg: "#000000", fg: "#ffffff", accent: "#ffffff" }}>
   <div class="container-page py-16 md:py-24">
     <Heading parts={t.heading} level={1} class="mb-8" />
     <p class="max-w-2xl text-lg">{t.text} {t.privacy}</p>

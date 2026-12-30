@@ -3,9 +3,7 @@ wordmark: [Mountain, eering]
 theme: { bg: "#0f172a", accent: "#8D6E63", tone: dark }
 effect: haze
 photo: ../../assets/sports/mountaineering/card.png
-hero: ../../assets/sports/mountaineering/hero.jpg
-clip: mountaineering
-focus: "80% 50%"
+clips: [mountaineering]
 skills: { strength: 1, endurance: 5, technique: 3, mentalGame: 5 }
 related: [viaferrata, highlining, skiing]
 

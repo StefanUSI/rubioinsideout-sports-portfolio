@@ -3,9 +3,7 @@ wordmark: [Alpine, Skiing]
 theme: { bg: "#FFFFFF", accent: "#000000", tone: light }
 effect: snow
 photo: ../../assets/sports/skiing/card.jpg
-hero: ../../assets/sports/skiing/hero.jpg
-clip: skiing
-focus: "34% 80%"
+clips: [skiing]
 skills: { strength: 3, endurance: 5, technique: 5, mentalGame: 2 }
 related: [snowboarding, inlineskating, mountaineering]
 

@@ -3,8 +3,7 @@ wordmark: [High, lining]
 theme: { bg: "#B8C5D6", accent: "#4A6274", tone: light }
 effect: rain
 photo: ../../assets/sports/highlining/card.jpg
-hero: ../../assets/sports/highlining/card.jpg
-clip: highlining
+clips: [highlining, highlining-cusco]
 skills: { strength: 3, endurance: 3, technique: 4, mentalGame: 5 }
 related: [mountaineering, freediving, flowarts]
 

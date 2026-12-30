@@ -1,17 +1,16 @@
 ---
-/** Pauses every looping animation and video on the page (WCAG 2.2.2). */
+/**
+ * Pauses everything that moves on the page (WCAG 2.2.2). It stays out of sight
+ * until it is reached by keyboard or read out by a screen reader.
+ */
 import { useUi } from "../data/ui";
 import type { Locale } from "../utils/i18n";
-import Icon from "./Icon.astro";
 interface Props { locale: Locale }
 const { motion } = useUi(Astro.props.locale);
 ---
-<button type="button" data-motion-toggle data-pause={motion.pause} data-play={motion.play} aria-label={motion.pause} class="needs-js icon-btn bg-black/60 text-white hover:bg-black">
-  <Icon name="pause" size={18} class="on-running" /><Icon name="play" size={18} class="on-paused" />
+<button type="button" data-motion-toggle data-pause={motion.pause} data-play={motion.play} aria-label={motion.pause} class="btn needs-js sr-only focus-visible:not-sr-only focus-visible:!absolute focus-visible:bottom-3 focus-visible:left-3">
+  <span data-motion-label>{motion.pause}</span>
 </button>
 <script>
   import "../scripts/motion";
 </script>
-<style is:global>
-  :root:not([data-motion="paused"]) .on-paused, [data-motion="paused"] .on-running { display: none; }
-</style>
