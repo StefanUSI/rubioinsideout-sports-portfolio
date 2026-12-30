@@ -178,7 +178,7 @@ test("[MEDIA-7] refused autoplay leaves a play button, and one tap starts the vi
 test("[MEDIA-7] impatient taps do not interrupt a loading clip", async ({ page }) => {
   const requested = new Set<string>(); // clip names, because a browser may need the second format
   await page.route("**/*.mp4", async (route) => { requested.add(route.request().url().match(/([\w-]+)-(?:wide|tall)/)![1]!); await new Promise((r) => setTimeout(r, 2500)); await route.continue().catch(() => {}); });
-  await page.goto("/");
+  await page.goto("/", { waitUntil: "domcontentloaded" }); // the load event would wait for the video
   await expect(video(page)).toBeAttached();
   await page.evaluate(() => { for (let tap = 0; tap < 4; tap++) document.querySelector("h1")!.click(); });
   await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
