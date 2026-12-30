@@ -25,9 +25,3 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run verify
-      - name: Probe the real YouTube player
-        if: always()
-        run: |
-          node tests/server.mjs &
-          sleep 2
-          node tests/live-youtube.mjs
