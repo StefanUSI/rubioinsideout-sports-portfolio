@@ -25,6 +25,12 @@ test("[CONTENT-3] timeline entries are all readable", async ({ page }) => {
   }
 });
 
+test("[CONTENT-5] cards name the disciplines a sport covers", async ({ page }) => {
+  await page.goto("/");
+  for (const note of ["Juggling, Poi, Rope Jumping", "Longboarding, Pumptrack", "Freeskating, Aggressive, Wizard"]) await expect(page.locator("#sports").getByText(note)).toBeVisible();
+  await expect(page.locator("#about").getByRole("link", { name: "RubioInsideOut" })).toHaveAttribute("href", "https://www.instagram.com/rubioinsideout/");
+});
+
 test("[CONTENT-4] the video library filters by sport", async ({ page }) => {
   await page.goto("/videos");
   const cards = page.locator("[data-videos] > article");
@@ -151,9 +157,12 @@ test("[LAYOUT-3] on phones the headline leaves the video free and the quote does
     await page.setViewportSize({ width, height: 780 });
     await page.goto("/", { waitUntil: "domcontentloaded" });
     await page.evaluate(() => document.fonts.ready);
-    const text = (selector: string) => page.locator(selector).evaluate((el) => { const range = document.createRange(); range.selectNodeContents(el); const box = range.getBoundingClientRect(); return { height: box.height, right: box.right, lines: Math.round(box.height / parseFloat(getComputedStyle(el).lineHeight)) }; });
+    const text = (selector: string) => page.locator(selector).evaluate((el) => { const range = document.createRange(); range.selectNodeContents(el); const box = range.getBoundingClientRect(); return { height: el.getBoundingClientRect().height - parseFloat(getComputedStyle(el).paddingTop), right: box.right, lines: new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top / 4))).size }; });
     const hero = (await page.locator(".hero").boundingBox())!;
-    expect((await text(".hero h1")).height, `${width}`).toBeLessThan(hero.height / 5);
+    const headline = await text(".hero h1");
+    expect(headline.lines, `${width}`).toBe(4);
+    expect(headline.height, `${width}`).toBeLessThan(hero.height / 4);
+    expect(headline.right, `${width}`).toBeLessThan(width / 2);
     const quote = await text("blockquote p");
     expect(quote.lines, `${width}`).toBe(2);
     expect(quote.right, `${width}`).toBeLessThanOrEqual(width);
@@ -179,18 +188,18 @@ test("[LAYOUT-2] large monitors get a larger layout", async ({ page }) => {
   expect((await page.locator("#sports").boundingBox())!.width).toBeGreaterThan(1700);
 });
 
-test("[MEDIA-2] with reduced motion the video waits for a tap", async ({ page }) => {
+/** Horizontal position of the photo banner. */
+const banner = (page: Page) => page.locator(".marquee > div").evaluate((el) => el.getBoundingClientRect().x);
+
+test("[MEDIA-2] reduced motion stops effects, but neither the hero video nor the banner", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const requested: string[] = [];
-  page.on("request", (r) => { if (r.url().endsWith(".mp4")) requested.push(r.url()); });
-  for (const path of ["/", "/skiing"]) {
-    await page.goto(path);
-    await page.waitForTimeout(500);
-    expect(requested, path).toEqual([]);
-    await tapHero(page, 0.6);
-    await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
-    requested.length = 0;
-  }
+  await page.goto("/");
+  await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+  const before = await banner(page);
+  await expect.poll(() => banner(page)).toBeLessThan(before - 1);
+  await page.goto("/skiing");
+  await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+  expect(await page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getTiming().iterations === Infinity).length)).toBe(0);
 });
 
 test("[MEDIA-7] refused autoplay: the first touch starts the video", async ({ page }) => {
@@ -203,7 +212,9 @@ test("[MEDIA-7] refused autoplay: the first touch starts the video", async ({ pa
   });
   for (const path of ["/", "/skiing"]) {
     await page.goto(path);
-    await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
+    await expect(video(page)).toBeAttached();
+    if (path === "/") { const before = await banner(page); await expect.poll(() => banner(page)).toBeLessThan(before - 1); }
+    await expect(video(page)).not.toHaveClass(/shown/);
     await tapHero(page, 0.6);
     await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
   }

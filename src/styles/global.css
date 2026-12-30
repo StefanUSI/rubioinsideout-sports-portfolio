@@ -68,7 +68,6 @@
   /* Letters drawn as an outline: the signature of the display type. */
   /* text-fill keeps currentColor intact for the stroke. */
   .outlined { -webkit-text-fill-color: transparent; -webkit-text-stroke: clamp(1px, 0.15vw, 2px) var(--stroke, currentColor); }
-  @media (min-width: 768px) { .md\:outlined { -webkit-text-fill-color: transparent; -webkit-text-stroke: clamp(1px, 0.15vw, 2px) var(--stroke, currentColor); } }
 
   .label { font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; }
 
@@ -130,9 +129,13 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
-  /* Nothing moves by itself then, so the switch only remains where it can start a video. */
+  /* Many phones report this preference merely to save battery. The slow photo banner is gentle enough to keep. */
+  .marquee > div { animation: marquee 140s linear infinite !important; }
+  /* No decorative effects then, so the switch only remains where there is a video. */
   section:not(:has(hero-clip)) [data-motion-toggle] { display: none !important; }
 }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
 
 /* The pause control (see MotionToggle) stops every looping animation at once. */
 [data-motion="paused"] .loops, [data-motion="paused"] .loops * { animation-play-state: paused !important; }
