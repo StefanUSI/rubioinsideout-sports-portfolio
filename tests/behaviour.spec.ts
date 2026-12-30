@@ -196,6 +196,26 @@ test("[LAYOUT-3] on phones the headline leaves the video free and the quote does
   }
 });
 
+test("[NAV-6] the picture of a card grows into the hero", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "only Chromium reports the animation");
+  await page.addInitScript(() => addEventListener("pagereveal", (event) => {
+    const { viewTransition } = event as Event & { viewTransition?: { ready: Promise<void> } };
+    void viewTransition?.ready.then(() => {
+      const group = document.getAnimations().find((a) => (a.effect as KeyframeEffect).pseudoElement === "::view-transition-group(hero)");
+      (window as unknown as { grownFrom: number }).grownFrom = parseFloat(String((group?.effect as KeyframeEffect | undefined)?.getKeyframes()[0]!.width));
+    });
+  }));
+  const grownFrom = () => page.evaluate(() => (window as unknown as { grownFrom?: number }).grownFrom ?? 0);
+  await page.goto("/");
+  const card = page.locator('#sports a[href="/surfskating"]');
+  await card.scrollIntoViewIfNeeded();
+  const width = (await card.locator("[data-grow]").boundingBox())!.width;
+  await card.click();
+  await expect(page).toHaveURL(/\/surfskating$/);
+  await expect.poll(grownFrom).toBeGreaterThan(0);
+  expect(Math.abs((await grownFrom()) - width)).toBeLessThan(4);
+});
+
 /** A finger moving across the page. Plain events, because Safari's engine has no way to make real ones in tests. */
 const swipe = (page: Page, selector: string, from: [number, number], to: [number, number]) => page.locator(selector).first().evaluate(async (el, [from, to]) => {
   const send = (type: string, touches: object[]) => el.dispatchEvent(Object.assign(new Event(type, { bubbles: true }), { touches }));
@@ -375,15 +395,46 @@ test("[GALLERY-1] photos filter by region and country, and the map follows", asy
   const lit = page.locator("photo-gallery path[data-country]:not([data-off])");
   const all = await photos.count();
   expect(all).toBeGreaterThan(150);
-  await page.getByRole("button", { name: "Southeast Asia" }).click();
+  await page.getByRole("button", { name: "Southeast Asia", exact: true }).click();
   await expect(lit).toHaveCount(3);
-  await expect(page.getByRole("button", { name: "Peru" })).toBeHidden();
-  await page.getByRole("button", { name: "Vietnam" }).click();
+  await expect(page.getByRole("button", { name: "Peru", exact: true })).toBeHidden();
+  await page.getByRole("button", { name: "Vietnam", exact: true }).click();
   await expect(photos).toHaveCount(8);
   await expect(lit).toHaveCount(1);
   await expect(page.getByRole("status")).toHaveText("8 photos");
   await page.getByRole("group", { name: "Filter by world area" }).getByRole("button", { name: "All" }).click();
   await expect(photos).toHaveCount(all);
+});
+
+test("[GALLERY-4] the map groups photos, flies closer and opens them", async ({ page }) => {
+  await page.goto("/handstands");
+  const markers = page.locator("photo-map .marker");
+  const counts = async () => (await markers.evaluateAll((all) => all.map((m) => Number(m.ariaLabel!.match(/: (\d+) /)![1]))));
+  const settled = () => expect(page.locator("photo-map")).not.toHaveAttribute("data-flying");
+  const whole = page.getByRole("button", { name: "Whole map" });
+  await expect(markers.first()).toBeVisible();
+  const total = await page.locator("[data-photo]").count();
+  const atFirst = await counts();
+  expect(atFirst.reduce((a, b) => a + b, 0), "every photo is on the map").toBe(total);
+  await expect(whole).toBeHidden();
+  await markers.nth(atFirst.indexOf(Math.max(...atFirst))).click();
+  await settled();
+  await expect(whole).toBeVisible();
+  expect(Math.max(...(await counts()))).toBeLessThan(Math.max(...atFirst));
+
+  await page.getByRole("button", { name: "Vietnam", exact: true }).click();
+  await settled();
+  const bay = page.getByRole("button", { name: "Lan Ha Bay: 1 photo" });
+  await bay.click();
+  const viewer = page.getByRole("dialog", { name: "Photo viewer" });
+  await expect(viewer.locator("p")).toContainText("Lan Ha Bay, Vietnam, 2022 · 1/1");
+  await expect(viewer.getByRole("button", { name: "Next photo" })).toBeHidden();
+  await page.keyboard.press("Escape");
+  await expect(bay).toBeFocused();
+  await whole.click();
+  await settled();
+  expect((await counts()).reduce((a, b) => a + b, 0)).toBe(total);
+  await expect(page.getByRole("status")).toHaveText(`${total} photos`);
 });
 
 test("[GALLERY-2] the photo viewer works by keyboard and returns focus", async ({ page }) => {
@@ -417,6 +468,17 @@ test("[SYNERGY-1] selecting a sport names and links its connections", async ({ p
   await expect(result.getByRole("link", { name: "Snowboarding" })).toHaveAttribute("href", "/snowboarding");
   await map.getByRole("button", { name: "Skiing" }).click();
   await expect(result).toContainText("Select a sport");
+});
+
+test("[CONTACT-2] WhatsApp leads to a prepared contact form until there is a number", async ({ page }) => {
+  for (const [path, words] of [["/services", "can we chat on WhatsApp"], ["/de/pumpfoiling", "können wir auf WhatsApp schreiben"]] as const) {
+    await page.goto(path);
+    expect(await page.content()).not.toContain("wa.me");
+    await page.getByRole("link", { name: "WhatsApp" }).first().click();
+    await expect(page).toHaveURL(/#whatsapp$/);
+    await expect(page.locator("textarea[name=message]")).toHaveValue(new RegExp(words));
+    await expect(page.locator("form[name=contact]")).toBeInViewport();
+  }
 });
 
 test("[CONTACT-1] the form is labelled, recognisable and honest about the result", async ({ page }) => {
@@ -457,7 +519,7 @@ test("[A11Y-2] no page scrolls sideways at 320 px", async ({ page }) => {
   for (const path of [...templates, "/mountaineering", "/de/calisthenics", "/de/weightlifting", "/de/privacy", "/de/services"]) {
     await page.goto(path);
     const wide = await page.evaluate(() => [...document.querySelectorAll("main *, header *, footer *")]
-      .filter((el) => !el.closest(".rail > *, .marquee, .effect, .loops, [popover], hero-clip, .sr-only") && el.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
+      .filter((el) => !el.closest(".rail > *, .photo-map svg, .marquee, .effect, .loops, [popover], hero-clip, .sr-only") && el.getBoundingClientRect().right > document.documentElement.clientWidth + 1)
       .slice(0, 3).map((el) => `${el.tagName}.${el.className}`));
     expect(wide, path).toEqual([]);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), path).toBe(0);

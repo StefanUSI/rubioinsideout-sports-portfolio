@@ -9,6 +9,7 @@ const places: Record<string, string> = {
   skiing: "Saas-Fee, Switzerland", snowboarding: "Saas-Fee, Switzerland", "snowboarding-2": "Saas-Fee, Switzerland", "snowboarding-3": "Saas-Fee, Switzerland",
   iceskating: "Saas-Fee, Switzerland", "iceskating-2": "Saas-Fee, Switzerland", freediving: "Nusa Penida, Indonesia", pumpfoiling: "Lugano, Switzerland",
   "highlining-cusco": "Cusco, Peru", "inline-cusco": "Cusco, Peru", "surfskating-france": "Angresse, France", viaferrata: "San Salvatore, Lugano",
+  mountaineering: "Huayna Potosí (6088 m), Bolivia",
   "handstand-chile": "Huilo-Huilo, Chile", "handstand-rio": "Rio de Janeiro, Brazil",
 };
 

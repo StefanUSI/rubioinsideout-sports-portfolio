@@ -3,7 +3,7 @@ import { places, type Region } from "../data/places";
 import { spots, type Spot } from "../data/spots";
 import type { Locale } from "./i18n";
 
-export interface Photo { image: ImageMetadata; code: string; region: Region; year: number; upTo: boolean; spot?: Spot | undefined; area?: string | undefined }
+export interface Photo { image: ImageMetadata; code: string; region: Region; year: number; upTo: boolean; spot?: Spot | undefined; area?: string | undefined; at: [lat: number, lon: number] }
 
 const spotOf = new Map(spots.flatMap((spot) => spot.photos.map((photo) => [photo, spot] as const)));
 
@@ -16,7 +16,8 @@ const newestFirst: Photo[] = Object.entries(files)
     const [, year, name] = folder.match(/^(\d{4})-(.+)$/) ?? [];
     const place = name && places[name];
     if (!year || !place) throw new Error(`Gallery folder "${folder}" must be named <year>-<place>, with the place listed in src/data/places.ts`);
-    return { path, image, code: place.code, region: place.region, year: Number(year), upTo: !!place.upTo, spot: spotOf.get(path.split("/").slice(-2).join("/")), area: place.area };
+    const spot = spotOf.get(path.split("/").slice(-2).join("/"));
+    return { path, image, code: place.code, region: place.region, year: Number(year), upTo: !!place.upTo, spot, area: place.area, at: spot?.at ?? place.at };
   })
   .sort((a, b) => b.year - a.year || a.path.localeCompare(b.path));
 

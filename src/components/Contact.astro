@@ -2,9 +2,10 @@
 /** Netlify Forms contact form. Posts normally without JavaScript; the script only keeps the visitor on the page. */
 import { useUi } from "../data/ui";
 import { href, type Locale } from "../utils/i18n";
+import WhatsApp from "./WhatsApp.astro";
 interface Props { locale: Locale }
 const { locale } = Astro.props;
-const { contact: t } = useUi(locale);
+const { contact: t, whatsapp } = useUi(locale);
 const fields = [
   { name: "from_name", label: t.name, placeholder: t.namePlaceholder, type: "text", autocomplete: "name" },
   { name: "from_email", label: t.email, placeholder: t.emailPlaceholder, type: "email", autocomplete: "email" },
@@ -14,8 +15,11 @@ const input = "mt-1 block w-full border-b-2 border-white/50 bg-transparent py-3 
 ---
 <section id="contact" class="section container-page">
   <div class="card-brutal !bg-black p-6 !text-white sm:p-12">
-    <h2 class="mb-8 font-display text-heading uppercase">{t.heading}</h2>
-    <form name="contact" method="POST" action={href(locale, "/thanks")} data-netlify="true" netlify-honeypot="bot-field" data-sending={t.sending} data-success={t.success} data-error={t.error}>
+    <div id="whatsapp" class="mb-8 flex scroll-mt-24 flex-wrap items-center justify-between gap-4">
+      <h2 class="font-display text-heading uppercase">{t.heading}</h2>
+      <WhatsApp {locale} />
+    </div>
+    <form name="contact" method="POST" action={href(locale, "/thanks")} data-netlify="true" netlify-honeypot="bot-field" data-sending={t.sending} data-success={t.success} data-error={t.error} data-whatsapp-subject={whatsapp.subject} data-whatsapp-message={whatsapp.message}>
       <input type="hidden" name="form-name" value="contact" />
       <p hidden><label>Leave empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
       <div class="grid gap-8 md:grid-cols-2">

@@ -1,0 +1,14 @@
+---
+/** WhatsApp button. Without a number in src/data/site.ts it leads to the contact form, filled in to ask for a chat. */
+import { whatsapp as mark } from "../data/icons";
+import { site } from "../data/site";
+import { useUi } from "../data/ui";
+import { href, type Locale } from "../utils/i18n";
+interface Props { locale: Locale; class?: string }
+const { locale, class: className } = Astro.props;
+const { whatsapp: t } = useUi(locale);
+const link = site.whatsapp ? { href: `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(t.greeting)}`, target: "_blank", rel: "noopener noreferrer" } : { href: href(locale, "/#whatsapp") };
+---
+<a {...link} class:list={["btn !border-[#25d366] !bg-[#25d366] !text-black hover:!bg-white", className]}>
+  <svg class="size-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={mark} /></svg>WhatsApp
+</a>
