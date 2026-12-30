@@ -2,8 +2,8 @@ import type { Clip } from "../utils/clips";
 import { isPaused, setMotion } from "./motion";
 
 const connection = (navigator as { connection?: { effectiveType?: string } }).connection;
-/** These visitors see the still frame until they tap the hero. */
-const onRequestOnly = matchMedia("(prefers-reduced-motion: reduce)").matches || /2g/.test(connection?.effectiveType ?? "");
+/** On a crawling connection the still frame stays until the hero is tapped. */
+const onRequestOnly = /2g/.test(connection?.effectiveType ?? "");
 const variant = matchMedia("(min-width: 768px)").matches ? "wide" : "tall";
 
 const AV1 = 'video/mp4; codecs="av01.0.05M.08"';
@@ -36,6 +36,7 @@ class HeroClip extends HTMLElement {
   #video: HTMLVideoElement | undefined;
   #loading = false;
   #visible = true;
+  #waiting = false;
   #hero!: HTMLElement;
 
   connectedCallback() {
@@ -48,13 +49,17 @@ class HeroClip extends HTMLElement {
       else this.#step(1);
     });
     this.#hero.addEventListener("click", (event) => {
-      if (isPaused() && !(event.target as Element).closest("a, [data-motion-toggle]")) return setMotion(true);
+      if ((event.target as Element).closest("a, [data-motion-toggle]")) return;
+      if (isPaused()) return setMotion(true);
+      if (!this.#video) return this.#step(1);
       const half = (event.target as Element).closest<HTMLElement>("[data-step]");
       // Impatient taps must not throw away a clip that is still loading.
       if (half && !this.#loading) this.#step(Number(half.dataset.step));
     });
 
-    if (onRequestOnly) return setMotion(false);
+    // Phones stop videos when the browser goes to the background.
+    document.addEventListener("visibilitychange", () => this.#sync());
+    if (onRequestOnly) return;
     // The still frame comes first; the clip follows as soon as it is there.
     const still = this.#hero.querySelector("img");
     if (!still || still.complete) this.#step(1);
@@ -112,11 +117,11 @@ class HeroClip extends HTMLElement {
     if (!this.#video?.isConnected) return;
     if (!this.#visible || isPaused()) return this.#video.pause();
     this.#video.play().catch((error: DOMException) => {
-      if (error.name !== "NotAllowedError") return; // merely interrupted by the next clip
-      // Autoplay refused, e.g. by a battery saver: any first touch of the page starts it.
-      setMotion(false);
+      if (error.name !== "NotAllowedError" || this.#waiting) return; // merely interrupted by the next clip
+      // Autoplay refused, e.g. by a data saver: any first touch of the page starts it.
+      this.#waiting = true;
       const start = new AbortController();
-      for (const type of ["pointerup", "touchend", "keydown"]) document.addEventListener(type, () => { start.abort(); setMotion(true); }, { signal: start.signal });
+      for (const type of ["pointerup", "touchend", "keydown"]) document.addEventListener(type, () => { start.abort(); this.#waiting = false; this.#sync(); }, { signal: start.signal });
     });
   }
 }

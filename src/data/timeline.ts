@@ -2,7 +2,7 @@ import type { Localized } from "../utils/i18n";
 
 /** Milestones in order. `sport` links the entry to its page and photo. */
 export const timeline: { year: number; sport?: string; title: Localized; text: Localized }[] = [
-  { year: 2014, title: { en: "The Start", de: "Der Anfang" }, text: { en: "My first time in a gym.", de: "Zum ersten Mal im Fitnessstudio." } },
+  { year: 2014, title: { en: "The Start", de: "Der Anfang" }, text: { en: "My first time in a gym 💪", de: "Zum ersten Mal im Fitnessstudio 💪" } },
   { year: 2015, sport: "weightlifting", title: { en: "Weightlifting", de: "Gewichtheben" }, text: { en: "From the machines to free weights: squat, bench press and deadlift, five sets of five.", de: "Von den Maschinen zu freien Gewichten: Kniebeuge, Bankdrücken und Kreuzheben, fünf mal fünf." } },
   { year: 2016, sport: "calisthenics", title: { en: "Calisthenics", de: "Calisthenics" }, text: { en: "Strength and control with my own body weight.", de: "Kraft und Kontrolle mit dem eigenen Körpergewicht." } },
   { year: 2019, sport: "highlining", title: { en: "Slacklining", de: "Slacklining" }, text: { en: "First steps on the slackline.", de: "Die ersten Schritte auf der Slackline." } },

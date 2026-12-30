@@ -30,8 +30,8 @@ const clips = [
 <Layout {locale} path="/" title={t.title} description={t.description} overlay>
   <section class="hero relative isolate h-[min(85svh,52rem)] min-h-[30rem] overflow-hidden border-b-2 border-black bg-black text-white">
     <HeroMedia {locale} {clips}><div class="veil pointer-events-none absolute inset-0"></div></HeroMedia>
-    <h1 class="pointer-events-none relative px-4 pt-20 font-display text-[clamp(1.75rem,8.5vw,2.5rem)] leading-none uppercase [text-shadow:0_1px_10px_rgb(0_0_0/0.6)] sm:px-8 md:pt-28 md:text-[clamp(4rem,min(11vw,15.5svh),9.5rem)] md:leading-[0.95] md:[text-shadow:none]" lang="en">
-      What <span class="md:outlined">do <br class="max-md:hidden" />you want <br />to</span> learn <br class="max-md:hidden" />next?
+    <h1 class="pointer-events-none relative px-4 pt-[4.25rem] font-display text-[clamp(2rem,10vw,3rem)] leading-[0.95] uppercase max-md:drop-shadow-[0_1px_3px_rgb(0_0_0/0.55)] sm:px-8 md:pt-28 md:text-[clamp(4rem,min(11vw,15.5svh),9.5rem)]" lang="en">
+      What <span class="outlined">do<br />you want<br />to</span> learn<br />next?
     </h1>
   </section>
 
@@ -63,7 +63,7 @@ const clips = [
               <Picture src={d.photo} alt="" formats={["avif"]} fallbackFormat="webp" width={720} height={576} fit="cover" widths={[320, 480, 720]} sizes="(min-width: 1024px) 18rem, (min-width: 640px) 46vw, 36vw" quality={50} class="colorize h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </span>
             <span class="flex flex-1 flex-col justify-center gap-2 p-3 text-center sm:justify-start sm:p-5">
-              <h3 class="font-display text-xl leading-tight uppercase sm:text-2xl">{d.name}{d.note && <span class="mt-1 block font-sans max-sm:hidden text-xs font-semibold tracking-normal normal-case">{d.note}</span>}</h3>
+              <h3 class="font-display text-xl leading-tight uppercase sm:text-2xl">{d.name}{d.note && <span class="mt-1 block font-sans text-xs font-semibold tracking-normal normal-case">{d.note}</span>}</h3>
               <span class="text-sm leading-snug max-sm:hidden">{d.text}</span>
             </span>
           </a>
@@ -90,7 +90,7 @@ const clips = [
       <Image src={portrait} alt={t.portraitAlt} widths={[320, 640, 960]} sizes="(min-width: 768px) 20rem, 92vw" quality={65} class="card-brutal aspect-square w-full object-cover object-[50%_70%] md:w-80 md:shrink-0" />
       <div>
         <h2 class="mb-6 font-display text-heading uppercase">{t.aboutHeading}</h2>
-        <div class="grid max-w-prose gap-5 text-lg leading-relaxed">{t.about.map((p) => <p>{p}</p>)}</div>
+        <div class="grid max-w-prose gap-5 text-lg leading-relaxed">{t.about.map((p) => <p>{p.split(site.brand).flatMap((part, i) => (i ? [<a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="font-semibold underline decoration-2 underline-offset-4 hover:no-underline">{site.brand}</a>, part] : [part]))}</p>)}</div>
       </div>
     </div>
   </section>
@@ -110,6 +110,6 @@ const clips = [
   }
 
   .marquee > div { animation: marquee 140s linear infinite; }
-  .marquee:hover > div { animation-play-state: paused; }
-  @keyframes marquee { to { transform: translateX(-50%); } }
+  /* Only with a mouse: on touch screens a tap would leave it hovering, and standing still. */
+  @media (hover: hover) { .marquee:hover > div { animation-play-state: paused; } }
 </style>
