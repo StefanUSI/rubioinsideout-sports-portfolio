@@ -5,6 +5,7 @@ import Effect from "../components/Effect.astro";
 import RelatedSports from "../components/RelatedSports.astro";
 import HeroMedia from "../components/HeroMedia.astro";
 import Icon from "../components/Icon.astro";
+import SwipeSports from "../components/SwipeSports.astro";
 import SkillBars from "../components/SkillBars.astro";
 import VideoCard from "../components/VideoCard.astro";
 import Waves from "../components/Waves.astro";
@@ -108,6 +109,7 @@ const offer = services.find((s) => s.id === data.service);
   )}
 
   <RelatedSports {locale} ids={data.related.map((s) => s.id)} />
+  <SwipeSports {locale} {id} />
 </Layout>
 
 <style>
