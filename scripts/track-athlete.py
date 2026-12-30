@@ -91,6 +91,8 @@ def path(boxes, clip, w, h, name, ratio):
     top, tall = boxes[:, 1], boxes[:, 3]
     # A person taller than the crop loses the feet, never the head.
     y = np.where(tall > 0.86 * ch, top - 0.07 * ch, top + tall / 2 - ch / 2)
+    if name == "wide" and w <= h:  # wide screens cut off more and carry a title below: air above the head, and rather high
+        y = np.minimum(top - 0.14 * ch, top + tall / 2 - 0.4 * ch)
     x = np.clip(smooth(boxes[:, 0] + boxes[:, 2] / 2 - cw / 2), 0, max(0, right - cw))
     y = np.clip(smooth(y), 0, h - ch)
     if clip.get("rotate"):  # stay clear of the empty corners
@@ -103,6 +105,6 @@ tracks = json.load(open("media/tracks.json")) if os.path.exists("media/tracks.js
 for name in sys.argv[1:] or clips:
     frames, w, h = read(clips[name])
     boxes, seen = follow(frames, w, h)
-    tracks[name] = {"wide": path(boxes, clips[name], w, h, "wide", 16 / 9 if w > h else 1), "tall": path(boxes, clips[name], w, h, "tall", 4 / 5)}
+    tracks[name] = {"wide": path(boxes, clips[name], w, h, "wide", 16 / 9 if w > h else 3 / 2), "tall": path(boxes, clips[name], w, h, "tall", 4 / 5)}
     print(f"{name}: athlete found in {seen} of {len(frames)} frames")
 json.dump({k: v for k, v in tracks.items() if k in clips}, open("media/tracks.json", "w"), separators=(",", ":"))

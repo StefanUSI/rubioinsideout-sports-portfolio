@@ -8,6 +8,7 @@
  *
  *   npm run media:video              encode clips whose output is missing
  *   npm run media:video -- skiing    re-encode specific clips
+ *   … -- --wide skiing               only their desktop version (or --tall)
  */
 import { execFile } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
@@ -18,12 +19,12 @@ const OUT = "src/assets/video";
 const { $comment: _, ...clips } = JSON.parse(readFileSync("media/clips.json", "utf8"));
 /** Optional camera paths: { clip: { wide|tall: { size: [w, h], path: [[second, x, y], …] } } } */
 const tracks = existsSync("media/tracks.json") ? JSON.parse(readFileSync("media/tracks.json", "utf8")) : {};
-const only = process.argv.slice(2);
+const only = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
+const onlyVariant = process.argv.find((arg) => /^--(wide|tall)$/.test(arg))?.slice(2);
 
 const VARIANTS = {
-  // Landscape masters keep 16:9. Portrait and square ones stay square, so that little is cut off;
-  // the page fills the sides (see HeroMedia).
-  wide: (landscape) => (landscape ? [1600, 900] : [1080, 1080]),
+  // Landscape masters keep 16:9; portrait and square masters become 3:2.
+  wide: (landscape) => (landscape ? [1600, 900] : [1080, 720]),
   tall: () => [720, 900],
 };
 const CODECS = {
@@ -70,6 +71,7 @@ async function encode(name, clip) {
   const { stdout } = await run("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", src]);
   const seconds = Math.min(clip.max, Number(stdout) - (clip.start ?? 0));
   for (const [variant, target] of Object.entries(VARIANTS)) {
+    if (onlyVariant && variant !== onlyVariant) continue;
     const vf = framing(clip, tracks[name]?.[variant], size, target(size.w > size.h));
     const input = ["-v", "error", "-y", "-ss", String(clip.start ?? 0), "-t", String(clip.max), "-i", src, "-an", "-map_metadata", "-1"];
     for (const [codec, args] of Object.entries(CODECS)) {

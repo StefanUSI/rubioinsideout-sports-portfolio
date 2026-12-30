@@ -42,12 +42,13 @@ test("[LAYOUT-5] sport pages show the place small and on two lines", async ({ pa
   await page.goto("/freediving", { waitUntil: "domcontentloaded" });
   const label = page.locator("[data-clip-label]");
   await expect(label).toHaveText("Nusa Penida, Indonesia", { timeout: 15_000 });
-  const { lines, size } = await label.evaluate((el) => {
+  const { lines, size, align } = await label.evaluate((el) => {
     const range = document.createRange();
     range.selectNodeContents(el);
-    return { lines: new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size, size: parseFloat(getComputedStyle(el).fontSize) };
+    return { lines: new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size, size: parseFloat(getComputedStyle(el).fontSize), align: getComputedStyle(el).textAlign };
   });
   expect(lines).toBe(2);
+  expect(align).toBe("left");
   expect(size).toBeLessThanOrEqual(10);
 });
 
@@ -186,6 +187,12 @@ test("[LAYOUT-3] on phones the headline leaves the video free and the quote does
     const quote = await text("blockquote p");
     expect(quote.lines, `${width}`).toBe(2);
     expect(quote.right, `${width}`).toBeLessThanOrEqual(width);
+    for (const path of ["/", "/de/legal"]) {
+      if (path !== "/") await page.goto(path, { waitUntil: "domcontentloaded" });
+      const notice = await text("footer p");
+      expect(notice.lines, `${path} ${width}`).toBe(1);
+      expect(notice.right, `${path} ${width}`).toBeLessThanOrEqual(width);
+    }
   }
 });
 
@@ -240,17 +247,18 @@ test("[LAYOUT-1] phones get a compact layout made for swiping", async ({ page })
   expect(await swipes("photo-gallery .rail >> nth=1")).toBe(true);
 });
 
-test("[LAYOUT-4] wide, low screens show most of a clip instead of a blown-up strip", async ({ page }) => {
+test("[LAYOUT-4] hero clips fill the whole width of any desktop", async ({ page }) => {
   test.skip(isPhone(), "desktop only");
-  for (const [width, height] of [[1920, 700], [2560, 1000]] as const) {
+  for (const [width, height] of [[1440, 800], [1920, 700], [2560, 1000]] as const) {
     await page.setViewportSize({ width, height });
     for (const path of ["/snowboarding", "/skiing", "/handstands"]) {
       await page.goto(path, { waitUntil: "domcontentloaded" });
       await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
-      const share = await video(page).evaluate((v: HTMLVideoElement) => Math.min(1, v.clientHeight / v.clientWidth / (v.videoHeight / v.videoWidth)));
-      expect(share, `${path} at ${width}x${height}`).toBeGreaterThan(0.6);
+      const hero = (await page.locator(".hero-media").boundingBox())!;
       const box = (await video(page).boundingBox())!;
-      expect(box.x + box.width, "stands at the right edge").toBeCloseTo((await page.locator(".hero-media").boundingBox())!.width, 0);
+      expect(box.x, path).toBe(0);
+      expect(box.width, path).toBe(hero.width);
+      expect(await video(page).evaluate((v) => { const s = getComputedStyle(v); return [s.maskImage, s.filter, s.objectFit]; })).toEqual(["none", "none", "cover"]);
     }
   }
 });
@@ -277,6 +285,28 @@ test("[MEDIA-2] reduced motion: effects stay on phones and stop on computers, vi
     const moving = await page.locator(".effect").evaluate((el) => el.getAnimations({ subtree: true }).filter((a) => a.playState === "running").length);
     if (isPhone()) expect(moving, path).toBeGreaterThan(10);
     else expect(moving, path).toBe(0);
+  }
+});
+
+test("[MEDIA-9] holding a finger or the mouse button freezes the video", async ({ page }) => {
+  for (const path of ["/snowboarding", "/skiing"]) {
+    await page.goto(path);
+    await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+    const state = () => video(page).evaluate((v: HTMLVideoElement) => ({ paused: v.paused, time: v.currentTime, file: v.currentSrc }));
+    const box = (await page.locator(".hero-media").boundingBox())!;
+    const at = { clientX: box.width * 0.7, clientY: box.height * 0.4, button: 0, isPrimary: true, pointerType: isPhone() ? "touch" : "mouse", bubbles: true, detail: 1 };
+    const target = page.locator(".hero-media");
+    if (isPhone()) await target.dispatchEvent("pointerdown", at);
+    else { await page.mouse.move(at.clientX, at.clientY); await page.mouse.down(); }
+    await expect.poll(async () => (await state()).paused).toBe(true);
+    const frozen = await state();
+    await page.waitForTimeout(500);
+    expect((await state()).time, "stands still").toBe(frozen.time);
+    if (isPhone()) { await target.dispatchEvent("pointerup", at); await target.dispatchEvent("click", at); }
+    else await page.mouse.up();
+    await expect.poll(async () => (await state()).paused).toBe(false);
+    await page.waitForTimeout(300);
+    expect((await state()).file, "the same clip goes on").toBe(frozen.file);
   }
 });
 
