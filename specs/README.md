@@ -7,4 +7,6 @@ The spec is the source of truth. Code and tests follow it, not the other way rou
 3. **Build.** Implement until it passes, inside the limits of [`constitution.md`](constitution.md).
 4. **Verify.** `npm run verify` checks that every requirement has a test and every test a requirement, then runs the type check, the build and the tests. CI runs the same command.
 
+Ideas and open questions that are not requirements yet are in [`next.md`](next.md).
+
 Retiring a requirement means deleting its line and its test in the same commit.

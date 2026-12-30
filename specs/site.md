@@ -4,7 +4,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 
 ## CONTENT
 
-- **CONTENT-1** Every sport in `src/content/sports` has a page with its title, story, skill levels, gear related sports, a matching offer where there is one, and a link to all sports.
+- **CONTENT-1** Every sport in `src/content/sports` has a page with its title, story, skill levels, gear, related sports, a matching offer where there is one, and a link to all sports.
 - **CONTENT-2** The home page links to every discipline, including handstands.
 - **CONTENT-5** Sports that cover several disciplines name them on their card on every screen, e.g. "Juggling, Poi, Rope Jumping".
 - **CONTENT-6** Freediving, skiing and snowboarding name the certificate and who issued it.
@@ -34,7 +34,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 - **MEDIA-4** YouTube is contacted only after the visitor presses play, and one press is enough on phones too.
 - **MEDIA-5** Published images carry no EXIF data such as GPS coordinates.
 - **MEDIA-7** Where a phone refuses autoplay, the first touch starts the video, and everything else keeps moving meanwhile. Taps never interrupt a clip that is still loading.
-- **MEDIA-8** Every sport with footage, and handstands, plays it in the hero for as long as the page is open. The title stands below the picture on phones and at its lower edge on desktops, never across the athlete.
+- **MEDIA-8** Every sport with footage, and handstands, plays it in the hero for as long as the page is open. The title stands below the picture on phones and at the lower edge of the screen on desktops.
 - **MEDIA-9** Holding a finger or the mouse button on a hero freezes its video and effects at that moment; letting go continues them. Only a short tap or click changes the clip.
 - **MEDIA-10** The photo banner on the home page can be dragged and flicked in both directions with the mouse or a finger. Dragging does not open a sport; a plain click does.
 - **MEDIA-6** With a mouse the home hero is black and white and turns to colour on hover. On touch screens nothing is greyed out: videos, photos and thumbnails show in plain colour.
