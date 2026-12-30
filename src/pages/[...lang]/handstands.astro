@@ -4,16 +4,14 @@ import HeroMedia from "../../components/HeroMedia.astro";
 import Icon from "../../components/Icon.astro";
 import RelatedSports from "../../components/RelatedSports.astro";
 import SwipeSports from "../../components/SwipeSports.astro";
-import WorldMap from "../../components/WorldMap.astro";
+import PhotoMap from "../../components/PhotoMap.astro";
 import { regions, type Region } from "../../data/places";
 import { site } from "../../data/site";
 import { useUi } from "../../data/ui";
 import Layout from "../../layouts/Layout.astro";
 import { caption, countryName, photos } from "../../utils/gallery";
-import { spots } from "../../data/spots";
 import { getStill } from "../../utils/clips";
 import { localePaths } from "../../utils/i18n";
-import { project } from "../../utils/projection";
 
 export const getStaticPaths = localePaths;
 const { locale } = Astro.props;
@@ -56,9 +54,7 @@ const items = await Promise.all(
     <p class="mx-auto max-w-3xl text-center text-lg leading-relaxed">{t.intro}</p>
 
     <photo-gallery class="mt-16 block">
-      <WorldMap countries={countries.map((c) => c.code)} class="mx-auto max-w-5xl [--land:#334155]">
-        {spots.map((s) => { const { x, y } = project(...s.at); return <span class="dot" style={`left:${x.toFixed(2)}%;top:${y.toFixed(2)}%`}></span>; })}
-      </WorldMap>
+      <PhotoMap {locale} {photos} class="mx-auto max-w-6xl [--land:#334155]" />
 
       <div class="needs-js">
         <p class="label mt-10 mb-4">{t.byRegion}</p>
@@ -104,6 +100,4 @@ const items = await Promise.all(
 </script>
 <style>
   photo-gallery { --chip-on: var(--accent); }
-  .dot { position: absolute; width: 0.375rem; height: 0.375rem; margin: -0.1875rem; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px #0f172a; pointer-events: none; }
-  @media (max-width: 640px) { .dot { display: none; } }
 </style>

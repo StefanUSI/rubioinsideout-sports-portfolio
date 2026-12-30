@@ -18,6 +18,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 - **NAV-3** An unknown address answers with status 404 and a helpful page, not with the home page.
 - **NAV-4** Addresses of the previous site keep working through permanent redirects.
 - **NAV-5** On touch screens, swiping left on a sport leads to the next one, swiping right to the one before, in the order of the home page and in a circle. Rows that scroll sideways, vertical scrolling, pinching and the edge of the screen (the phone's own back gesture) are left alone. The menu offers the same pages without a gesture.
+- **NAV-6** The picture of a sport grows out of the card it was chosen on into the hero of its page, also from the related sports. Browsers without view transitions simply open the page.
 
 ## I18N
 
@@ -41,6 +42,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 - **GALLERY-1** Handstand photos can be filtered by region and country, and the map highlights the selection.
 - **GALLERY-2** A photo opens in a viewer that works by keyboard (arrows, Escape) and returns focus when closed.
 - **GALLERY-3** Photos whose place is known are captioned with it, e.g. "Machu Picchu, Peru, 2023", and one of each such place opens the gallery.
+- **GALLERY-4** The world map carries the photos as round pictures with a count. Choosing one flies closer until the places stand apart; a single place opens its photos in the viewer. The filters move the map too, and one button leads back to the whole map.
 
 ## SYNERGY
 
@@ -49,6 +51,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 ## CONTACT
 
 - **CONTACT-1** The contact form has labelled fields, is recognised by Netlify Forms, and confirms success or reports failure without losing the text.
+- **CONTACT-2** While no WhatsApp number is set in `src/data/site.ts`, the WhatsApp buttons lead to the contact form, filled in to ask for a chat, and no number appears anywhere.
 
 ## SEO
 

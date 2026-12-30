@@ -40,6 +40,7 @@ function enable(root: HTMLElement) {
   const reset = () => {
     for (const p of Object.values(pages)) { p.classList.remove("moving"); p.style.translate = ""; for (const a of p.getAnimations()) a.cancel(); }
     root.hidden = true;
+    document.documentElement.classList.remove("leaving");
     page = start = undefined;
     moved = 0;
     leaving = false;
@@ -53,8 +54,9 @@ function enable(root: HTMLElement) {
     start = undefined;
     // Not a CSS transition: this follows the finger, so it also runs for visitors who prefer less motion.
     await target.animate({ translate: [`${from}px`, `${to}px`] }, { duration: 120 + 130 * (Math.abs(to - from) / innerWidth), easing: "ease-out", fill: "forwards" }).finished.catch(() => {});
-    if (go) location.assign(target.href);
-    else reset();
+    if (!go) return reset();
+    document.documentElement.classList.add("leaving");
+    location.assign(target.href);
   };
 
   document.addEventListener("touchstart", (event) => {

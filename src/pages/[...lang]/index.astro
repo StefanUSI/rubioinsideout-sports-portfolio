@@ -39,7 +39,7 @@ const clips = [
     <div class="flex w-max gap-6 pr-6">
       {[0, 1].map(() => disciplines.map((d) => (
         <a href={d.url} tabindex="-1" class="block h-32 w-48 shrink-0 overflow-hidden border border-white/10 transition-[filter] duration-500 [@media(hover:hover)]:grayscale hover:grayscale-0">
-          <Picture src={d.photo} alt="" formats={["avif"]} fallbackFormat="webp" width={384} height={256} fit="cover" quality={45} class="h-full w-full object-cover" />
+          <Picture src={d.photo} alt="" formats={["avif"]} fallbackFormat="webp" width={384} height={256} fit="cover" quality={45} data-grow class="h-full w-full object-cover" />
         </a>
       )))}
     </div>
@@ -59,7 +59,7 @@ const clips = [
       {disciplines.map((d) => (
         <li class="reveal">
           <a href={d.url} class="card-brutal group flex h-full flex-col transition-[translate,box-shadow] duration-200 hover:-translate-0.5 hover:shadow-brutal-lg">
-            <span class="block aspect-square overflow-hidden bg-stone-200 sm:aspect-[5/4]">
+            <span data-grow class="block aspect-square overflow-hidden bg-stone-200 sm:aspect-[5/4]">
               <Picture src={d.photo} alt="" formats={["avif"]} fallbackFormat="webp" width={720} height={576} fit="cover" widths={[320, 480, 720]} sizes="(min-width: 1024px) 18rem, (min-width: 640px) 46vw, 36vw" quality={50} class="colorize h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" />
             </span>
             <span class="flex flex-1 flex-col justify-center gap-2 p-3 text-center sm:justify-start sm:p-5">
@@ -100,6 +100,9 @@ const clips = [
   <Contact {locale} />
 </Layout>
 
+<script>
+  import "../../scripts/grow";
+</script>
 <style>
   /* With a mouse the film is black and white until the pointer rests on it. Touch screens cannot hover, so they get plain colour. */
   @media (hover: hover) {

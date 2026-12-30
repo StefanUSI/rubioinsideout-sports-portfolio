@@ -9,6 +9,11 @@ export const site = {
     instagram: "https://www.instagram.com/rubioinsideout/",
     instagramHandstands: "https://www.instagram.com/rubioupsidedown/",
   },
+  /**
+   * WhatsApp number with country code, digits only, e.g. "41791234567". While it is empty, the button
+   * asks for the visitor's number through the contact form instead, so nobody can spam this one.
+   */
+  whatsapp: "",
   /** Split so the address never appears whole in the HTML (see LegalPage). */
   email: { user: "carlenstefan", domain: "hotmail.com" },
 } as const;

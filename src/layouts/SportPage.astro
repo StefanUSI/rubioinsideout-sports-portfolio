@@ -9,6 +9,7 @@ import SwipeSports from "../components/SwipeSports.astro";
 import SkillBars from "../components/SkillBars.astro";
 import VideoCard from "../components/VideoCard.astro";
 import Waves from "../components/Waves.astro";
+import WhatsApp from "../components/WhatsApp.astro";
 import WorldMap from "../components/WorldMap.astro";
 import { services } from "../data/services";
 import { serviceData } from "../utils/structured-data";
@@ -96,7 +97,7 @@ const offer = services.find((s) => s.id === data.service);
         <p class="label mb-3">{t.offer}</p>
         <h2 class="font-display text-3xl uppercase">{offer.title[locale]}</h2>
         <p class="mt-3 mb-7 leading-relaxed">{offer.text[locale]}</p>
-        <a href={href(locale, "/#contact")} class="btn">{ask}</a>
+        <div class="flex flex-wrap gap-3"><a href={href(locale, "/#contact")} class="btn">{ask}</a><WhatsApp {locale} /></div>
       </aside>
     )}
   </section>

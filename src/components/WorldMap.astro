@@ -1,29 +1,11 @@
 ---
-/**
- * World map tinted with `--land`. The full map is one cached file used as a
- * mask; only countries that need to react are inlined as real paths.
- */
+/** World map tinted with `--land`: one cached file used as a mask. Pins go into the slot. */
 import mapUrl from "../assets/worldmap.svg?url";
-import mapSource from "../assets/worldmap.svg?raw";
-interface Props { countries?: string[]; class?: string }
-const { countries = [], class: className } = Astro.props;
-
-const paths = countries.map((code) => {
-  const tag = mapSource.match(new RegExp(`<path id="${code}"[^>]*>`))?.[0];
-  const d = tag?.match(/ d="([^"]+)"/)?.[1];
-  if (!d) throw new Error(`Country ${code} is not on the world map`);
-  return { code, d };
-});
+interface Props { class?: string }
+const { class: className } = Astro.props;
 ---
-<div class:list={["map", className]} style={`--map:url(${mapUrl})`} aria-hidden="true">
-  {paths.length > 0 && <svg viewBox="-2.4 236.6 964.8 502.8">{paths.map(({ code, d }) => <path d={d} data-country={code} />)}</svg>}
-  <slot />
-</div>
+<div class:list={["map", className]} style={`--map:url(${mapUrl})`} aria-hidden="true"><slot /></div>
 <style>
   .map { position: relative; aspect-ratio: 964.8 / 502.8; }
   .map::before { content: ""; position: absolute; inset: 0; background: var(--land, #334155); mask: var(--map) center / 100% 100% no-repeat; }
-  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  path { fill: var(--accent); stroke: var(--bg); stroke-width: 0.4; cursor: pointer; transition: fill 0.2s; }
-  path:hover { fill: #fff; }
-  path[data-off] { fill: transparent; stroke: none; }
 </style>
