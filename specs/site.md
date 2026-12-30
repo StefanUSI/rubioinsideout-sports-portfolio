@@ -33,6 +33,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 - **MEDIA-5** Published images carry no EXIF data such as GPS coordinates.
 - **MEDIA-7** Where a phone refuses autoplay, the first touch starts the video, and everything else keeps moving meanwhile. Taps never interrupt a clip that is still loading.
 - **MEDIA-8** Every sport with footage, and handstands, plays it in the hero for as long as the page is open. The title stands below the picture on phones and at its lower edge on desktops, never across the athlete.
+- **MEDIA-9** Holding a finger or the mouse button on a hero freezes its video and effects at that moment; letting go continues them. Only a short tap or click changes the clip.
 - **MEDIA-6** With a mouse the home hero is black and white and turns to colour on hover. On touch screens nothing is greyed out: videos, photos and thumbnails show in plain colour.
 
 ## GALLERY
@@ -58,9 +59,9 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 ## LAYOUT
 
 - **LAYOUT-1** On phones, sports appear two per row, and filters and videos are rows to swipe through.
-- **LAYOUT-3** On phones the home headline looks as on desktops, four lines with outlined words, but small and in the upper left corner. Each line of the quote fits on one line.
-- **LAYOUT-4** On wide, low screens hero clips are not blown up: upright clips stand at the right, at least 60 % of their height visible, and melt into the page colour on the left. Nothing is blurred.
-- **LAYOUT-5** On sport pages the place name is small, with the country on its own line.
+- **LAYOUT-3** On phones the home headline looks as on desktops, four lines with outlined words, but small and in the upper left corner. Each line of the quote fits on one line, and so does the copyright notice, in both languages.
+- **LAYOUT-4** On desktops hero clips always fill the whole width, sharp and without borders. The wider the screen, the closer the clip gets; what is cut off comes mostly from below, so that heads stay in the picture.
+- **LAYOUT-5** On sport pages the place name is small and left-aligned, with the country on its own line.
 - **LAYOUT-2** On large monitors the layout scales up instead of staying a narrow column.
 
 ## A11Y
