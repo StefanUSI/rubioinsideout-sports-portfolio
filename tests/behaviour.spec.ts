@@ -31,6 +31,26 @@ test("[CONTENT-5] cards name the disciplines a sport covers", async ({ page }) =
   await expect(page.locator("#about").getByRole("link", { name: "RubioInsideOut" })).toHaveAttribute("href", "https://www.instagram.com/rubioinsideout/");
 });
 
+test("[CONTENT-6] certificates name who issued them", async ({ page }) => {
+  for (const [path, level] of [["/freediving", "AIDA Level 2"], ["/snowboarding", "SSBS Level 2"], ["/skiing", "Swiss Snowsports & SSBS"], ["/de/skiing", "Swiss Snowsports & SSBS"]] as const) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await expect(page.getByText(level, { exact: true })).toBeVisible();
+  }
+});
+
+test("[LAYOUT-5] sport pages show the place small and on two lines", async ({ page }) => {
+  await page.goto("/freediving", { waitUntil: "domcontentloaded" });
+  const label = page.locator("[data-clip-label]");
+  await expect(label).toHaveText("Nusa Penida, Indonesia", { timeout: 15_000 });
+  const { lines, size } = await label.evaluate((el) => {
+    const range = document.createRange();
+    range.selectNodeContents(el);
+    return { lines: new Set([...range.getClientRects()].filter((r) => r.width > 1).map((r) => Math.round(r.top))).size, size: parseFloat(getComputedStyle(el).fontSize) };
+  });
+  expect(lines).toBe(2);
+  expect(size).toBeLessThanOrEqual(10);
+});
+
 test("[CONTENT-4] the video library filters by sport", async ({ page }) => {
   await page.goto("/videos");
   const cards = page.locator("[data-videos] > article");
@@ -107,7 +127,7 @@ test("[MEDIA-1] right half: another clip, left half: the one before, and on when
   await tapHero(page, 0.25);
   await expect.poll(() => playing(page)).toBe(first);
   await shown();
-  await expect(page.locator("[data-clip-label]")).toHaveText(/\w+, \w+|^$/);
+  await expect(page.locator("[data-clip-label]")).toHaveText(/\w+,\s\w+|^$/);
   await video(page).evaluate((v: HTMLVideoElement) => { v.currentTime = v.duration - 0.05; });
   await expect.poll(() => playing(page)).not.toBe(first);
   // Replaced clips are cleaned up instead of piling up.

@@ -8,7 +8,7 @@ import type { Sport } from "../utils/sports";
 interface Props { kind: Exclude<Sport["data"]["effect"], "none"> }
 const { kind } = Astro.props;
 
-const count = { snow: 24, rain: 26, bubbles: 22, haze: 4, ripple: 2, orbit: 9, grid: 0 }[kind];
+const count = { snow: 24, rain: 26, bubbles: 22, haze: 4, ripple: 2, orbit: 9 }[kind];
 let seed = 7;
 const random = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
 const particles = Array.from({ length: count }, () => `--x:${(random() * 100).toFixed(1)};--s:${random().toFixed(2)};--d:${(random() * -20).toFixed(1)}s`);
@@ -35,6 +35,4 @@ const particles = Array.from({ length: count }, () => `--x:${(random() * 100).to
   .orbit i { top: 50%; left: 50%; width: calc(5px + var(--s) * 6px); aspect-ratio: 1; margin: -4px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); animation-name: orbit; animation-duration: 14s; }
   .orbit i:nth-child(even) { background: #6aa8ff; box-shadow: 0 0 14px #6aa8ff; animation-direction: reverse; }
   @keyframes orbit { from { transform: rotate(0) translateX(calc(8rem + var(--x) * 0.16rem)); } to { transform: rotate(1turn) translateX(calc(8rem + var(--x) * 0.16rem)); } }
-
-  .grid { background: linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px, linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px) 0 0 / 40px 40px; }
 </style>

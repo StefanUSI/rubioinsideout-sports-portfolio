@@ -1,7 +1,7 @@
 order: 10
 wordmark: [Cali, sthenics]
 theme: { bg: "#0a0a0a", accent: "#FB8500", tone: dark }
-effect: grid
+effect: none
 photo: ../../assets/sports/calisthenics/card.jpg
 hero: ../../assets/sports/calisthenics/card.jpg
 focus: "71% 50%"

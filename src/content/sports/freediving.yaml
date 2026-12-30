@@ -22,7 +22,7 @@ en:
     - "Strength doesn't help much. The calmer you are, the less oxygen you use. So a lot of the training is about relaxing, equalising in time and knowing when to turn around."
     - "What I like most is the quiet. For the length of a dive there is nothing else to deal with."
   gear: "A low-volume mask needs less air to equalise, and long fins move you with little effort. You also need a snorkel, a wetsuit that doesn't press on your chest, a rubber weight belt and a dive computer. On the line you wear a lanyard. The most important rule needs no gear at all: never dive alone."
-  certificate: { level: "Level 2", role: "Freediver", text: "Certified for dives beyond 20 metres, with training in rescue, equalisation and breath-hold physiology." }
+  certificate: { level: "AIDA Level 2", role: "Freediver", text: "The course covers dives down to 20 metres, rescue, equalisation and what happens in the body when you hold your breath." }
 
 de:
   name: Freitauchen
@@ -38,4 +38,4 @@ de:
     - "Kraft hilft wenig. Je ruhiger man ist, desto weniger Sauerstoff braucht man. Im Training geht es deshalb viel ums Entspannen, um den rechtzeitigen Druckausgleich und darum zu wissen, wann man umkehrt."
     - "Am besten gefällt mir die Stille. Solange der Tauchgang dauert, gibt es sonst nichts zu tun."
   gear: "Eine Maske mit wenig Volumen braucht weniger Luft für den Druckausgleich, lange Flossen bringen dich mit wenig Aufwand voran. Dazu kommen Schnorchel, ein Neoprenanzug, der nicht auf die Brust drückt, ein Bleigurt aus Gummi und ein Tauchcomputer. Am Seil trägst du eine Sicherungsleine. Die wichtigste Regel braucht keine Ausrüstung: nie allein tauchen."
-  certificate: { level: "Level 2", role: "Freitaucher", text: "Zertifiziert für Tauchgänge über 20 Meter, mit Ausbildung in Rettung, Druckausgleich und Physiologie des Atemanhaltens." }
+  certificate: { level: "AIDA Level 2", role: "Freitaucher", text: "Zum Kurs gehören Tauchgänge bis 20 Meter, Rettung, Druckausgleich und was im Körper passiert, wenn man den Atem anhält." }
