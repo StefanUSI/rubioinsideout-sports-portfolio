@@ -17,5 +17,7 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 }, launchOptions } },
     // The built files do not depend on the device, so site.spec.ts runs once.
     { name: "phone", testIgnore: /site\.spec/, use: { ...devices["Pixel 7"], launchOptions } },
+    // Safari's engine is not available in every sandbox, so the iPhone runs in CI. It cannot report transfer sizes.
+    ...(process.env.CI ? [{ name: "iphone", testIgnore: /site\.spec/, grepInvert: /PERF/, use: devices["iPhone 15"] }] : []),
   ],
 });

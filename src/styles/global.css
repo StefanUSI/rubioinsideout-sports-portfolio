@@ -121,7 +121,8 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
-  [data-motion-toggle] { display: none !important; }
+  /* Nothing moves by itself then, so the switch only remains where it can start a video. */
+  section:not(:has(hero-clip)) [data-motion-toggle] { display: none !important; }
 }
 
 /* The pause control (see MotionToggle) stops every looping animation at once. */
