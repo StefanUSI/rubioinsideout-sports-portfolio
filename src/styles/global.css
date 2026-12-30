@@ -128,11 +128,16 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
-  /* Many phones report this preference merely to save battery. The slow photo banner is gentle enough to keep. */
-  .marquee > div { animation: marquee 140s linear infinite !important; }
-  /* No decorative effects then, so the switch only remains where there is a video. */
-  section:not(:has(hero-clip)) [data-motion-toggle] { display: none !important; }
+  *:not(.loops *), ::before, ::after { animation: none !important; transition-duration: 0.01ms !important; }
+  /*
+   * Many phones report this preference merely to save battery, so snow, bubbles and waves stay there.
+   * Computers report it because somebody chose it: only the slow photo banner is gentle enough to keep.
+   */
+  @media (hover: hover) {
+    .loops:not(.marquee) * { animation: none !important; }
+    /* Without effects the switch only remains where there is a video. */
+    section:not(:has(hero-clip)) [data-motion-toggle] { display: none !important; }
+  }
 }
 
 @keyframes marquee { to { transform: translateX(-50%); } }

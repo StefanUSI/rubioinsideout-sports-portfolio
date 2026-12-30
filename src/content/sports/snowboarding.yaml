@@ -10,7 +10,7 @@ related: [skiing, surfskating, pumpfoiling]
 en:
   name: Snowboarding
   title: "Snowboarding and Carving in the Alps | Stefan Carlen"
-  description: "Snowboard carving in the Swiss Alps with Stefan Carlen: steep slopes, powder and freestyle terrain, with videos and tips on choosing a board."
+  description: "Snowboard carving in the Swiss Alps with Stefan Carlen, certified SSBS Level 2: steep slopes, powder and freestyle, with videos and tips on boards."
   card:
     text: "Laying down carves, riding powder and playing in freestyle terrain."
   photoAlt: "Snowboarder in black leaning into a carve, snow spraying towards the camera"
@@ -20,12 +20,12 @@ en:
     - "I started snowboarding in 2020, a year after skiing. What got me hooked was the carve. You lean in, the edge bites, and the board pulls you around the turn."
     - "I care more about style than about speed. The same run feels different every time, depending on the snow and on how I feel that day. That is reason enough to ride it again."
   gear: "Match the board to your weight, your boot size and the way you ride. A stiffer board holds better at speed, a softer one forgives more. Boots should sit tight at the heel without squeezing the toes. Add bindings that fit the boots, a helmet and goggles."
-  certificate: { level: "SSBS Level 2", role: "Snowboarding" }
+  certificate: { level: "SSBS Level 2", role: "Snowboard instructor certificate", text: "SSBS trains ski and snowboard instructors in Switzerland. Level 2 is about riding technique and teaching." }
 
 de:
   name: Snowboarden
   title: "Snowboarden und Carven in den Alpen | Stefan Carlen"
-  description: "Snowboard-Carving in den Schweizer Alpen mit Stefan Carlen: steile Hänge, Powder und Freestyle, mit Videos und Tipps zur Wahl des Boards."
+  description: "Snowboard-Carving in den Schweizer Alpen mit Stefan Carlen, SSBS Level 2: steile Hänge, Powder und Freestyle, mit Videos und Tipps zum Board."
   card:
     text: "Carven, Powder fahren und im Freestyle-Gelände spielen."
   photoAlt: "Snowboarder in Schwarz legt sich in einen Carve, Schnee spritzt in Richtung Kamera"
@@ -35,4 +35,4 @@ de:
     - "Mit dem Snowboarden habe ich 2020 angefangen, ein Jahr nach dem Skifahren. Gepackt hat mich das Carven. Man lehnt sich hinein, die Kante greift, und das Board zieht einen durch die Kurve."
     - "Stil ist mir wichtiger als Tempo. Dieselbe Piste fühlt sich jedes Mal anders an, je nach Schnee und je nachdem, wie ich drauf bin. Das reicht mir als Grund, sie nochmals zu fahren."
   gear: "Das Board sollte zu deinem Gewicht, deiner Schuhgrösse und deinem Fahrstil passen. Ein härteres Board hält bei Tempo besser, ein weicheres verzeiht mehr. Die Boots müssen an der Ferse fest sitzen, ohne an den Zehen zu drücken. Dazu passende Bindungen, Helm und Skibrille."
-  certificate: { level: "SSBS Level 2", role: "Snowboarden" }
+  certificate: { level: "SSBS Level 2", role: "Snowboardlehrer-Zertifikat", text: "SSBS bildet in der Schweiz Ski- und Snowboardlehrpersonen aus. In Level 2 geht es um Fahrtechnik und Unterricht." }

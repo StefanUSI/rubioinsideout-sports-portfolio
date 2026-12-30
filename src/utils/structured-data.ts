@@ -16,6 +16,9 @@ const person = {
   homeLocation: { "@type": "Country", name: "Switzerland" },
   knowsLanguage: ["de", "en"],
   knowsAbout: ["Skiing", "Snowboarding", "Highlining", "Slacklining", "Pumpfoiling", "Freediving", "Inline skating", "Ice skating", "Surfskating", "Mountaineering", "Via ferrata", "Calisthenics", "Weightlifting", "Juggling", "Handstand"],
+  hasCredential: [["Ski instructor certificate", "Swiss Snowsports"], ["Ski instructor certificate", "SSBS"], ["Snowboard instructor certificate, Level 2", "SSBS"], ["Freediver, Level 2", "AIDA International"]].map(([title, issuer]) => ({
+    "@type": "EducationalOccupationalCredential", name: title, credentialCategory: "certificate", recognizedBy: { "@type": "Organization", name: issuer },
+  })),
   sameAs: Object.values(site.social),
 };
 
