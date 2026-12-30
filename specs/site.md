@@ -7,6 +7,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 - **CONTENT-1** Every sport in `src/content/sports` has a page with its title, story, skill levels, gear related sports, a matching offer where there is one, and a link to all sports.
 - **CONTENT-2** The home page links to every discipline, including handstands.
 - **CONTENT-5** Sports that cover several disciplines name them on their card on every screen, e.g. "Juggling, Poi, Rope Jumping".
+- **CONTENT-6** Freediving, skiing and snowboarding name the certificate and who issued it.
 - **CONTENT-3** The timeline is readable at any scroll position; no entry is hidden until it reaches a certain spot.
 - **CONTENT-4** The video library lists every catalogued video and can be filtered by sport.
 
@@ -58,6 +59,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 - **LAYOUT-1** On phones, sports appear two per row, and filters and videos are rows to swipe through.
 - **LAYOUT-3** On phones the home headline looks as on desktops, four lines with outlined words, but small and in the upper left corner. Each line of the quote fits on one line.
 - **LAYOUT-4** On wide, low screens hero clips are not blown up: at least three quarters of their height stay visible, and a blurred live copy fills the sides.
+- **LAYOUT-5** On sport pages the place name is small, with the country on its own line.
 - **LAYOUT-2** On large monitors the layout scales up instead of staying a narrow column.
 
 ## A11Y

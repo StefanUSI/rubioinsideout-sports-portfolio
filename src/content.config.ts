@@ -19,7 +19,7 @@ const text = z.strictObject({
   heading: z.tuple([z.string(), z.string()]),
   story: z.array(z.string()).min(1),
   gear: z.string(),
-  certificate: z.strictObject({ level: z.string(), role: z.string(), text: z.string() }).optional(),
+  certificate: z.strictObject({ level: z.string(), role: z.string(), text: z.string().optional() }).optional(),
 });
 
 const sports = defineCollection({
@@ -30,7 +30,7 @@ const sports = defineCollection({
       /** The page title in two halves; the second one takes the accent colour. */
       wordmark: z.tuple([z.string(), z.string()]),
       theme: z.strictObject({ bg: hex, accent: hex, tone: z.enum(["dark", "light"]) }),
-      effect: z.enum(["none", "snow", "rain", "bubbles", "haze", "ripple", "orbit", "grid"]),
+      effect: z.enum(["none", "snow", "rain", "bubbles", "haze", "ripple", "orbit"]),
       photo: image(),
       /** Hero videos by name (media/clips.json). Without any, `hero` supplies a photo. */
       clips: z.array(z.string()).default([]),

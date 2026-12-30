@@ -23,7 +23,8 @@ function find<T>(from: Record<string, T>, file: string): T {
 export const getClip = (name: string): Clip => ({
   wide: [find(files, `${name}-wide.av1.mp4`), find(files, `${name}-wide.h264.mp4`)],
   tall: [find(files, `${name}-tall.av1.mp4`), find(files, `${name}-tall.h264.mp4`)],
-  label: places[name] ?? "",
+  // The line break only shows on the sport pages (see HeroMedia).
+  label: (places[name] ?? "").replace(", ", ",\n"),
 });
 
 /** The frame that stands in for a clip until it plays. */

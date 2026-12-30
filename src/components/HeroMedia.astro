@@ -73,8 +73,9 @@ const art = still && {
   /* One pixel shorter than the still, which therefore stays the largest contentful paint. */
   .hero-media .film video { height: calc(100% - 1px); opacity: 0; transition: opacity 0.6s; }
   .hero-media .film video.shown { opacity: 1; }
-  /* Where a title stands at the lower edge, the place name moves up below the navigation. */
-  .hero-media:has(.hero-fade) [data-clip-label] { top: 4.5rem; bottom: auto; }
+  /* Where a title stands at the lower edge, the place name moves up below the navigation, small and on two lines. */
+  .hero-media:has(.hero-fade) [data-clip-label] { top: 4.5rem; bottom: auto; font-size: 0.5625rem; line-height: 1.5; letter-spacing: 0.12em; text-align: right; white-space: pre-line; }
+  @media (min-width: 768px) { .hero-media:has(.hero-fade) [data-clip-label] { font-size: 0.625rem; } }
   .hero-media [data-step] { position: absolute; top: 0; bottom: 0; width: 50%; -webkit-tap-highlight-color: transparent; }
   .hero-media [data-step]:focus-visible { outline: 3px solid #fff; outline-offset: -8px; }
   /* Arrows as the mouse pointer show what a click will do. */

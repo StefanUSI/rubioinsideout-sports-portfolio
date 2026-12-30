@@ -3,7 +3,8 @@ wordmark: [Flow, arts]
 theme: { bg: "#050505", accent: "#9B5DE5", tone: dark }
 effect: orbit
 photo: ../../assets/sports/flowarts/card.jpg
-hero: ../../assets/sports/flowarts/card.jpg
+hero: ../../assets/sports/flowarts/hero.jpg
+focus: "49% 15%"
 skills: { strength: 1, endurance: 3, technique: 5, mentalGame: 4 }
 related: [highlining, iceskating, calisthenics]
 
