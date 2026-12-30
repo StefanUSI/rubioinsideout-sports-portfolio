@@ -3,9 +3,7 @@ wordmark: [Via, Ferrata]
 theme: { bg: "#756832", accent: "#F2D98E", tone: dark }
 effect: none
 photo: ../../assets/sports/viaferrata/card.jpg
-hero: ../../assets/sports/viaferrata/hero.jpg
-clip: viaferrata
-focus: "50% 70%"
+clips: [viaferrata]
 skills: { strength: 3, endurance: 3, technique: 2, mentalGame: 3 }
 related: [mountaineering, highlining, calisthenics]
 service: viaferrata

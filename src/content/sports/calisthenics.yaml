@@ -4,6 +4,7 @@ theme: { bg: "#0a0a0a", accent: "#FB8500", tone: dark }
 effect: grid
 photo: ../../assets/sports/calisthenics/card.jpg
 hero: ../../assets/sports/calisthenics/card.jpg
+focus: "71% 50%"
 skills: { strength: 5, endurance: 2, technique: 3, mentalGame: 3 }
 related: [weightlifting, flowarts, highlining]
 service: coaching

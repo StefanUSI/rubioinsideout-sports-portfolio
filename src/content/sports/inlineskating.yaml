@@ -3,7 +3,7 @@ wordmark: [Inline, Skating]
 theme: { bg: "#1c1917", accent: "#FFBE0B", tone: dark }
 effect: none
 photo: ../../assets/sports/inlineskating/card.jpg
-hero: ../../assets/sports/inlineskating/card.jpg
+clips: [inline-cusco]
 skills: { strength: 2, endurance: 5, technique: 4, mentalGame: 3 }
 cities:
   - { name: Barcelona, lat: 41.39, lon: 2.17 }

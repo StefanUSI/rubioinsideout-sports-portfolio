@@ -1,9 +1,9 @@
 import type { Clip } from "../utils/clips";
 import { isPaused, setMotion } from "./motion";
 
-const connection = (navigator as { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-/** These visitors get the still image and a play button instead of a video that starts by itself. */
-const onRequestOnly = matchMedia("(prefers-reduced-motion: reduce)").matches || !!connection?.saveData || /2g/.test(connection?.effectiveType ?? "");
+const connection = (navigator as { connection?: { effectiveType?: string } }).connection;
+/** These visitors see the still frame until they tap the hero. */
+const onRequestOnly = matchMedia("(prefers-reduced-motion: reduce)").matches || /2g/.test(connection?.effectiveType ?? "");
 const variant = matchMedia("(min-width: 768px)").matches ? "wide" : "tall";
 
 const AV1 = 'video/mp4; codecs="av01.0.05M.08"';
@@ -31,6 +31,7 @@ function shuffle<T>(items: T[]): T[] {
 class HeroClip extends HTMLElement {
   #clips: Clip[] = [];
   #queue: Clip[] = [];
+  #history: Clip[] = [];
   #current: Clip | undefined;
   #video: HTMLVideoElement | undefined;
   #loading = false;
@@ -43,35 +44,36 @@ class HeroClip extends HTMLElement {
 
     new IntersectionObserver(([entry]) => { this.#visible = entry!.isIntersecting; this.#sync(); }).observe(this);
     document.addEventListener("motionchange", () => {
-      if (isPaused() || this.#video?.isConnected) this.#sync();
-      else if (!this.#loading) this.next();
+      if (isPaused() || this.#video) this.#sync();
+      else this.#step(1);
     });
-    if ("loop" in this.dataset) {
-      this.#hero.addEventListener("click", (event) => {
-        const control = (event.target as Element).closest("a, button");
-        if (control && !control.matches("[data-next-clip]")) return;
-        if (isPaused()) setMotion(true);
-        // Impatient taps must not throw away a clip that is still loading.
-        else if (!this.#loading) this.next();
-      });
-    }
+    this.#hero.addEventListener("click", (event) => {
+      if (isPaused() && !(event.target as Element).closest("a, [data-motion-toggle]")) return setMotion(true);
+      const half = (event.target as Element).closest<HTMLElement>("[data-step]");
+      // Impatient taps must not throw away a clip that is still loading.
+      if (half && !this.#loading) this.#step(Number(half.dataset.step));
+    });
 
-    this.#colour();
     if (onRequestOnly) return setMotion(false);
-    // The still image comes first; the clip follows as soon as it is there.
+    // The still frame comes first; the clip follows as soon as it is there.
     const still = this.#hero.querySelector("img");
-    if (!still || still.complete) this.next();
-    else for (const event of ["load", "error"]) still.addEventListener(event, () => { if (!this.#video) this.next(); }, { once: true });
+    if (!still || still.complete) this.#step(1);
+    else for (const event of ["load", "error"]) still.addEventListener(event, () => { if (!this.#video) this.#step(1); }, { once: true });
   }
 
-  /** Plays the next clip; none repeats before all have been shown, nor twice in a row. */
-  next() {
-    if (!this.#queue.length) {
-      this.#queue = shuffle(this.#clips);
-      if (this.#queue.length > 1 && this.#queue[0] === this.#current) this.#queue.push(this.#queue.shift()!);
-    }
-    this.#current = this.#queue.shift();
-    if (this.#current) void this.#load(this.#current);
+  /** Forward: another clip at random. Back: the one before, as long as there is one. */
+  #step(direction: number) {
+    const before = direction < 0 ? this.#history.pop() : undefined;
+    if (!before && direction > 0 && this.#current) this.#history.push(this.#current);
+    this.#current = before ?? this.#draw();
+    void this.#load(this.#current);
+  }
+
+  /** None repeats before all have been shown, nor twice in a row. */
+  #draw(): Clip {
+    if (!this.#queue.length) this.#queue = shuffle(this.#clips);
+    if (this.#queue.length > 1 && this.#queue[0] === this.#current) this.#queue.push(this.#queue.shift()!);
+    return this.#queue.shift()!;
   }
 
   async #load(clip: Clip) {
@@ -83,6 +85,7 @@ class HeroClip extends HTMLElement {
     // As attributes, not only properties: some phones check these before they allow autoplay.
     for (const name of ["muted", "playsinline"]) video.setAttribute(name, "");
     video.muted = true;
+    video.loop = this.#clips.length === 1;
     video.preload = "auto";
 
     video.addEventListener("playing", () => {
@@ -90,17 +93,10 @@ class HeroClip extends HTMLElement {
       this.#loading = false;
       video.classList.add("shown");
       const label = this.#hero.querySelector("[data-clip-label]");
-      if (label && clip.label) label.textContent = clip.label;
-      this.#colour();
-      setTimeout(() => { while (video.previousElementSibling) video.previousElementSibling.remove(); }, 1000);
+      if (label) label.textContent = clip.label;
+      setTimeout(() => { while (video.previousElementSibling) video.previousElementSibling.remove(); }, 700);
     }, { once: true });
-    video.addEventListener("ended", () => {
-      if (video !== this.#video) return;
-      if ("loop" in this.dataset) return this.next();
-      // Played once: fade back to the still image.
-      video.classList.remove("shown");
-      setTimeout(() => video.remove(), 1000);
-    });
+    video.addEventListener("ended", () => { if (video === this.#video) this.#step(1); });
 
     const [av1, h264] = clip[variant];
     const sources = [{ src: av1, type: AV1 }, { src: h264, type: H264 }];
@@ -112,21 +108,15 @@ class HeroClip extends HTMLElement {
     this.#sync();
   }
 
-  /** On touch screens nothing can hover, so the hero starts grey and then turns to colour, clip or not. */
-  #colour() {
-    delete this.#hero.dataset.colour;
-    const video = this.#video;
-    setTimeout(() => { if (video === this.#video) this.#hero.dataset.colour = ""; }, 1200);
-  }
-
   #sync() {
     if (!this.#video?.isConnected) return;
     if (!this.#visible || isPaused()) return this.#video.pause();
     this.#video.play().catch((error: DOMException) => {
       if (error.name !== "NotAllowedError") return; // merely interrupted by the next clip
-      // Autoplay refused, e.g. by a battery saver: offer the play button and start with the first touch.
+      // Autoplay refused, e.g. by a battery saver: any first touch of the page starts it.
       setMotion(false);
-      document.addEventListener("click", (event) => { if (!(event.target as Element).closest("a, button")) setMotion(true); }, { once: true });
+      const start = new AbortController();
+      for (const type of ["pointerup", "touchend", "keydown"]) document.addEventListener(type, () => { start.abort(); setMotion(true); }, { signal: start.signal });
     });
   }
 }

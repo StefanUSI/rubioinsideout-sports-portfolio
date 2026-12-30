@@ -78,19 +78,47 @@ test("[NAV-4] old addresses redirect permanently", async ({ request }) => {
   }
 });
 
-test("[MEDIA-1] the home hero moves on when a clip ends and on click", async ({ page }) => {
+const playing = (page: Page) => video(page).evaluate((v: HTMLVideoElement) => (v.currentSrc || v.querySelector("source")!.src).match(/([\w-]+)-(?:wide|tall)/)![1]!);
+/** Taps the left (0.25) or right (0.75) half of the hero, below the headline. */
+async function tapHero(page: Page, x: number) {
+  const box = (await page.locator(".hero-media").boundingBox())!;
+  await page.mouse.click(box.x + box.width * x, box.y + box.height * 0.8);
+}
+
+test("[MEDIA-1] right half: another clip, left half: the one before, and on when a clip ends", async ({ page }) => {
   await page.goto("/");
-  await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
-  const source = () => video(page).evaluate((v: HTMLVideoElement) => v.currentSrc || v.querySelector("source")!.src);
-  const first = await source();
+  const shown = async () => { await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 }); return playing(page); };
+  const first = await shown();
+  await tapHero(page, 0.75);
+  await expect.poll(() => playing(page)).not.toBe(first);
+  const second = await shown();
+  await tapHero(page, 0.75);
+  await expect.poll(() => playing(page)).not.toBe(second);
+  await shown();
+  await tapHero(page, 0.25);
+  await expect.poll(() => playing(page)).toBe(second);
+  await shown();
+  await tapHero(page, 0.25);
+  await expect.poll(() => playing(page)).toBe(first);
+  await shown();
+  await expect(page.locator("[data-clip-label]")).toHaveText(/\w+, \w+|^$/);
   await video(page).evaluate((v: HTMLVideoElement) => { v.currentTime = v.duration - 0.05; });
-  await expect.poll(source).not.toBe(first);
-  const second = await source();
-  await page.getByRole("button", { name: "Next clip" }).click();
-  await expect.poll(source).not.toBe(second);
-  await expect(page.locator("[data-clip-label]")).toHaveText(/\w+, \w+/);
+  await expect.poll(() => playing(page)).not.toBe(first);
   // Replaced clips are cleaned up instead of piling up.
   await expect(page.locator("hero-clip video")).toHaveCount(1, { timeout: 15_000 });
+  // The two halves are real buttons without anything to see.
+  for (const name of ["Another video", "Previous video"]) await expect(page.getByRole("button", { name })).toHaveText("");
+});
+
+test("[MEDIA-8] sports with footage play it, below or beside the title", async ({ page }) => {
+  test.setTimeout(90_000);
+  for (const path of ["/iceskating", "/weightlifting", "/freediving", "/pumpfoiling", "/inlineskating", "/handstands", "/skiing"]) {
+    await page.goto(path, { waitUntil: "domcontentloaded" });
+    await expect(video(page), path).toHaveClass(/shown/, { timeout: 15_000 });
+    expect(await video(page).evaluate((v: HTMLVideoElement) => !v.paused && (v.loop || v.closest("section")!.querySelectorAll("[data-step]").length === 2)), path).toBe(true);
+    const [media, title] = await Promise.all([page.locator(".hero-media").boundingBox(), page.locator("h1").boundingBox()]);
+    expect(title!.y, path).toBeGreaterThan(media!.y + media!.height * (isPhone() ? 0.8 : 0.6));
+  }
 });
 
 test("[MEDIA-1] visits start with different clips", async ({ page }) => {
@@ -101,19 +129,34 @@ test("[MEDIA-1] visits start with different clips", async ({ page }) => {
   expect(first.size).toBeGreaterThan(1);
 });
 
-test("[MEDIA-6] the hero turns to colour, by hover or by itself on touch screens", async ({ page }) => {
+test("[MEDIA-6] colour on hover with a mouse, plain colour on touch screens", async ({ page }) => {
   await page.goto("/");
-  const filter = () => page.locator(".hero .film").last().evaluate((el) => getComputedStyle(el).filter);
-  await page.mouse.move(700, 850);
   await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+  const filter = (selector: string) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).filter);
   if (isPhone()) {
-    expect(await filter()).toContain("grayscale");
-    await expect.poll(filter, { timeout: 8_000 }).toBe("none");
+    for (const selector of ["hero-clip", ".hero .film", ".marquee a"]) expect(await filter(selector), selector).toBe("none");
+    expect(await page.locator(".veil").evaluate((el) => getComputedStyle(el).backgroundColor)).toBe("rgba(0, 0, 0, 0)");
+    expect(await page.locator("#videos a[data-youtube] > span").first().isVisible()).toBe(false);
   } else {
-    await page.waitForTimeout(3000);
-    expect(await filter()).toBe("grayscale(1)");
-    await page.mouse.move(700, 300);
-    await expect.poll(filter).toBe("none");
+    await page.mouse.move(700, 850);
+    await expect.poll(() => filter("hero-clip")).toBe("grayscale(1)");
+    await page.mouse.move(900, 500);
+    await expect.poll(() => filter("hero-clip")).toBe("none");
+  }
+});
+
+test("[LAYOUT-3] on phones the headline leaves the video free and the quote does not wrap", async ({ page }) => {
+  test.skip(!isPhone(), "phones only");
+  for (const width of [320, 360, 390, 430]) {
+    await page.setViewportSize({ width, height: 780 });
+    await page.goto("/", { waitUntil: "domcontentloaded" });
+    await page.evaluate(() => document.fonts.ready);
+    const text = (selector: string) => page.locator(selector).evaluate((el) => { const range = document.createRange(); range.selectNodeContents(el); const box = range.getBoundingClientRect(); return { height: box.height, right: box.right, lines: Math.round(box.height / parseFloat(getComputedStyle(el).lineHeight)) }; });
+    const hero = (await page.locator(".hero").boundingBox())!;
+    expect((await text(".hero h1")).height, `${width}`).toBeLessThan(hero.height / 5);
+    const quote = await text("blockquote p");
+    expect(quote.lines, `${width}`).toBe(2);
+    expect(quote.right, `${width}`).toBeLessThanOrEqual(width);
   }
 });
 
@@ -136,42 +179,33 @@ test("[LAYOUT-2] large monitors get a larger layout", async ({ page }) => {
   expect((await page.locator("#sports").boundingBox())!.width).toBeGreaterThan(1700);
 });
 
-test("[MEDIA-2] no video loads for visitors who prefer less", async ({ browser }) => {
-  for (const setup of ["reduced motion", "save data"]) {
-    const page = await browser.newPage(setup === "reduced motion" ? { reducedMotion: "reduce" } : {});
-    if (setup === "save data") await page.addInitScript(() => Object.defineProperty(navigator, "connection", { value: { saveData: true } }));
-    const requested: string[] = [];
-    page.on("request", (r) => { if (r.url().endsWith(".mp4")) requested.push(r.url()); });
-    for (const path of ["/", "/skiing"]) { await page.goto(path); await page.waitForTimeout(500); }
-    expect(requested, setup).toEqual([]);
-    await page.close();
-  }
-});
-
-test("[MEDIA-2] a play button starts the video on request", async ({ page }) => {
+test("[MEDIA-2] with reduced motion the video waits for a tap", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  const requested: string[] = [];
+  page.on("request", (r) => { if (r.url().endsWith(".mp4")) requested.push(r.url()); });
   for (const path of ["/", "/skiing"]) {
     await page.goto(path);
-    await expect(page.locator("hero-clip video")).toHaveCount(0);
-    await page.getByRole("button", { name: "Play video and motion" }).click();
+    await page.waitForTimeout(500);
+    expect(requested, path).toEqual([]);
+    await tapHero(page, 0.6);
     await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
+    requested.length = 0;
   }
 });
 
-test("[MEDIA-7] refused autoplay leaves a play button, and one tap starts the video", async ({ page }) => {
+test("[MEDIA-7] refused autoplay: the first touch starts the video", async ({ page }) => {
   // What battery savers do: playing is allowed only after the visitor has touched the page.
   await page.addInitScript(() => {
     const play = HTMLMediaElement.prototype.play;
     let touched = false;
-    addEventListener("click", () => { touched = true; }, { capture: true });
+    addEventListener("pointerup", () => { touched = true; }, { capture: true });
     HTMLMediaElement.prototype.play = function () { return touched ? play.call(this) : Promise.reject(new DOMException("refused", "NotAllowedError")); };
   });
   for (const path of ["/", "/skiing"]) {
     await page.goto(path);
-    await expect(page.getByRole("button", { name: "Play video and motion" })).toBeVisible();
-    await page.locator("h1").click();
+    await expect(page.locator("html")).toHaveAttribute("data-motion", "paused");
+    await tapHero(page, 0.6);
     await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
-    await expect(page.getByRole("button", { name: "Pause motion" })).toBeVisible();
   }
 });
 
@@ -180,7 +214,7 @@ test("[MEDIA-7] impatient taps do not interrupt a loading clip", async ({ page }
   await page.route("**/*.mp4", async (route) => { requested.add(route.request().url().match(/([\w-]+)-(?:wide|tall)/)![1]!); await new Promise((r) => setTimeout(r, 2500)); await route.continue().catch(() => {}); });
   await page.goto("/", { waitUntil: "domcontentloaded" }); // the load event would wait for the video
   await expect(video(page)).toBeAttached();
-  await page.evaluate(() => { for (let tap = 0; tap < 4; tap++) document.querySelector("h1")!.click(); });
+  await page.evaluate(() => { for (let tap = 0; tap < 4; tap++) document.querySelector<HTMLElement>('[data-step="1"]')!.click(); });
   await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
   expect(requested.size).toBe(1);
 });
@@ -190,10 +224,14 @@ test("[MEDIA-3] one control pauses all motion", async ({ page }) => {
   await expect(video(page)).toHaveClass(/shown/, { timeout: 15_000 });
   const running = () => page.evaluate(() => document.getAnimations().filter((a) => a.playState === "running" && a.effect?.getTiming().iterations === Infinity).length);
   expect(await running()).toBeGreaterThan(0);
-  await page.getByRole("button", { name: "Pause motion" }).click();
+  // Invisible until it has focus.
+  const toggle = page.getByRole("button", { name: "Pause motion" });
+  expect((await toggle.boundingBox())!.width).toBeLessThan(2);
+  await toggle.focus();
+  await page.keyboard.press("Enter");
   await expect.poll(running).toBe(0);
   expect(await video(page).evaluate((v: HTMLVideoElement) => v.paused)).toBe(true);
-  await page.getByRole("button", { name: "Play video and motion" }).click();
+  await page.keyboard.press("Enter");
   await expect.poll(running).toBeGreaterThan(0);
 });
 

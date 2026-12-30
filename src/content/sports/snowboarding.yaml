@@ -3,8 +3,7 @@ wordmark: [Snow, boarding]
 theme: { bg: "#000000", accent: "#8A8A8A", tone: dark }
 effect: snow
 photo: ../../assets/sports/snowboarding/card.jpg
-hero: ../../assets/sports/snowboarding/card.jpg
-clip: snowboarding
+clips: [snowboarding-2, snowboarding, snowboarding-3]
 skills: { strength: 3, endurance: 5, technique: 5, mentalGame: 4 }
 related: [skiing, surfskating, pumpfoiling]
 

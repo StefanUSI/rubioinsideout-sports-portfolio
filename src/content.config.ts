@@ -32,11 +32,11 @@ const sports = defineCollection({
       theme: z.strictObject({ bg: hex, accent: hex, tone: z.enum(["dark", "light"]) }),
       effect: z.enum(["none", "snow", "rain", "bubbles", "haze", "ripple", "orbit", "grid"]),
       photo: image(),
-      hero: image(),
+      /** Hero videos by name (media/clips.json). Without any, `hero` supplies a photo. */
+      clips: z.array(z.string()).default([]),
+      hero: image().optional(),
       /** CSS object-position that keeps the athlete in view when the hero is cropped. */
       focus: z.string().default("50% 50%"),
-      /** Key in media/clips.json; omit for sports without a hero video. */
-      clip: z.string().optional(),
       waves: z.boolean().default(false),
       skills: z.strictObject({ strength: rating, endurance: rating, technique: rating, mentalGame: rating }),
       /** Sports to suggest next, by file name. */

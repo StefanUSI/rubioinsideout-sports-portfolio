@@ -10,7 +10,7 @@ const en = {
     label: "Main navigation", handstands: "Handstands & Travel", videos: "Videos", about: "About", services: "Services",
     sports: "Sports", openMenu: "Open menu", closeMenu: "Close menu", language: "Language", youtube: "YouTube channel", instagram: "Instagram profile",
   },
-  motion: { pause: "Pause motion", play: "Play video and motion", next: "Next clip" },
+  motion: { pause: "Pause motion", play: "Play video and motion", next: "Another video", previous: "Previous video" },
   home: {
     title: "Stefan Carlen | RubioInsideOut: Sports, Videos, Coaching",
     description: "Stefan Carlen, known as RubioInsideOut, is a multi-sport athlete from Switzerland: skiing, highlining, freediving, skating, handstands and coaching.",
@@ -83,7 +83,7 @@ const de: Shape<typeof en> = {
     label: "Hauptnavigation", handstands: "Handstände & Reisen", videos: "Videos", about: "Über mich", services: "Angebot",
     sports: "Sportarten", openMenu: "Menü öffnen", closeMenu: "Menü schliessen", language: "Sprache", youtube: "YouTube-Kanal", instagram: "Instagram-Profil",
   },
-  motion: { pause: "Bewegung anhalten", play: "Video und Bewegung abspielen", next: "Nächster Clip" },
+  motion: { pause: "Bewegung anhalten", play: "Video und Bewegung abspielen", next: "Anderes Video", previous: "Vorheriges Video" },
   home: {
     title: "Stefan Carlen | RubioInsideOut: Sport, Videos, Coaching",
     description: "Stefan Carlen, bekannt als RubioInsideOut, ist Multisportler aus der Schweiz: Skifahren, Highlining, Freitauchen, Skating, Handstände und Coaching.",

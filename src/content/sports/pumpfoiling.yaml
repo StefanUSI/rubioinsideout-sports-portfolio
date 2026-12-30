@@ -3,9 +3,7 @@ wordmark: [Pump, foiling]
 theme: { bg: "#313A43", accent: "#2EC4B6", tone: dark }
 effect: ripple
 photo: ../../assets/sports/pumpfoiling/card.jpg
-hero: ../../assets/sports/pumpfoiling/card.jpg
-clip: pumpfoiling
-focus: "50% 12%"
+clips: [pumpfoiling]
 waves: true
 skills: { strength: 1, endurance: 5, technique: 5, mentalGame: 3 }
 related: [surfskating, snowboarding, freediving]
@@ -17,7 +15,7 @@ en:
   description: "Pumpfoiling without wind or engine: how it works, what gear you need, videos from Lugano, and pumpfoil equipment to rent from Stefan Carlen."
   card:
     text: "Flying above the water with nothing but your legs."
-  photoAlt: "Stefan Carlen holding a pumpfoil board with its mast and wings"
+  photoAlt: "Stefan Carlen standing by a lake with his pumpfoil board and its mast"
   tagline: "flying without wind or engine"
   heading: ["Just Keep", "Pumping"]
   story:
@@ -31,7 +29,7 @@ de:
   description: "Pumpfoiling ohne Wind und Motor: so funktioniert es, das brauchst du dafür, dazu Videos aus Lugano und Pumpfoil-Ausrüstung zum Mieten."
   card:
     text: "Über das Wasser fliegen, nur mit der Kraft der Beine."
-  photoAlt: "Stefan Carlen hält ein Pumpfoil-Board mit Mast und Flügeln"
+  photoAlt: "Stefan Carlen steht mit seinem Pumpfoil-Board und dem Mast an einem See"
   tagline: "ohne Wind und Motor zu fliegen"
   heading: ["Immer weiter", "pumpen"]
   story:

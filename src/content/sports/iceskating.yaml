@@ -3,8 +3,7 @@ wordmark: [Ice, Skating]
 theme: { bg: "#56697C", accent: "#90DBF4", tone: dark }
 effect: none
 photo: ../../assets/sports/iceskating/card.jpg
-hero: ../../assets/sports/iceskating/card.jpg
-clip: iceskating
+clips: [iceskating-2, iceskating]
 skills: { strength: 2, endurance: 3, technique: 5, mentalGame: 2 }
 related: [inlineskating, skiing, flowarts]
 
@@ -14,7 +13,7 @@ en:
   description: "Freestyle ice skating with Stefan Carlen in Saas-Fee: edges, turns and stops, how it compares with inline skating, and what to look for in skates."
   card:
     text: "Edges, turns and more ways to stop than you'd think."
-  photoAlt: "Stefan Carlen jumping on ice skates on a rink in front of snowy mountains"
+  photoAlt: "Stefan Carlen turning on ice skates on a rink in front of snowy mountains"
   tagline: "trusting a thin edge"
   heading: ["Many Ways to", "Stop"]
   story:
@@ -28,7 +27,7 @@ de:
   description: "Freestyle-Eislaufen mit Stefan Carlen in Saas-Fee: Kanten, Drehungen und Stopps, der Unterschied zum Inline-Skating und Tipps zu Schlittschuhen."
   card:
     text: "Kanten, Drehungen und mehr Arten zu bremsen, als man denkt."
-  photoAlt: "Stefan Carlen springt mit Schlittschuhen auf einer Eisbahn vor verschneiten Bergen"
+  photoAlt: "Stefan Carlen dreht sich auf Schlittschuhen auf einer Eisbahn vor verschneiten Bergen"
   tagline: "einer schmalen Kante zu vertrauen"
   heading: ["Viele Arten zu", "bremsen"]
   story:

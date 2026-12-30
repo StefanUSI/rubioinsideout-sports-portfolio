@@ -1,12 +1,10 @@
 ---
 import { Image, Picture } from "astro:assets";
 import portrait from "../../assets/about/portrait.jpg";
-import heroStill from "../../assets/sports/highlining/card.jpg";
 import Contact from "../../components/Contact.astro";
 import Heading from "../../components/Heading.astro";
-import HeroClip from "../../components/HeroClip.astro";
+import HeroMedia from "../../components/HeroMedia.astro";
 import Icon from "../../components/Icon.astro";
-import MotionToggle from "../../components/MotionToggle.astro";
 import Synergy from "../../components/Synergy.astro";
 import Timeline from "../../components/Timeline.astro";
 import VideoCard from "../../components/VideoCard.astro";
@@ -14,50 +12,40 @@ import { site } from "../../data/site";
 import { useUi } from "../../data/ui";
 import { videos } from "../../data/videos";
 import Layout from "../../layouts/Layout.astro";
-import { getClip } from "../../utils/clips";
 import { href, localePaths } from "../../utils/i18n";
 import { getDisciplines } from "../../utils/sports";
 
 export const getStaticPaths = localePaths;
 const { locale } = Astro.props;
-const { home: t, motion } = useUi(locale);
+const { home: t } = useUi(locale);
 const disciplines = await getDisciplines(locale);
 const byId = Object.fromEntries(disciplines.map((d) => [d.id, d]));
 const featured = videos.filter((v) => v.featured);
 
 const clips = [
-  getClip("snowboarding", "Saas-Fee, Switzerland"), getClip("iceskating", "Saas-Fee, Switzerland"), getClip("skiing", "Saas-Fee, Switzerland"),
-  getClip("freediving", "Nusa Penida, Indonesia"), getClip("pumpfoiling", "Lugano, Switzerland"), getClip("weightlifting", "Garage, Switzerland"),
-  getClip("highlining-cusco", "Cusco, Peru"), getClip("surfskating-france", "Angresse, France"), getClip("handstand-chile", "Huilo-Huilo, Chile"),
-  getClip("handstand-rio", "Rio de Janeiro, Brazil"), getClip("inline-cusco", "Cusco, Peru"),
+  "snowboarding-2", "skiing", "iceskating", "iceskating-2", "freediving", "pumpfoiling", "weightlifting", "highlining", "highlining-cusco", "surfskating", "surfskating-france",
+  "handstand-chile", "handstand-rio", "handstand-gavea", "inline-cusco", "mountaineering", "viaferrata", "snowboarding", "snowboarding-3",
 ];
 ---
 <Layout {locale} path="/" title={t.title} description={t.description} overlay>
-  <section class="hero relative isolate flex h-[min(85svh,52rem)] min-h-[30rem] cursor-pointer items-start overflow-hidden border-b-2 border-black bg-black text-white">
-    <Picture src={heroStill} alt="" formats={["avif"]} fallbackFormat="webp" widths={[480, 768, 1200]} sizes="100vw" quality={50} loading="eager" fetchpriority="high" class="film absolute inset-0 -z-20 h-full w-full object-cover object-[50%_40%]" />
-    <div class="film absolute inset-0 -z-20"><HeroClip {clips} loop /></div>
-    <div class="veil absolute inset-0 -z-10"></div>
-    <h1 class="px-4 pt-28 font-display text-[clamp(4rem,17vw,10rem)] leading-[0.95] uppercase sm:px-8 md:pt-32 md:text-[clamp(5rem,11vw,9.5rem)]" lang="en">
-      What <span class="outlined">do<br />you want<br />to</span> learn<br />next?
+  <section class="hero relative isolate h-[min(85svh,52rem)] min-h-[30rem] overflow-hidden border-b-2 border-black bg-black text-white">
+    <HeroMedia {locale} {clips}><div class="veil pointer-events-none absolute inset-0"></div></HeroMedia>
+    <h1 class="pointer-events-none relative px-4 pt-20 font-display text-[clamp(1.75rem,8.5vw,2.5rem)] leading-none uppercase [text-shadow:0_1px_10px_rgb(0_0_0/0.6)] sm:px-8 md:pt-28 md:text-[clamp(4rem,min(11vw,15.5svh),9.5rem)] md:leading-[0.95] md:[text-shadow:none]" lang="en">
+      What <span class="md:outlined">do <br class="max-md:hidden" />you want <br />to</span> learn <br class="max-md:hidden" />next?
     </h1>
-    <div class="absolute right-4 bottom-4 flex items-center gap-1">
-      <span data-clip-label class="label bg-black/60 px-2 py-1 empty:hidden"></span>
-      <MotionToggle {locale} />
-      <button type="button" data-next-clip class="needs-js icon-btn bg-black/60 hover:bg-black" aria-label={motion.next}><Icon name="next" size={18} /></button>
-    </div>
   </section>
 
   <div class="marquee loops overflow-hidden bg-black py-6" aria-hidden="true">
     <div class="flex w-max gap-6 pr-6">
       {[0, 1].map(() => disciplines.map((d) => (
-        <a href={d.url} tabindex="-1" class="block h-32 w-48 shrink-0 overflow-hidden border border-white/10 grayscale transition-[filter] duration-500 hover:grayscale-0">
+        <a href={d.url} tabindex="-1" class="block h-32 w-48 shrink-0 overflow-hidden border border-white/10 transition-[filter] duration-500 [@media(hover:hover)]:grayscale hover:grayscale-0">
           <Picture src={d.photo} alt="" formats={["avif"]} fallbackFormat="webp" width={384} height={256} fit="cover" quality={45} class="h-full w-full object-cover" />
         </a>
       )))}
     </div>
   </div>
 
-  <blockquote class="reveal mx-auto max-w-3xl px-6 py-28 text-center text-[clamp(1.25rem,3vw,1.75rem)] leading-relaxed font-medium italic" lang="en">
+  <blockquote class="reveal mx-auto max-w-3xl px-4 py-20 text-center text-[clamp(0.875rem,4.7vw,1.75rem)] leading-relaxed whitespace-nowrap md:py-28 font-medium italic" lang="en">
     <p>“There is much art in this world –<br />body control is one form of it”</p>
     <footer class="mt-2">{site.author}</footer>
   </blockquote>
@@ -113,18 +101,12 @@ const clips = [
 </Layout>
 
 <style>
-  /* The film is black and white until colour is asked for: with a mouse by resting on the
-     hero; on touch screens each clip turns to colour by itself (data-colour, see hero-clip.ts). */
-  .film { filter: grayscale(1); transition: filter 0.7s; }
-  .veil { background: rgb(0 0 0 / 0.45); transition: background-color 0.7s; }
+  /* With a mouse the film is black and white until the pointer rests on it. Touch screens cannot hover, so they get plain colour. */
   @media (hover: hover) {
-    .hero:hover .film { filter: none; }
-    .hero:hover .veil { background: rgb(0 0 0 / 0.2); }
-  }
-  @media (hover: none) {
-    .film, .veil { transition-duration: 1.6s; }
-    .hero[data-colour] .film { filter: none; }
-    .hero[data-colour] .veil { background: rgb(0 0 0 / 0.25); }
+    .hero :global(.film) { filter: grayscale(1); transition: filter 0.7s; }
+    .veil { background: rgb(0 0 0 / 0.4); transition: background-color 0.7s; }
+    .hero:hover :global(.film) { filter: none; }
+    .hero:hover .veil { background: rgb(0 0 0 / 0.12); }
   }
 
   .marquee > div { animation: marquee 140s linear infinite; }

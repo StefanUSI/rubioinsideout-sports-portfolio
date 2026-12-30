@@ -3,8 +3,7 @@ wordmark: [Free, diving]
 theme: { bg: "#001830", accent: "#0077B6", tone: dark }
 effect: bubbles
 photo: ../../assets/sports/freediving/card.jpg
-hero: ../../assets/sports/freediving/card.jpg
-clip: freediving
+clips: [freediving]
 waves: true
 skills: { strength: 1, endurance: 5, technique: 5, mentalGame: 5 }
 related: [highlining, pumpfoiling, mountaineering]
