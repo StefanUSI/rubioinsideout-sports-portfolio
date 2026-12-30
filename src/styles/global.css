@@ -111,7 +111,14 @@
 .hero-title { pointer-events: none; }
 .hero-title h1, .hero-title p, .swipe-page .hero-title > span { filter: drop-shadow(0 0 0.75rem var(--bg)); }
 .hero-title a { pointer-events: auto; }
-@media (min-width: 768px) { .hero-fade { height: 48%; background: linear-gradient(to top, var(--bg) 8%, color-mix(in srgb, var(--bg) 70%, transparent) 40%, transparent); } }
+/*
+ * On computers the hero is taller than the screen, so that less of the video is cut off. The title sticks to
+ * the lower edge of the screen until the hero ends, and brings the fade it stands on along.
+ */
+@media (min-width: 768px) {
+  .hero-fade { display: none; }
+  .hero-title::before { content: ""; position: absolute; z-index: -1; inset: -11rem auto 0 50%; width: 100vw; translate: -50%; background: linear-gradient(to top, var(--bg) 6%, color-mix(in srgb, var(--bg) 70%, transparent) 38%, transparent); }
+}
 
 /* Fade content in as it scrolls into view: pure CSS, skipped where unsupported. */
 @media (prefers-reduced-motion: no-preference) {

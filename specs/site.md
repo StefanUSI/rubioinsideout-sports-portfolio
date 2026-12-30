@@ -8,6 +8,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 - **CONTENT-2** The home page links to every discipline, including handstands.
 - **CONTENT-5** Sports that cover several disciplines name them on their card on every screen, e.g. "Juggling, Poi, Rope Jumping".
 - **CONTENT-6** Freediving, skiing and snowboarding name the certificate and who issued it.
+- **CONTENT-7** The home page says where to find Stefan: Saas-Fee in winter, Lugano in summer, Baden and Zurich in between, or travelling with his inline skates. The place that fits the current month is marked.
 - **CONTENT-3** The timeline is readable at any scroll position; no entry is hidden until it reaches a certain spot.
 - **CONTENT-4** The video library lists every catalogued video and can be filtered by sport.
 
@@ -35,6 +36,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 - **MEDIA-7** Where a phone refuses autoplay, the first touch starts the video, and everything else keeps moving meanwhile. Taps never interrupt a clip that is still loading.
 - **MEDIA-8** Every sport with footage, and handstands, plays it in the hero for as long as the page is open. The title stands below the picture on phones and at its lower edge on desktops, never across the athlete.
 - **MEDIA-9** Holding a finger or the mouse button on a hero freezes its video and effects at that moment; letting go continues them. Only a short tap or click changes the clip.
+- **MEDIA-10** The photo banner on the home page can be dragged and flicked in both directions with the mouse or a finger. Dragging does not open a sport; a plain click does.
 - **MEDIA-6** With a mouse the home hero is black and white and turns to colour on hover. On touch screens nothing is greyed out: videos, photos and thumbnails show in plain colour.
 
 ## GALLERY
@@ -63,7 +65,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 
 - **LAYOUT-1** On phones, sports appear two per row, and filters and videos are rows to swipe through.
 - **LAYOUT-3** On phones the home headline looks as on desktops, four lines with outlined words, but small and in the upper left corner. Each line of the quote fits on one line, and so does the copyright notice, in both languages.
-- **LAYOUT-4** On desktops hero clips always fill the whole width, sharp and without borders. The wider the screen, the closer the clip gets; what is cut off comes mostly from below, so that heads stay in the picture.
+- **LAYOUT-4** On desktops hero clips fill the whole width, sharp and without borders. The heroes of the sports are taller than the screen, so that at least three quarters of a clip stay visible even on wide, low screens; the title keeps to the lower edge of the screen until the hero ends.
 - **LAYOUT-5** On sport pages the place name is small and left-aligned, with the country on its own line.
 - **LAYOUT-2** On large monitors the layout scales up instead of staying a narrow column.
 

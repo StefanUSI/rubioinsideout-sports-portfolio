@@ -1,0 +1,54 @@
+---
+/** "Where to find me": the places of the year, with the likely one for the current month marked (scripts/whereabouts.ts). */
+import { Picture } from "astro:assets";
+import { useUi } from "../data/ui";
+import { pins, switzerland, whereabouts } from "../data/whereabouts";
+import { href, type Locale } from "../utils/i18n";
+import type { Discipline } from "../utils/sports";
+import Heading from "./Heading.astro";
+interface Props { locale: Locale; disciplines: Discipline[] }
+const { locale, disciplines } = Astro.props;
+const { whereabouts: t } = useUi(locale);
+const link = (id: string) => (id === "contact" ? { url: href(locale, "/#contact"), name: t.contact } : disciplines.find((d) => d.id === id)!);
+---
+<section id="where" class="section container-page">
+  <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <Heading parts={t.heading} />
+    <p class="label max-w-xs leading-relaxed">{t.text}</p>
+  </div>
+  <ul class="grid gap-5 sm:gap-8 md:grid-cols-2">
+    {whereabouts.map(({ id, when, place, text, months, photo, links }) => (
+      <li data-where={id} data-months={months.join(" ")} class:list={["where reveal group relative isolate flex flex-col justify-end overflow-hidden border-2 border-black bg-black text-white shadow-brutal", id === "winter" || id === "summer" ? "min-h-[28rem] md:min-h-[40rem]" : "min-h-[26rem] md:min-h-[30rem]"]}>
+        {photo
+          ? <Picture src={photo.src} alt="" formats={["avif"]} fallbackFormat="webp" widths={[480, 768, 1080, 1600]} sizes="(min-width: 768px) 40rem, 92vw" quality={50} class="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105" style={`object-position:${photo.focus}`} />
+          : (
+            <div class="flex flex-1 items-center justify-center px-8 pt-20 sm:px-14" aria-hidden="true">
+              <div class="relative w-full max-w-sm" style={`aspect-ratio:${switzerland.width}/${switzerland.height}`}>
+                <svg viewBox={`-2 -2 ${switzerland.width + 4} ${switzerland.height + 4}`} class="h-full w-full overflow-visible"><path d={switzerland.d} fill="#ffffff14" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke" /></svg>
+                {pins.map((p) => <span data-pin={p.id} class:list={["pin", "left" in p && "pin-left"]} style={`left:${((p.x / switzerland.width) * 100).toFixed(1)}%;top:${((p.y / switzerland.height) * 100).toFixed(1)}%`}>{p.name[locale]}</span>)}
+              </div>
+            </div>
+          )}
+        {photo && <div class="absolute inset-0 -z-10 bg-linear-to-t from-black/95 via-black/25 via-45% to-transparent"></div>}
+        <p class="absolute top-4 left-4 flex flex-wrap gap-2">
+          <span class="label bg-white px-2.5 py-1.5 font-bold text-black">{when[locale]}</span>
+          <span data-now hidden class="label bg-[#c8f04a] px-2.5 py-1.5 font-bold text-black">{t.now}</span>
+        </p>
+        <div class="p-5 sm:p-7">
+          <h3 class="font-display text-heading leading-none uppercase">{place[locale]}</h3>
+          <p class="mt-3 max-w-[19rem] leading-relaxed text-pretty">{text[locale]}</p>
+          <p class="mt-3 flex flex-wrap gap-x-5">{links.map(link).map(({ url, name }) => <a href={url} class="inline-flex min-h-11 items-center font-bold underline decoration-2 underline-offset-4 hover:no-underline">{name}</a>)}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>
+<script>
+  import "../scripts/whereabouts";
+</script>
+<style>
+  .pin { position: absolute; display: flex; align-items: center; gap: 0.375rem; translate: -0.3125rem -50%; font: 700 0.75rem/1 var(--font-sans); white-space: nowrap; color: #fff; }
+  .pin-left { flex-direction: row-reverse; translate: calc(-100% + 0.3125rem) -50%; }
+  .pin::before { content: ""; width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #fff; }
+  .pin[data-here]::before { background: #c8f04a; box-shadow: 0 0 0 0.3125rem rgb(200 240 74 / 0.3); }
+</style>
