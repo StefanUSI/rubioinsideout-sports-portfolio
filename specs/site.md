@@ -17,6 +17,7 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 - **NAV-2** On phones the navigation opens as a menu, works without JavaScript and closes with Escape.
 - **NAV-3** An unknown address answers with status 404 and a helpful page, not with the home page.
 - **NAV-4** Addresses of the previous site keep working through permanent redirects.
+- **NAV-5** On touch screens, swiping left on a sport leads to the next one, swiping right to the one before, in the order of the home page and in a circle. Rows that scroll sideways, vertical scrolling, pinching and the edge of the screen (the phone's own back gesture) are left alone. The menu offers the same pages without a gesture.
 
 ## I18N
 

@@ -1,0 +1,58 @@
+---
+/**
+ * On touch screens a sideways swipe leads from one sport to the next, as in a photo gallery. What
+ * slides in is a copy of the next page's hero, so the page itself appears without a visible change.
+ */
+import { useUi } from "../data/ui";
+import { getStill } from "../utils/clips";
+import { heroSources } from "../utils/hero-art";
+import { href, type Locale } from "../utils/i18n";
+import { getSports } from "../utils/sports";
+
+interface Props { locale: Locale; id: string }
+const { locale, id } = Astro.props;
+const { handstands, sport: { artOf } } = useUi(locale);
+
+/** The same order as on the home page; after the last sport comes the first. */
+const pages = [
+  { id: "handstands", dark: true, bg: "#0f172a", accent: "#70e000", wordmark: ["Hand", "stands"], tagline: handstands.tagline, still: getStill("handstand-chile").tall, focus: "50% 50%", size: "text-[clamp(3.25rem,17vw,6rem)]" },
+  ...(await getSports()).map(({ id, data }) => ({
+    id, dark: data.theme.tone === "dark", bg: data.theme.bg, wordmark: data.wordmark, tagline: `${artOf} ${data[locale].tagline}`,
+    accent: data.theme.tone === "dark" ? `color-mix(in srgb,${data.theme.accent} 72%,white)` : "",
+    still: data.clips[0] ? getStill(data.clips[0]).tall : (data.hero ?? data.photo), focus: data.focus, size: "text-[clamp(3rem,14vw,6rem)]",
+  })),
+];
+const here = pages.findIndex((page) => page.id === id);
+const neighbours = await Promise.all(
+  (["prev", "next"] as const).map(async (side) => {
+    const page = pages[(here + (side === "next" ? 1 : -1) + pages.length) % pages.length]!;
+    // Photos are wider than clips, so on a phone they need more pixels for the same height.
+    return { side, page, srcset: await heroSources(page.still, page.still.width > page.still.height ? [960, 1280] : [480, 720]) };
+  }),
+);
+---
+<div class="swipe" data-swipe-sports aria-hidden="true" hidden>
+  {neighbours.map(({ side, page, srcset }) => (
+    <a href={href(locale, `/${page.id}`)} tabindex="-1" data-side={side} class="swipe-page" style={`--bg:${page.bg};--fg:${page.dark ? "#fff" : "#000"}`}>
+      <span class="relative block aspect-[4/5] max-h-[78svh] w-full">
+        <img alt="" data-srcset={srcset} sizes="100vw" class="absolute inset-0 h-full w-full object-cover" style={`object-position:${page.focus}`} />
+        <span class="hero-fade"></span>
+      </span>
+      <span class="hero-title container-page relative -mt-14 block pb-4">
+        <span class:list={["block font-display leading-[0.95] whitespace-nowrap uppercase", page.size]}>{page.wordmark[0]}<span class={page.dark ? undefined : "outlined"} style={page.dark ? `color:${page.accent}` : undefined}>{page.wordmark[1]}</span></span>
+        <span class="mt-3 block max-w-md font-mono text-sm font-bold tracking-[0.12em] text-balance uppercase italic">{page.tagline}</span>
+      </span>
+    </a>
+  ))}
+</div>
+<script>
+  import "../scripts/swipe";
+</script>
+<style>
+  .swipe { position: fixed; inset: 0; z-index: 70; overflow: hidden; pointer-events: none; }
+  .swipe[hidden] { display: none; }
+  .swipe-page { position: absolute; inset: 0; display: none; background: var(--bg); color: var(--fg); box-shadow: 0 0 2rem rgb(0 0 0 / 0.5); will-change: translate; }
+  .swipe-page:global(.moving) { display: block; }
+  /* Fingers only scroll up and down here, so a slanted swipe does not shake the page. Rows to swipe through still do. */
+  @media (hover: none) { :global(main) { touch-action: pan-y pinch-zoom; } }
+</style>

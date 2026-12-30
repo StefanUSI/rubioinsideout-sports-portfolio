@@ -189,6 +189,45 @@ test("[LAYOUT-3] on phones the headline leaves the video free and the quote does
   }
 });
 
+/** A finger moving across the page. Plain events, because Safari's engine has no way to make real ones in tests. */
+const swipe = (page: Page, selector: string, from: [number, number], to: [number, number]) => page.locator(selector).first().evaluate(async (el, [from, to]) => {
+  const send = (type: string, touches: object[]) => el.dispatchEvent(Object.assign(new Event(type, { bubbles: true }), { touches }));
+  send("touchstart", [{ clientX: from[0], clientY: from[1] }]);
+  for (let i = 1; i <= 8; i++) {
+    await new Promise((r) => setTimeout(r, 15));
+    send("touchmove", [{ clientX: from[0] + ((to[0] - from[0]) * i) / 8, clientY: from[1] + ((to[1] - from[1]) * i) / 8 }]);
+  }
+  send("touchend", []);
+}, [from, to] as const);
+
+test("[NAV-5] swiping leads from sport to sport", async ({ page }) => {
+  test.skip(!isPhone(), "phones only");
+  await page.goto("/de/skiing");
+  await swipe(page, ".hero-title", [330, 400], [120, 410]);
+  await expect(page).toHaveURL(/\/de\/snowboarding$/);
+  await page.waitForLoadState();
+  await swipe(page, ".story", [80, 400], [300, 390]);
+  await expect(page).toHaveURL(/\/de\/skiing$/);
+  await page.waitForLoadState();
+  await swipe(page, ".hero-title", [80, 400], [300, 400]);
+  await expect(page).toHaveURL(/\/de\/handstands$/);
+  await page.waitForLoadState();
+  await swipe(page, ".hero-title", [80, 400], [300, 400]);
+  await expect(page, "in a circle").toHaveURL(/\/de\/viaferrata$/);
+});
+
+test("[NAV-5] other gestures do not leave the page", async ({ page }) => {
+  test.skip(!isPhone(), "phones only");
+  await page.goto("/skiing");
+  await swipe(page, ".story", [200, 700], [180, 300]); // scrolling
+  await swipe(page, ".story", [8, 400], [300, 400]); // the phone's back gesture
+  await swipe(page, ".rail article", [330, 400], [100, 400]); // the row of videos
+  await swipe(page, "header", [330, 40], [100, 40]);
+  await page.waitForTimeout(600);
+  await expect(page).toHaveURL(/\/skiing$/);
+  await expect(page.locator("[data-swipe-sports]")).toBeHidden();
+});
+
 test("[LAYOUT-1] phones get a compact layout made for swiping", async ({ page }) => {
   test.skip(!isPhone(), "phones only");
   await page.goto("/");

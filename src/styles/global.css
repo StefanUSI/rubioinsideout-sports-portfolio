@@ -108,7 +108,7 @@
 .hero-fade { position: absolute; inset: auto 0 0; height: 30%; background: linear-gradient(to top, var(--bg) 6%, transparent); pointer-events: none; }
 /* A filter instead of text-shadow: the shadow of one half would darken the letters of the other. */
 .hero-title { pointer-events: none; }
-.hero-title h1, .hero-title p { filter: drop-shadow(0 0 0.75rem var(--bg)); }
+.hero-title h1, .hero-title p, .swipe-page .hero-title > span { filter: drop-shadow(0 0 0.75rem var(--bg)); }
 .hero-title a { pointer-events: auto; }
 @media (min-width: 768px) { .hero-fade { height: 48%; background: linear-gradient(to top, var(--bg) 8%, color-mix(in srgb, var(--bg) 70%, transparent) 40%, transparent); } }
 

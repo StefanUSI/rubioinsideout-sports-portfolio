@@ -3,6 +3,7 @@ import { getImage, Picture } from "astro:assets";
 import HeroMedia from "../../components/HeroMedia.astro";
 import Icon from "../../components/Icon.astro";
 import RelatedSports from "../../components/RelatedSports.astro";
+import SwipeSports from "../../components/SwipeSports.astro";
 import WorldMap from "../../components/WorldMap.astro";
 import { regions, type Region } from "../../data/places";
 import { site } from "../../data/site";
@@ -96,6 +97,7 @@ const items = await Promise.all(
     </photo-gallery>
   </div>
   <RelatedSports {locale} ids={["calisthenics", "highlining", "flowarts"]} />
+  <SwipeSports {locale} id="handstands" />
 </Layout>
 <script>
   import "../../scripts/gallery";
