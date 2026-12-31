@@ -1,5 +1,4 @@
 order: 5
-wordmark: [Free, diving]
 theme: { bg: "#001830", accent: "#0077B6", tone: dark }
 effect: bubbles
 photo: ../../assets/sports/freediving/card.jpg
@@ -10,6 +9,8 @@ related: [highlining, pumpfoiling, mountaineering]
 
 en:
   name: Freediving
+  wordmark: ["Free", "diving"]
+  topic: "Freediving at Nusa Penida, Indonesia"
   title: "Freediving to 30 Metres on One Breath | Stefan Carlen"
   description: "Certified freediver Stefan Carlen on diving to 30 metres on one breath, staying calm under water and meeting manta rays at Nusa Penida."
   card:
@@ -26,6 +27,8 @@ en:
 
 de:
   name: Freitauchen
+  wordmark: ["Frei", "tauchen"]
+  topic: "Freitauchen vor Nusa Penida, Indonesien"
   title: "Freitauchen auf 30 Meter | Stefan Carlen"
   description: "Stefan Carlen ist zertifizierter Freitaucher: mit einem Atemzug auf 30 Meter, ruhig bleiben unter Wasser und Mantarochen vor Nusa Penida."
   card:

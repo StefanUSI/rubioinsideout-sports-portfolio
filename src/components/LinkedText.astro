@@ -1,0 +1,11 @@
+---
+/** Text in which `[words](sport)` links to a page of this site (see utils/links.ts). */
+import { href, type Locale } from "../utils/i18n";
+import { external, parts } from "../utils/links";
+interface Props { locale: Locale; text: string }
+const { locale, text } = Astro.props;
+const style = "font-semibold underline decoration-2 underline-offset-4 hover:no-underline";
+---
+{parts(text).map(({ text, to }) => !to ? text : external(to)
+  ? <a href={external(to)} target="_blank" rel="noopener noreferrer" class={style}>{text}</a>
+  : <a href={href(locale, `/${to}`)} class={style}>{text}</a>)}

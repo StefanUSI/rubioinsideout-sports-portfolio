@@ -1,0 +1,7 @@
+---
+/** A page title in two colours. Two words keep a real, narrow space between them, so that search engines read both. */
+interface Props { words: readonly string[]; dark: boolean; accent: string }
+const { words: [first = "", second], dark, accent } = Astro.props;
+const two = first.endsWith(" ");
+---
+{first.trimEnd()}{two && <span class="text-[0.45em]">{" "}</span>}<span class={dark ? undefined : "outlined"} style={dark ? `color:${accent}` : undefined}>{second}</span>

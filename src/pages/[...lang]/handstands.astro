@@ -3,6 +3,7 @@ import { getImage, Picture } from "astro:assets";
 import HeroMedia from "../../components/HeroMedia.astro";
 import Icon from "../../components/Icon.astro";
 import RelatedSports from "../../components/RelatedSports.astro";
+import Wordmark from "../../components/Wordmark.astro";
 import SwipeSports from "../../components/SwipeSports.astro";
 import PhotoMap from "../../components/PhotoMap.astro";
 import { regions, type Region } from "../../data/places";
@@ -43,7 +44,7 @@ const items = await Promise.all(
     </div>
     <div class="hero-title container-page relative -mt-14 pb-4 md:sticky md:bottom-0 md:mt-0 md:flex md:items-end md:justify-between md:gap-10 md:pb-14">
       <div>
-        <h1 class="font-display text-[clamp(3.25rem,17vw,6rem)] leading-[0.95] whitespace-nowrap uppercase md:text-[clamp(5rem,9.5vw,9.5rem)]">Hand<span class="text-(--accent)">stands</span></h1>
+        <h1 class="font-display text-[clamp(3.25rem,17vw,6rem)] leading-[0.95] whitespace-nowrap uppercase md:text-[clamp(5rem,9.5vw,9.5rem)]"><Wordmark words={t.wordmark} dark accent="var(--accent)" /></h1>
         <p class="mt-3 font-mono text-sm font-bold tracking-[0.12em] uppercase italic md:text-lg md:tracking-[0.2em]">{t.tagline}</p>
       </div>
       <a href={site.social.instagramHandstands} target="_blank" rel="noopener noreferrer" class="btn btn-light mt-5 normal-case md:mb-2"><Icon name="instagram" size={18} />@rubioupsidedown</a>

@@ -26,6 +26,8 @@ Changes follow the spec: see [`specs/README.md`](specs/README.md). Rules for wor
 | What | Where |
 | --- | --- |
 | A sport: texts, colours, skills, effect | `src/content/sports/<sport>.yaml` |
+| Headings of a sport | `wordmark` (page title in two colours, per language) and `topic` (what and where, in words people search for) in its YAML file |
+| Links inside texts | `[words](sport)` in a story, the intro or the about text |
 | A new sport | Add a YAML file and `src/assets/sports/<sport>/card.jpg`. Page, navigation, home card and sitemap follow |
 | Handstand photos | Drop files into `src/assets/handstands/<year>-<place>/`. New countries go into `src/data/places.ts`, names of exact places into `src/data/spots.ts`. The map places photos by these coordinates |
 | WhatsApp | Put the number into `whatsapp` in `src/data/site.ts`; until then the buttons lead to the contact form |

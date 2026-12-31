@@ -5,6 +5,7 @@ import Contact from "../../components/Contact.astro";
 import Heading from "../../components/Heading.astro";
 import HeroMedia from "../../components/HeroMedia.astro";
 import Icon from "../../components/Icon.astro";
+import LinkedText from "../../components/LinkedText.astro";
 import Synergy from "../../components/Synergy.astro";
 import Timeline from "../../components/Timeline.astro";
 import VideoCard from "../../components/VideoCard.astro";
@@ -52,6 +53,7 @@ const clips = [
   </blockquote>
 
   <section id="sports" class="container-page pb-24">
+    <p class="mx-auto mb-20 max-w-3xl text-center text-lg leading-relaxed text-pretty md:mb-28 md:text-xl"><LinkedText {locale} text={t.intro} /></p>
     <div class="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
       <Heading parts={t.disciplines} />
       <p class="label max-w-xs leading-relaxed">{t.disciplinesText}</p>
@@ -91,7 +93,7 @@ const clips = [
       <Image src={portrait} alt={t.portraitAlt} widths={[320, 640, 960]} sizes="(min-width: 768px) 20rem, 92vw" quality={65} class="card-brutal aspect-square w-full object-cover object-[50%_70%] md:w-80 md:shrink-0" />
       <div>
         <h2 class="mb-6 font-display text-heading uppercase">{t.aboutHeading}</h2>
-        <div class="grid max-w-prose gap-5 text-lg leading-relaxed">{t.about.map((p) => <p>{p.split(site.brand).flatMap((part, i) => (i ? [<a href={site.social.instagram} target="_blank" rel="noopener noreferrer" class="font-semibold underline decoration-2 underline-offset-4 hover:no-underline">{site.brand}</a>, part] : [part]))}</p>)}</div>
+        <div class="grid max-w-prose gap-5 text-lg leading-relaxed">{t.about.map((p) => <p><LinkedText {locale} text={p} /></p>)}</div>
       </div>
     </div>
   </section>
