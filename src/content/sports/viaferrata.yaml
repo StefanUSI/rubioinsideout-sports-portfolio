@@ -1,5 +1,4 @@
 order: 13
-wordmark: [Via, Ferrata]
 theme: { bg: "#756832", accent: "#F2D98E", tone: dark }
 effect: none
 photo: ../../assets/sports/viaferrata/card.jpg
@@ -10,6 +9,8 @@ service: viaferrata
 
 en:
   name: Via Ferrata
+  wordmark: ["Via ", "Ferrata"]
+  topic: "Via ferrata San Salvatore above Lugano"
   title: "Via Ferrata San Salvatore, Lugano | Stefan Carlen"
   description: "Via ferrata with Stefan Carlen: the San Salvatore route above Lugano, what to expect, which gear you need and how to book a guided climb."
   card:
@@ -24,6 +25,8 @@ en:
 
 de:
   name: Klettersteig
+  wordmark: ["Kletter", "steig"]
+  topic: "Klettersteig San Salvatore über Lugano"
   title: "Klettersteig San Salvatore, Lugano | Stefan Carlen"
   description: "Klettersteig mit Stefan Carlen: die Route am San Salvatore über Lugano, was dich erwartet, was du brauchst und wie du eine Begleitung buchst."
   card:

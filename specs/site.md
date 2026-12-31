@@ -59,6 +59,8 @@ rubioinsideout.ch presents Stefan Carlen's sports, videos, handstand travel phot
 
 - **SEO-1** Each page has a unique title (60 characters or fewer), a unique description (155 or fewer), a canonical address and a share image that exists.
 - **SEO-2** Structured data is valid JSON that names the person, the website and the page, and the sitemap lists every indexable page in both languages.
+- **SEO-4** The main heading of a sport is its name in the language of the page, with a real space between two words, and the heading below says in searchable words what the page is about and where. The home page says near the top who Stefan is, what he does and what can be booked.
+- **SEO-5** Texts link to other sports where they mention them, and offers in the structured data name their page and place.
 - **SEO-3** AI assistants can read the site: crawlers are allowed, all content is in the HTML without scripts, and `/llms.txt` gives an overview.
 
 ## LAYOUT

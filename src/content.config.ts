@@ -8,6 +8,10 @@ const rating = z.number().int().min(1).max(5);
 /** Text of a sport in one language. Both languages are mandatory. */
 const text = z.strictObject({
   name: z.string(),
+  /** The page title in two halves; the second one takes the accent colour. A space at the end of the first separates two words. */
+  wordmark: z.tuple([z.string(), z.string()]),
+  /** What the page is about and where, in words people search for. Stands above the heading. */
+  topic: z.string(),
   /** Search result headline. */
   title: z.string().max(60),
   description: z.string().max(155),
@@ -17,6 +21,7 @@ const text = z.strictObject({
   tagline: z.string(),
   /** Two parts; the second takes the accent colour. */
   heading: z.tuple([z.string(), z.string()]),
+  /** `[words](sport)` links to another sport. */
   story: z.array(z.string()).min(1),
   gear: z.string(),
   certificate: z.strictObject({ level: z.string(), role: z.string(), text: z.string().optional() }).optional(),
@@ -27,8 +32,6 @@ const sports = defineCollection({
   schema: ({ image }) =>
     z.strictObject({
       order: z.number(),
-      /** The page title in two halves; the second one takes the accent colour. */
-      wordmark: z.tuple([z.string(), z.string()]),
       theme: z.strictObject({ bg: hex, accent: hex, tone: z.enum(["dark", "light"]) }),
       effect: z.enum(["none", "snow", "rain", "bubbles", "haze", "ripple", "orbit"]),
       photo: image(),

@@ -14,6 +14,7 @@ const en = {
   home: {
     title: "Stefan Carlen | RubioInsideOut: Sports, Videos, Coaching",
     description: "Stefan Carlen, known as RubioInsideOut, is a multi-sport athlete from Switzerland: skiing, highlining, freediving, skating, handstands and coaching.",
+    intro: "I'm Stefan Carlen, a multi-sport athlete from Switzerland. I ski and snowboard in Saas-Fee, pumpfoil in Lugano and take my inline skates along when I travel. You can [rent a pumpfoil](pumpfoiling) from me or [book coaching](services).",
     disciplines: ["My", "Sports"],
     disciplinesText: "On snow, water, rock and asphalt. Pick one and see how it works.",
     captures: ["From", "YouTube"],
@@ -21,7 +22,7 @@ const en = {
     allVideos: "All videos",
     aboutHeading: "About Me",
     about: [
-      "I'm Stefan Carlen from Switzerland. Online you'll find me as RubioInsideOut. In 2014 I went to a gym for the first time, and I have kept adding sports ever since: calisthenics, slacklining, skiing, snowboarding, freediving, pumpfoiling and a few more.",
+      "I'm Stefan Carlen from Switzerland. Online you'll find me as [RubioInsideOut](instagram). In 2014 I went to a gym for the first time, and I have kept adding sports ever since: [calisthenics](calisthenics), [slacklining](highlining), [skiing](skiing), [snowboarding](snowboarding), [freediving](freediving), [pumpfoiling](pumpfoiling) and a few more.",
       "What you learn in one sport often helps in the next one, so starting from zero gets easier with time. I film a lot of it for YouTube, and I pass on what I know in coaching sessions.",
     ],
     portraitAlt: "Stefan Carlen standing at a lake shore",
@@ -34,7 +35,7 @@ const en = {
     map: { heading: ["Skated", "Around the World"], text: "Cities I have skated in" },
   },
   handstands: {
-    name: "Handstands",
+    name: "Handstands", wordmark: ["Hand", "stands"],
     title: "Handstands Around the World | Stefan Carlen",
     description: "Stefan Carlen doing handstands at Machu Picchu, on the Salar de Uyuni, in Cartagena and many more places, sorted by country on a world map.",
     card: "Upside down on mountains, beaches and ruins around the world.",
@@ -90,6 +91,7 @@ const de: Shape<typeof en> = {
   home: {
     title: "Stefan Carlen | RubioInsideOut: Sport, Videos, Coaching",
     description: "Stefan Carlen, bekannt als RubioInsideOut, ist Multisportler aus der Schweiz: Skifahren, Highlining, Freitauchen, Skating, Handstände und Coaching.",
+    intro: "Ich bin Stefan Carlen, Multisportler aus der Schweiz. In Saas-Fee fahre ich Ski und Snowboard, in Lugano bin ich auf dem Pumpfoil, und auf Reisen kommen die Inlineskates mit. Bei mir kannst du ein [Pumpfoil mieten](pumpfoiling) oder ein [Coaching buchen](services).",
     disciplines: ["Meine", "Sportarten"],
     disciplinesText: "Auf Schnee, Wasser, Fels und Asphalt. Such dir etwas aus und schau, wie es geht.",
     captures: ["Von", "YouTube"],
@@ -97,7 +99,7 @@ const de: Shape<typeof en> = {
     allVideos: "Alle Videos",
     aboutHeading: "Über mich",
     about: [
-      "Ich bin Stefan Carlen aus der Schweiz. Online findest du mich als RubioInsideOut. 2014 war ich zum ersten Mal in einem Fitnessstudio, und seither kommt immer wieder ein Sport dazu: Calisthenics, Slacklining, Skifahren, Snowboarden, Freitauchen, Pumpfoiling und noch ein paar mehr.",
+      "Ich bin Stefan Carlen aus der Schweiz. Online findest du mich als [RubioInsideOut](instagram). 2014 war ich zum ersten Mal in einem Fitnessstudio, und seither kommt immer wieder ein Sport dazu: [Calisthenics](calisthenics), [Slacklining](highlining), [Skifahren](skiing), [Snowboarden](snowboarding), [Freitauchen](freediving), [Pumpfoiling](pumpfoiling) und noch ein paar mehr.",
       "Was man in einem Sport lernt, hilft oft im nächsten. Darum wird es mit der Zeit einfacher, bei null anzufangen. Vieles davon filme ich für YouTube, und in Coachings gebe ich weiter, was ich weiss.",
     ],
     portraitAlt: "Stefan Carlen am Ufer eines Sees",
@@ -110,7 +112,7 @@ const de: Shape<typeof en> = {
     map: { heading: ["Skaten", "rund um die Welt"], text: "Städte, in denen ich gefahren bin" },
   },
   handstands: {
-    name: "Handstände",
+    name: "Handstände", wordmark: ["Hand", "stände"],
     title: "Handstände rund um die Welt | Stefan Carlen",
     description: "Stefan Carlen im Handstand am Machu Picchu, auf dem Salar de Uyuni, in Cartagena und an vielen anderen Orten, nach Land sortiert auf der Weltkarte.",
     card: "Kopfüber auf Bergen, an Stränden und vor Ruinen rund um die Welt.",

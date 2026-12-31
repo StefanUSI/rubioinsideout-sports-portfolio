@@ -1,5 +1,4 @@
 order: 7
-wordmark: [Ice, Skating]
 theme: { bg: "#56697C", accent: "#90DBF4", tone: dark }
 effect: none
 photo: ../../assets/sports/iceskating/card.jpg
@@ -9,6 +8,8 @@ related: [inlineskating, skiing, flowarts]
 
 en:
   name: Ice Skating
+  wordmark: ["Ice ", "Skating"]
+  topic: "Freestyle ice skating in Saas-Fee"
   title: "Freestyle Ice Skating in Saas-Fee | Stefan Carlen"
   description: "Freestyle ice skating with Stefan Carlen in Saas-Fee: edges, turns and stops, how it compares with inline skating, and what to look for in skates."
   card:
@@ -17,12 +18,14 @@ en:
   tagline: "trusting a thin edge"
   heading: ["Many Ways to", "Stop"]
   story:
-    - "I started ice skating in 2020. It is close to inline skating, but the ice answers faster. Lean a little too far and you know at once."
+    - "I started ice skating in 2020. It is close to [inline skating](inlineskating), but the ice answers faster. Lean a little too far and you know at once."
     - "I skate freestyle, so edges, turns and above all stops. There are more ways to stop on ice than most people think. I filmed five minutes of them, and you'll find the video below."
   gear: "Get skates that hold your ankle firmly. They may feel stiff at first, that's normal. Have the blades sharpened regularly, dry them after every session, and use guards when you walk off the ice. Gloves are worth it, because sooner or later you will put a hand down."
 
 de:
   name: Eislaufen
+  wordmark: ["Eis", "laufen"]
+  topic: "Freestyle-Eislaufen in Saas-Fee"
   title: "Freestyle-Eislaufen in Saas-Fee | Stefan Carlen"
   description: "Freestyle-Eislaufen mit Stefan Carlen in Saas-Fee: Kanten, Drehungen und Stopps, der Unterschied zum Inline-Skating und Tipps zu Schlittschuhen."
   card:
@@ -31,6 +34,6 @@ de:
   tagline: "einer schmalen Kante zu vertrauen"
   heading: ["Viele Arten zu", "bremsen"]
   story:
-    - "Ich bin seit 2020 auf dem Eis. Es ist dem Inline-Skating ähnlich, nur antwortet das Eis schneller. Wer sich etwas zu weit hineinlehnt, merkt es sofort."
+    - "Ich bin seit 2020 auf dem Eis. Es ist dem [Inline-Skating](inlineskating) ähnlich, nur antwortet das Eis schneller. Wer sich etwas zu weit hineinlehnt, merkt es sofort."
     - "Ich laufe Freestyle, also Kanten, Drehungen und vor allem Stopps. Auf dem Eis gibt es mehr Arten zu bremsen, als die meisten denken. Fünf Minuten davon habe ich gefilmt, das Video findest du weiter unten."
   gear: "Nimm Schlittschuhe, die den Knöchel gut halten. Am Anfang fühlen sie sich steif an, das ist normal. Lass die Kufen regelmässig schleifen, trockne sie nach jeder Session und trag Kufenschoner, wenn du vom Eis gehst. Handschuhe lohnen sich, denn früher oder später stützt man sich ab."

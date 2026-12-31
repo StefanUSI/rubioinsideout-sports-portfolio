@@ -117,6 +117,27 @@ test("[SEO-2] structured data parses and the sitemap is complete", () => {
   expect(listed.sort()).toEqual([...allPages].sort());
 });
 
+test("[SEO-4] headings name the topic in the language of the page", () => {
+  const heading = (path: string, level: 1 | 2) => decode((html(path).match(new RegExp(`<h${level}[^>]*>([\\s\\S]*?)</h${level}>`))?.[1] ?? "").replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim());
+  const names = { "/skiing": "Alpine Skiing", "/iceskating": "Ice Skating", "/viaferrata": "Via Ferrata", "/snowboarding": "Snowboarding", "/handstands": "Handstands", "/de/skiing": "Skifahren", "/de/snowboarding": "Snowboarden", "/de/viaferrata": "Klettersteig", "/de/iceskating": "Eislaufen", "/de/freediving": "Freitauchen", "/de/mountaineering": "Bergsteigen", "/de/weightlifting": "Gewichtheben", "/de/handstands": "Handstände" };
+  for (const [path, name] of Object.entries(names)) expect(heading(path, 1), path).toBe(name);
+  expect(heading("/de/pumpfoiling", 2)).toContain("Pumpfoiling in Lugano und Pumpfoils zum Mieten");
+  expect(heading("/skiing", 2)).toContain("Skiing in Saas-Fee");
+  expect(visibleText("/")).toContain("I'm Stefan Carlen, a multi-sport athlete from Switzerland");
+  expect(visibleText("/de")).toContain("Ich bin Stefan Carlen, Multisportler aus der Schweiz");
+});
+
+test("[SEO-5] texts link to other pages, and offers name page and place", () => {
+  const story = (path: string) => html(path).split('class="story"')[1]!.split("</div>")[0]!;
+  expect(story("/iceskating")).toContain('href="/inlineskating"');
+  expect(story("/de/snowboarding")).toContain('href="/de/skiing"');
+  expect(html("/")).toMatch(/Stefan Carlen, a multi-sport athlete[\s\S]{0,900}href="\/pumpfoiling"/);
+  for (const path of allPages) expect(visibleText(path), path).not.toMatch(/\]\([a-z/]+\)/);
+  const offers = html("/services");
+  expect(offers).toContain('"url":"https://www.rubioinsideout.ch/pumpfoiling"');
+  expect(offers).toContain('"areaServed":{"@type":"City","name":"Lugano"}');
+});
+
 test("[SEO-3] AI assistants can read the site", () => {
   const robots = readFileSync("dist/robots.txt", "utf8");
   expect(robots).toContain("Allow: /");

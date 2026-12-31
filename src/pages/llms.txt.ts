@@ -7,6 +7,8 @@ import { services } from "../data/services";
 import { site } from "../data/site";
 import { useUi } from "../data/ui";
 import { videos } from "../data/videos";
+import { whereabouts } from "../data/whereabouts";
+import { plain } from "../utils/links";
 import { getSports } from "../utils/sports";
 
 export const GET: APIRoute = async () => {
@@ -16,7 +18,15 @@ export const GET: APIRoute = async () => {
 
 > ${t.home.description}
 
-${t.home.about.join("\n\n")}
+${t.home.about.map(plain).join("\n\n")}
+
+## Where to find him
+
+${whereabouts.map((w) => `- ${w.when.en}: ${w.place.en}. ${w.text.en}`).join("\n")}
+
+## Certificates
+
+${(await getSports()).filter(({ data }) => data.en.certificate).map(({ data: { en } }) => `- ${en.name}: ${en.certificate!.level} (${en.certificate!.role})`).join("\n")}
 
 ## Sports
 

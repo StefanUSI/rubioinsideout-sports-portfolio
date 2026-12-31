@@ -1,5 +1,4 @@
 order: 3
-wordmark: [High, lining]
 theme: { bg: "#B8C5D6", accent: "#4A6274", tone: light }
 effect: rain
 photo: ../../assets/sports/highlining/card.jpg
@@ -9,6 +8,8 @@ related: [mountaineering, freediving, flowarts]
 
 en:
   name: Highlining
+  wordmark: ["High", "lining"]
+  topic: "Highlining and slacklining"
   title: "Highlining and Slacklining | Stefan Carlen"
   description: "From the first slackline steps in 2019 to a highline 60 metres above the ground: Stefan Carlen on balance, nerves and safe rigging, with videos."
   card:
@@ -24,6 +25,8 @@ en:
 
 de:
   name: Highlining
+  wordmark: ["High", "lining"]
+  topic: "Highlining und Slacklining"
   title: "Highlining und Slacklining | Stefan Carlen"
   description: "Von den ersten Schritten auf der Slackline 2019 bis zur Highline 60 Meter über dem Boden: Stefan Carlen über Balance, Nerven und Sicherheit."
   card:

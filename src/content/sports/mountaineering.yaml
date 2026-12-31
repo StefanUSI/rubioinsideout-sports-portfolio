@@ -1,5 +1,4 @@
 order: 9
-wordmark: [Mountain, eering]
 theme: { bg: "#0f172a", accent: "#8D6E63", tone: dark }
 effect: haze
 photo: ../../assets/sports/mountaineering/card.png
@@ -9,6 +8,8 @@ related: [viaferrata, highlining, skiing]
 
 en:
   name: Mountaineering
+  wordmark: ["Mountain", "eering"]
+  topic: "Mountaineering above 6000 metres in Bolivia"
   title: "Mountaineering Above 6000 m in Bolivia | Stefan Carlen"
   description: "Stefan Carlen on Huayna Potosí (6088 m) and Illimani (6438 m) in Bolivia: videos from both mountains, notes on altitude and a gear list."
   card:
@@ -23,6 +24,8 @@ en:
 
 de:
   name: Bergsteigen
+  wordmark: ["Berg", "steigen"]
+  topic: "Bergsteigen über 6000 Meter in Bolivien"
   title: "Bergsteigen über 6000 m in Bolivien | Stefan Carlen"
   description: "Stefan Carlen am Huayna Potosí (6088 m) und Illimani (6438 m) in Bolivien: Videos von beiden Bergen, Hinweise zur Höhe und eine Ausrüstungsliste."
   card:

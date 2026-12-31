@@ -1,5 +1,4 @@
 order: 11
-wordmark: [Weight, lifting]
 theme: { bg: "#111111", accent: "#e63946", tone: dark }
 effect: none
 photo: ../../assets/sports/weightlifting/card.jpg
@@ -10,6 +9,8 @@ service: coaching
 
 en:
   name: Weightlifting
+  wordmark: ["Weight", "lifting"]
+  topic: "Weightlifting: squat, bench press and deadlift"
   title: "Squat, Bench Press and Deadlift | Stefan Carlen"
   description: "How Stefan Carlen trained with the barbell: squat, bench press and deadlift in a 5x5 plan, with a 160 kg deadlift and 110 kg bench press on video."
   card:
@@ -24,6 +25,8 @@ en:
 
 de:
   name: Gewichtheben
+  wordmark: ["Gewicht", "heben"]
+  topic: "Gewichtheben: Kniebeuge, Bankdrücken und Kreuzheben"
   title: "Kniebeuge, Bankdrücken, Kreuzheben | Stefan Carlen"
   description: "So hat Stefan Carlen mit der Langhantel trainiert: Kniebeuge, Bankdrücken und Kreuzheben im 5x5-Plan, mit 160 kg Kreuzheben und 110 kg Bankdrücken."
   card:

@@ -1,5 +1,4 @@
 order: 6
-wordmark: [Inline, Skating]
 theme: { bg: "#1c1917", accent: "#FFBE0B", tone: dark }
 effect: none
 photo: ../../assets/sports/inlineskating/card.jpg
@@ -22,6 +21,8 @@ related: [iceskating, surfskating, skiing]
 
 en:
   name: Inline Skating
+  wordmark: ["Inline ", "Skating"]
+  topic: "Inline skating in cities around the world"
   title: "Inline Skating in Cities Worldwide | Stefan Carlen"
   description: "Freeskating, wizard and aggressive skating with Stefan Carlen: city tours through Paris, Munich, Doha, Kuala Lumpur and Lima, all on video."
   card:
@@ -37,6 +38,8 @@ en:
 
 de:
   name: Inline-Skating
+  wordmark: ["Inline ", "Skating"]
+  topic: "Inline-Skating in Städten auf der ganzen Welt"
   title: "Inline-Skating in Städten weltweit | Stefan Carlen"
   description: "Freeskating, Wizard und Aggressive Skating mit Stefan Carlen: Stadttouren durch Paris, München, Doha, Kuala Lumpur und Lima, alle auf Video."
   card:

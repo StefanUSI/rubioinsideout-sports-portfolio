@@ -1,5 +1,4 @@
 order: 8
-wordmark: [Surf, skating]
 theme: { bg: "#BEC5CA", accent: "#3E5463", tone: light }
 effect: none
 photo: ../../assets/sports/surfskating/card.jpg
@@ -9,6 +8,8 @@ related: [snowboarding, pumpfoiling, inlineskating]
 
 en:
   name: Surfskating
+  wordmark: ["Surf", "skating"]
+  topic: "Surfskating and pumptrack"
   title: "Surfskating and Pumptrack | Stefan Carlen"
   description: "Surfskating with Stefan Carlen: surf turns on asphalt, pumptrack sessions in Niederrohrdorf and Angresse, and how surfskate trucks work."
   card:
@@ -24,6 +25,8 @@ en:
 
 de:
   name: Surfskating
+  wordmark: ["Surf", "skating"]
+  topic: "Surfskating und Pumptrack"
   title: "Surfskating und Pumptrack | Stefan Carlen"
   description: "Surfskating mit Stefan Carlen: Surf-Turns auf Asphalt, Sessions auf den Pumptracks in Niederrohrdorf und Angresse und wie Surfskate-Achsen funktionieren."
   card:

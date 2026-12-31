@@ -1,5 +1,4 @@
 order: 4
-wordmark: [Pump, foiling]
 theme: { bg: "#313A43", accent: "#2EC4B6", tone: dark }
 effect: ripple
 photo: ../../assets/sports/pumpfoiling/card.jpg
@@ -11,6 +10,8 @@ service: pumpfoil
 
 en:
   name: Pumpfoiling
+  wordmark: ["Pump", "foiling"]
+  topic: "Pumpfoiling in Lugano, and pumpfoils to rent"
   title: "Pumpfoiling in Lugano and Gear Rental | Stefan Carlen"
   description: "Pumpfoiling without wind or engine: how it works, what gear you need, videos from Lugano, and pumpfoil equipment to rent from Stefan Carlen."
   card:
@@ -25,6 +26,8 @@ en:
 
 de:
   name: Pumpfoiling
+  wordmark: ["Pump", "foiling"]
+  topic: "Pumpfoiling in Lugano und Pumpfoils zum Mieten"
   title: "Pumpfoiling in Lugano, Ausrüstung mieten | Stefan Carlen"
   description: "Pumpfoiling ohne Wind und Motor: so funktioniert es, das brauchst du dafür, dazu Videos aus Lugano und Pumpfoil-Ausrüstung zum Mieten."
   card:

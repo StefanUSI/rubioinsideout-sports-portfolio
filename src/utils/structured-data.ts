@@ -1,7 +1,7 @@
 /** schema.org descriptions, so search engines and AI assistants know who and what a page is about. */
 import type { Service } from "../data/services";
 import { site } from "../data/site";
-import type { Locale } from "./i18n";
+import { href, type Locale } from "./i18n";
 
 const personId = `${site.url}/#stefan-carlen`;
 const websiteId = `${site.url}/#website`;
@@ -26,8 +26,9 @@ export const serviceData = (locale: Locale, service: Service) => ({
   "@type": "Service",
   name: service.title[locale],
   description: service.text[locale],
+  url: new URL(href(locale, service.page ?? "/services"), site.url).href,
   provider: { "@id": personId },
-  areaServed: service.id === "analysis" ? "Worldwide" : { "@type": "Country", name: "Switzerland" },
+  areaServed: service.area === "Worldwide" ? service.area : { "@type": service.area ? "City" : "Country", name: service.area ?? "Switzerland" },
 });
 
 interface Page { locale: Locale; url: string; home: string; title: string; description: string; image: string; name: string | undefined; extra: object[] }
